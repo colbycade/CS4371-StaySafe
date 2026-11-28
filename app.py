@@ -25,6 +25,7 @@ RUNNERS = {intent: run if intent == "hotels" else st.cache_data(show_spinner=Fal
 HOTEL_COLOUR, PLACE_COLOUR = [37, 99, 235], [22, 163, 74]  # blue, green
 AREA_LOW, AREA_HIGH = (255, 237, 213), (194, 65, 12)  # area shading: light to dark orange
 AREA_LINE, MOST_LINE = [90, 90, 90, 200], [17, 24, 39, 255]  # thin grey; near-black outline for Task 2's top 5
+FOCUS_LINE = [124, 58, 237, 255]  # purple outline: the neighbourhood picked in a table
 BASEMAP_SOURCE = "Basemap © CARTO, map data © OpenStreetMap contributors"
 BOUNDARY_SOURCE = "Community-area boundaries: Chicago Data Portal"
 RESPONSIBLE_NOTE = ("Reported incidents are not the same as risk to a visitor: busy areas with many residents, "
@@ -136,6 +137,12 @@ def _vs_usual(ratio: float) -> float:
     return (ratio - 1) * 100
 
 
+def _outline(geometry: dict) -> list[list[float]]:
+    """[lon, lat] points of the outer rings of a Polygon or MultiPolygon."""
+    polygons = geometry["coordinates"] if geometry["type"] == "MultiPolygon" else [geometry["coordinates"]]
+    return [point for polygon in polygons for point in polygon[0]]
+
+
 @st.cache_data(show_spinner=False)
 def area_shapes(month: int) -> dict:
     """Community areas as GeoJSON, shaded by Task 2's average reported incidents in `month`.
@@ -166,9 +173,9 @@ def area_shapes(month: int) -> dict:
             "most": in_most,
         }
         geometry["coordinates"] = _round(geometry["coordinates"])
-        polygons = geometry["coordinates"] if geometry["type"] == "MultiPolygon" else [geometry["coordinates"]]
-        xs += [x for polygon in polygons for x, _ in polygon[0]]
-        ys += [y for polygon in polygons for _, y in polygon[0]]
+        points = _outline(geometry)
+        xs += [x for x, _ in points]
+        ys += [y for _, y in points]
     shapes["bbox"] = [min(xs), min(ys), max(xs), max(ys)]
     return shapes
 
@@ -181,7 +188,9 @@ def point_layer(points: pd.DataFrame, colour: list[int]) -> pdk.Layer:
                      radius_max_pixels=12)
 
 
-def trip_map(month: int, hotels: pd.DataFrame | None, attractions: pd.DataFrame | None) -> None:
+def trip_map(month: int, hotels: pd.DataFrame | None, attractions: pd.DataFrame | None,
+             focus: str | None = None) -> None:
+    """The map; `focus` names a neighbourhood to outline and zoom to."""
     shapes = area_shapes(month)
     # Per-feature line accessors ("properties.line", "properties.width") left the whole pydeck map blank, so the
     # top-5 outline is a second, unfilled layer with constant styling.
@@ -192,6 +201,11 @@ def trip_map(month: int, hotels: pd.DataFrame | None, attractions: pd.DataFrame 
               pdk.Layer("GeoJsonLayer", most, filled=False, get_line_color=MOST_LINE, line_width_min_pixels=3)]
     legend = [f"Shading: average reported incidents in {calendar.month_name[month]} ({START_YEAR}-{END_YEAR}); "
               f"darker means more. Thick outline: the {task2.LIST_SIZE} areas with the most."]
+    if focus is not None:
+        feature = next(f for f in shapes["features"] if f["properties"]["name"] == focus)
+        layers.append(pdk.Layer("GeoJsonLayer", {"type": "FeatureCollection", "features": [feature]}, filled=False,
+                                get_line_color=FOCUS_LINE, line_width_min_pixels=4))
+        legend.append(f"Purple outline: {focus} (selected row).")
     if hotels is not None:
         layers.append(point_layer(hotels.assign(
             detail=[f"from ${p:,.0f} per night, {n}" for p, n in zip(hotels["cheapest_price"], hotels["neighbourhood"])]),
@@ -200,9 +214,13 @@ def trip_map(month: int, hotels: pd.DataFrame | None, attractions: pd.DataFrame 
     if attractions is not None:
         layers.append(point_layer(attractions.assign(detail="top 10 place to visit"), PLACE_COLOUR))
         legend.append("Green: top 10 places to visit.")
-    west, south, east, north = shapes["bbox"]
-    view = pdk.ViewState(latitude=(south + north) / 2, longitude=(west + east) / 2, zoom=9.6,
-                         min_zoom=9.3, max_zoom=15)
+    if focus is None:
+        west, south, east, north = shapes["bbox"]
+        latitude, longitude, zoom = (south + north) / 2, (west + east) / 2, 9.6
+    else:
+        fit = pdk.data_utils.compute_view(_outline(feature["geometry"]))
+        latitude, longitude, zoom = fit.latitude, fit.longitude, fit.zoom
+    view = pdk.ViewState(latitude=latitude, longitude=longitude, zoom=zoom, min_zoom=9.3, max_zoom=15)
     st.pydeck_chart(pdk.Deck(layers, initial_view_state=view, map_style="light",
                              tooltip={"text": "{name}\n{detail}"}), height=620)
     st.caption(md(" ".join(legend)))
@@ -213,6 +231,26 @@ def trip_map(month: int, hotels: pd.DataFrame | None, attractions: pd.DataFrame 
 def outlook_view(table: pd.DataFrame) -> pd.DataFrame:
     """Task 2 rows with the columns OUTLOOK_COLUMNS labels."""
     return table.assign(vs_usual_pct=_vs_usual(table["seasonal_ratio"]).round(0))[list(OUTLOOK_COLUMNS)]
+
+
+def area_table(table: pd.DataFrame, table_id: str, month: int) -> None:
+    """A Task 2 table whose selected row becomes the map's focus (`st.session_state.map_focus`).
+
+    Only one table holds a selection at a time: selecting a row resets the other tables by changing their keys.
+    """
+    versions = st.session_state.setdefault("area_table_versions", {})
+    versions.setdefault(table_id, 0)
+    key = f"areas_{table_id}_{month}_{versions[table_id]}"
+
+    def select() -> None:
+        rows = st.session_state[key]["selection"]["rows"]
+        st.session_state.map_focus = (month, table["neighbourhood"].iloc[rows[0]]) if rows else None
+        for other in versions:
+            if other != table_id:
+                versions[other] += 1
+
+    st.dataframe(outlook_view(table), hide_index=True, column_config=OUTLOOK_COLUMNS, key=key,
+                 on_select=select, selection_mode="single-row")
 
 
 def show_summary(load, rows: str) -> None:
@@ -300,6 +338,10 @@ def plan_page() -> None:
         except assistant.TaskUnavailable as e:
             places_error = str(e)
     most = set(lists.loc[lists["list"] == task2.MOST, "neighbourhood"])
+    # A row picked in a Neighbourhoods table (area_table) focuses the map until another month is chosen.
+    focus = st.session_state.get("map_focus")
+    if focus is not None and focus[0] != month:
+        focus = st.session_state.map_focus = None
 
     month_row = months.set_index("month").loc[month] if months is not None else None
     stats[1].metric("Reported incidents", f"{outlook_all(month)['avg_incidents'].sum():,.0f}",
@@ -312,7 +354,7 @@ def plan_page() -> None:
 
     map_column, summary_column = st.columns([3, 2])
     with map_column:
-        trip_map(month, hotels, attractions)
+        trip_map(month, hotels, attractions, focus and focus[1])
     with summary_column.container(height=620, border=False):
         st.subheader(f"{name} at a glance")
         with st.spinner("Writing the summary..."):
@@ -330,10 +372,11 @@ def plan_page() -> None:
         st.subheader(f"Reported incidents in {name}")
         for title in (task2.MOST, task2.INCREASE, task2.FEWEST):
             st.markdown(f"**{task2.LIST_SIZE} with the {title}**")
-            st.dataframe(outlook_view(lists[lists["list"] == title]), hide_index=True, column_config=OUTLOOK_COLUMNS)
+            area_table(lists[lists["list"] == title], title, month)
         with st.expander("All neighbourhoods"):
-            st.dataframe(outlook_view(outlook_all(month)), hide_index=True, column_config=OUTLOOK_COLUMNS)
-        st.caption(f"Averages for {name} over {START_YEAR}-{END_YEAR}. vs. a usual month: {name} compared with the "
+            area_table(outlook_all(month), "all", month)
+        st.caption(f"Click a row to show that neighbourhood on the map. Averages for {name} over "
+                   f"{START_YEAR}-{END_YEAR}. vs. a usual month: {name} compared with the "
                    "neighbourhood's average over all months. Against persons / property: share of its reported "
                    f"incidents in each category. {RESPONSIBLE_NOTE}")
     with places_tab:

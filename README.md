@@ -68,8 +68,9 @@ streamlit run app.py                 # http://localhost:8501
   `data/cache/socrata/crimes/`.
 - T2 writes the 15-row list and the LLM summary per month; the summary is kept only if it passes the number check.
 - The app has two pages: **Chat** (T5 assistant) and **Plan your trip** (month picker with T6 best months
-  starred, budget, map of T2 incidents + T4 hotels + T8 attractions, tables). Parts whose task module does not
-  exist yet show "not available yet". `.streamlit/config.toml` sets `runOnSave`.
+  starred, budget, map of T2 incidents + T4 hotels + T8 attractions, tables). Clicking a row in a Neighbourhoods
+  table outlines that area in purple and zooms the map to it; clearing the row zooms back out. Parts whose task
+  module does not exist yet show "not available yet". `.streamlit/config.toml` sets `runOnSave`.
 
 ## Layout
 
