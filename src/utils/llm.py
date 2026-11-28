@@ -8,6 +8,7 @@ import time
 from groq import Groq, GroqError
 
 from src.config import CACHE_DIR, GROQ_API_KEY, GROQ_MODEL
+from src.utils.validation import unsupported_numbers
 
 LLM_CACHE = CACHE_DIR / "groq"
 LLM_CACHE.mkdir(parents=True, exist_ok=True)
@@ -51,3 +52,16 @@ def chat(system: str, user: str, json_mode: bool = False) -> str:
     path.write_text(json.dumps({"request": body, "response": response.to_dict(), "retrieved_at": retrieved_at,
                                 "content": content}, indent=2))
     return content
+
+
+def grounded_chat(system: str, data: str, attempts: int = 2) -> str | None:
+    """Reply to `data` whose every number appears in `data`, or None if all `attempts` fail the number check."""
+    prompt = data
+    for _ in range(attempts):
+        text = chat(system, prompt)
+        bad = unsupported_numbers(text, data)
+        if not bad:
+            return text
+        prompt = (f"{data}\n\nYour previous answer used numbers that are not in the data ({', '.join(bad)}). "
+                  "Rewrite it using only numbers from the data.")
+    return None

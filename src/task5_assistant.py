@@ -9,16 +9,20 @@ Per user message:
      otherwise the tables are shown alone.
 
 Task functions this module calls. Until one exists, the assistant says that part is not available yet.
-  task2_outlook.outlook(month: int) -> DataFrame
+  task2_outlook.get_lists(month: int) -> DataFrame
       the 15 rows (5 most incidents, 5 largest seasonal increase, 5 fewest) with the persons/property split.
   task4_hotels.search(check_in: date, nights: int, guests: int, max_price: float) -> (DataFrame, PriceMeta)
       hotels within budget, cheapest first: price per booking site, cheapest site, total for the stay.
   task4_hotels.load_hotels() -> (DataFrame, PriceMeta)
-      every Task 4 hotel with columns name, lat, lon, neighbourhood, cheapest_price (map page).
+      every Task 4 hotel with columns name, lat, lon, neighbourhood (named as in the Task 1 table),
+      cheapest_price (web app).
   task6_best_months.best_months() -> DataFrame
-      one row per month, ranked by the Task 6 score.
+      one row per month, ranked by the Task 6 score; the web app uses the columns month (1-12), avg_temp_f,
+      avg_incidents, score (higher is better) and rank (1 = best).
   task8_attractions.recommend(month: int, max_price: float | None) -> (DataFrame, DataFrame, PriceMeta)
       top 10 attractions (with name, lat, lon) and top 5 neighbourhoods.
+  task8_attractions.summarise(month: int, attractions: DataFrame, neighbourhoods: DataFrame) -> str | None
+      the number-checked summary of recommend's two tables, or None if it failed the check (web app).
   PriceMeta = {"source": "live" | "cached", "retrieved_at": ISO-8601 timestamp with time zone}
 """
 
@@ -31,8 +35,7 @@ from dataclasses import dataclass, field
 import pandas as pd
 
 from src.config import CITY, END_YEAR, START_YEAR
-from src.utils.llm import LLMError, chat
-from src.utils.validation import unsupported_numbers
+from src.utils.llm import LLMError, chat, grounded_chat
 
 FIELDS = ("city", "check_in", "nights", "guests", "max_price_per_night", "month", "preferences")
 INTENTS = {
@@ -231,7 +234,7 @@ def merge(old: dict, new: dict) -> dict:
 # ---- 4. Tasks 2, 4, 6 and 8 ----
 
 def run_outlook(f: dict) -> ToolResult:
-    table = task_function("task2_outlook", "outlook")(f["month"])
+    table = task_function("task2_outlook", "get_lists")(f["month"])
     return ToolResult({f"Reported incidents by neighbourhood, {calendar.month_name[f['month']]}": table},
                       [INCIDENT_SOURCE])
 
@@ -267,15 +270,7 @@ def grounded_answer(message: str, fields: dict, result: ToolResult) -> str | Non
     tables = "\n\n".join(f"{name} (CSV):\n{df.to_csv(index=False)}" for name, df in result.tables.items())
     data = (f"Traveler's request: {message}\n\nRequest details (JSON): {json.dumps(fields)}\n\n"
             f"Sources: {'; '.join(result.sources)}\n\n{tables}")
-    prompt = data
-    for _ in range(2):
-        text = chat(ANSWER_SYSTEM, prompt)
-        bad = unsupported_numbers(text, data)
-        if not bad:
-            return text
-        prompt = (f"{data}\n\nYour previous answer used numbers that are not in the data ({', '.join(bad)}). "
-                  "Rewrite it using only numbers from the data.")
-    return None
+    return grounded_chat(ANSWER_SYSTEM, data)
 
 
 # ---- The whole turn ----

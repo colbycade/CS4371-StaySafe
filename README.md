@@ -27,7 +27,12 @@ Run tasks from the project root as modules, e.g. `python -m src.task1_incidents`
 (downloads 2022–2024 incidents into `data/raw/` unless already there, cleans them into
 `data/processed/`, and prints the cleaning summary).
 
+`python -m src.task2_outlook [MONTH ...]` (month numbers, default `1 7`) writes `outputs/t2_outlook_<month>.csv`
+(the 15 listed neighbourhoods) and `outputs/t2_summary_<month>.md` (the LLM summary, kept only if every number in
+it appears in those rows) for each month. It needs `GROQ_API_KEY` unless the summary is already cached.
+
 Start the web app (Task 5) with `streamlit run app.py` (opens at http://localhost:8501). It needs
-`GROQ_API_KEY` in `.env`. The chat answers from the Task 2, 4, 6 and 8 functions listed at the top of
-`src/task5_assistant.py`; until a task's function exists, the assistant and map page say that part is
-not available yet.
+`GROQ_API_KEY` in `.env`. It has two pages: Chat, and Plan your trip (one month picker for Task 6's best
+months, a map of Task 2 reported incidents with Task 4 hotels and Task 8 places, and their tables). The chat
+and the page call the Task 2, 4, 6 and 8 functions listed at the top of `src/task5_assistant.py`; until a
+task's function exists, its part says it is not available yet.
