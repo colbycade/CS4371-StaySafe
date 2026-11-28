@@ -8,6 +8,7 @@ Starter repository for the CS4371 SafeStay project.
 - `data/reference/` — inputs reused by the tasks: `city_temperature.csv` and
   `community_areas.geojson`.
 - `data/cache/` — saved API responses from Socrata, Xotelo, and Overpass.
+- `data/processed/` — cleaned intermediate data, e.g. Task 1's `crimes_clean.parquet`.
 - `outputs/` — generated Task 1–8 deliverables.
 
 ## Source
@@ -20,3 +21,13 @@ Here's an idea of what we might need:
 | `llm.py` | Groq client, prompt execution, JSON responses | T2, T3, T5, T8 |
 | `validation.py` | Number checking, structured response validation | T2, T3, T5, T7, T8 |
 | `cache.py` | Save and retrieve API responses | T1, T4, T8 |
+
+## Running
+Run tasks from the project root as modules, e.g. `python -m src.task1_incidents`
+(downloads 2022–2024 incidents into `data/raw/` unless already there, cleans them into
+`data/processed/`, and prints the cleaning summary).
+
+Start the web app (Task 5) with `streamlit run app.py` (opens at http://localhost:8501). It needs
+`GROQ_API_KEY` in `.env`. The chat answers from the Task 2, 4, 6 and 8 functions listed at the top of
+`src/task5_assistant.py`; until a task's function exists, the assistant and map page say that part is
+not available yet.

@@ -1,0 +1,320 @@
+"""Task 5: plain-English assistant that ties Tasks 2, 4, 6 and 8 together. The web app is app.py.
+
+Per user message:
+  1. Extract: the main LLM turns the message, plus the details collected so far, into JSON fields.
+  2. Validate: the JSON is checked in code; invalid values are dropped (and asked for again if required).
+  3. Scope: other cities and topics are declined; missing required fields become a follow-up question.
+  4. Run: the matching Task 2/4/6/8 function runs.
+  5. Answer: only those results go to the main LLM; its answer is shown only if it passes the number check,
+     otherwise the tables are shown alone.
+
+Task functions this module calls. Until one exists, the assistant says that part is not available yet.
+  task2_outlook.outlook(month: int) -> DataFrame
+      the 15 rows (5 most incidents, 5 largest seasonal increase, 5 fewest) with the persons/property split.
+  task4_hotels.search(check_in: date, nights: int, guests: int, max_price: float) -> (DataFrame, PriceMeta)
+      hotels within budget, cheapest first: price per booking site, cheapest site, total for the stay.
+  task4_hotels.load_hotels() -> (DataFrame, PriceMeta)
+      every Task 4 hotel with columns name, lat, lon, neighbourhood, cheapest_price (map page).
+  task6_best_months.best_months() -> DataFrame
+      one row per month, ranked by the Task 6 score.
+  task8_attractions.recommend(month: int, max_price: float | None) -> (DataFrame, DataFrame, PriceMeta)
+      top 10 attractions (with name, lat, lon) and top 5 neighbourhoods.
+  PriceMeta = {"source": "live" | "cached", "retrieved_at": ISO-8601 timestamp with time zone}
+"""
+
+import calendar
+import datetime as dt
+import importlib
+import json
+from dataclasses import dataclass, field
+
+import pandas as pd
+
+from src.config import CITY, END_YEAR, START_YEAR
+from src.utils.llm import LLMError, chat
+from src.utils.validation import unsupported_numbers
+
+FIELDS = ("city", "check_in", "nights", "guests", "max_price_per_night", "month", "preferences")
+INTENTS = {
+    "outlook": "show which areas had more or fewer reported incidents in a month",
+    "hotels": "search hotels",
+    "best_month": "find the best month to visit",
+    "places": "recommend places to visit and neighbourhoods",
+}
+REQUIRED = {
+    "outlook": ("month",),
+    "hotels": ("check_in", "nights", "guests", "max_price_per_night"),
+    "best_month": (),
+    "places": ("month",),
+}
+ASK_FOR = {
+    "month": "which month you are interested in",
+    "check_in": "your check-in date",
+    "nights": "how many nights you are staying",
+    "guests": "how many guests",
+    "max_price_per_night": "your maximum price per night in US dollars",
+}
+MAX_DAYS_AHEAD = 330  # hotel prices only exist for dates that can still be booked (about 11 months)
+HISTORY_TURNS = 6
+INCIDENT_SOURCE = f"Chicago Data Portal crime reports {START_YEAR}-{END_YEAR} (Task 1 table)"
+OSM_SOURCE = "Attractions: © OpenStreetMap contributors (Overpass API)"
+
+CAPABILITIES = (
+    f"I can help you plan a stay in {CITY}: which areas had more or fewer reported incidents in a month, "
+    "hotel prices within your budget, the best month to visit, and places to visit."
+)
+
+EXTRACT_SYSTEM = f"""You turn a traveler's message into JSON for SafeStay, a trip planner that covers {CITY} only.
+Return one JSON object with exactly these keys:
+  "intent": "outlook", "hotels", "best_month", "places", "out_of_scope", or null if unclear
+  "city": the city the traveler names, or null
+  "check_in": check-in date as YYYY-MM-DD, or null
+  "nights": integer, or null
+  "guests": integer, or null
+  "max_price_per_night": number in US dollars, or null
+  "month": month number 1-12 the traveler asks about, or null
+  "preferences": list of short strings such as "museums" or "near the Loop", or []
+Intents:
+  outlook = which neighbourhoods had more or fewer reported incidents in a month
+  hotels = finding or comparing hotel prices; a request to "book" is a hotel search
+  best_month = when to visit
+  places = places to visit, or neighbourhoods to stay in or explore
+  out_of_scope = anything else
+Rules:
+- Fill a field only if the traveler states it or clearly implies it; otherwise use null. Never guess.
+- Resolve relative dates ("next weekend", "12 March") against today's date, to the next future date.
+- You get the details collected so far. Return them updated with the new message, keeping every value the
+  new message does not change."""
+
+ANSWER_SYSTEM = f"""You are SafeStay, a trip-planning assistant for {CITY}. Answer the traveler's request using only
+the request details and the result tables (CSV) in the user message.
+Rules:
+- Every number you write must appear in that data; you may round it. Do not calculate new numbers (no sums,
+  differences or percentages) and do not number list items.
+- Say "reported incidents". Never call a place safe, unsafe or dangerous, and never mention demographics.
+- SafeStay only searches and compares prices; do not offer to book or take payment.
+- At most 150 words: plain text or a short bulleted list."""
+
+
+class TaskUnavailable(RuntimeError):
+    """The Task 2/4/6/8 function the request needs is not implemented yet."""
+
+
+@dataclass
+class ToolResult:
+    tables: dict[str, pd.DataFrame]
+    sources: list[str]
+
+
+@dataclass
+class Reply:
+    text: str
+    fields: dict  # details collected so far, carried into the next message
+    tables: dict[str, pd.DataFrame] = field(default_factory=dict)
+    sources: list[str] = field(default_factory=list)
+
+
+def task_function(module: str, name: str):
+    """`src.<module>.<name>`, or TaskUnavailable if the team has not written it yet."""
+    fn = getattr(importlib.import_module(f"src.{module}"), name, None)
+    if fn is None:
+        raise TaskUnavailable(f"Sorry, this part of SafeStay is not available yet ({module}.{name} is not implemented).")
+    return fn
+
+
+def price_age(meta: dict, now: dt.datetime | None = None) -> str:
+    """'cached, retrieved 2026-11-28 14:02 UTC (3 h ago)' from a PriceMeta."""
+    retrieved = dt.datetime.fromisoformat(meta["retrieved_at"]).astimezone(dt.timezone.utc)
+    minutes = int(((now or dt.datetime.now(dt.timezone.utc)) - retrieved).total_seconds() // 60)
+    age = f"{minutes} min" if minutes < 60 else f"{minutes // 60} h" if minutes < 48 * 60 else f"{minutes // 1440} days"
+    return f"{meta['source']}, retrieved {retrieved:%Y-%m-%d %H:%M} UTC ({age} ago)"
+
+
+# ---- 1-2. Extraction and validation ----
+
+def _whole(value) -> int | None:
+    if isinstance(value, str) and value.strip().isdigit():
+        return int(value)
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+
+def _month(value) -> int | None:
+    if isinstance(value, str):
+        names = {n.lower(): i for i in range(1, 13) for n in (calendar.month_name[i], calendar.month_abbr[i])}
+        if value.strip().lower() in names:
+            return names[value.strip().lower()]
+    return _whole(value)
+
+
+def validate(raw: object, today: dt.date) -> tuple[dict, list[str]]:
+    """Checked fields (None where missing or invalid) and a note for each value that was given but invalid."""
+    fields = {"intent": None, **dict.fromkeys(FIELDS), "preferences": []}
+    if not isinstance(raw, dict):
+        return fields, []
+    problems = []
+
+    if raw.get("intent") in (*INTENTS, "out_of_scope"):
+        fields["intent"] = raw["intent"]
+    if isinstance(raw.get("city"), str) and raw["city"].strip():
+        fields["city"] = raw["city"].strip()
+
+    if raw.get("check_in") is not None:
+        try:
+            check_in = dt.date.fromisoformat(str(raw["check_in"]))
+        except ValueError:
+            problems.append(f"I could not read the check-in date {raw['check_in']!r}")
+        else:
+            if check_in < today:
+                problems.append(f"the check-in date {check_in} is in the past")
+            elif (check_in - today).days > MAX_DAYS_AHEAD:
+                problems.append(f"the check-in date {check_in} is too far ahead; prices exist only for the next 11 months")
+            else:
+                fields["check_in"] = check_in.isoformat()
+
+    for key, low, high in (("nights", 1, 30), ("guests", 1, 10)):
+        if raw.get(key) is not None:
+            value = _whole(raw[key])
+            if value is not None and low <= value <= high:
+                fields[key] = value
+            else:
+                problems.append(f"{key} must be a whole number from {low} to {high}")
+
+    if raw.get("month") is not None:
+        month = _month(raw["month"])
+        if month is not None and 1 <= month <= 12:
+            fields["month"] = month
+        else:
+            problems.append(f"I could not read the month {raw['month']!r}")
+    if fields["month"] is None and fields["check_in"]:
+        fields["month"] = dt.date.fromisoformat(fields["check_in"]).month
+
+    price = raw.get("max_price_per_night")
+    if isinstance(price, str):
+        price = price.strip().lstrip("$").replace(",", "")
+        try:
+            price = float(price)
+        except ValueError:
+            pass
+    if price is not None:
+        if isinstance(price, (int, float)) and not isinstance(price, bool) and 0 < price <= 10_000:
+            fields["max_price_per_night"] = float(price)
+        else:
+            problems.append("the maximum price per night must be a positive amount in US dollars")
+
+    if isinstance(raw.get("preferences"), list):
+        fields["preferences"] = [p.strip() for p in raw["preferences"] if isinstance(p, str) and p.strip()]
+    return fields, problems
+
+
+def extract(message: str, collected: dict, history: list[dict], today: dt.date) -> tuple[dict, list[str]]:
+    user = json.dumps({
+        "today": today.isoformat(),
+        "collected_so_far": collected,
+        "recent_conversation": [{"role": m["role"], "content": m["content"]} for m in history[-HISTORY_TURNS:]],
+        "message": message,
+    }, indent=1)
+    try:
+        raw = json.loads(chat(EXTRACT_SYSTEM, user, json_mode=True))
+    except json.JSONDecodeError as e:
+        raise LLMError(f"the model did not return valid JSON ({e})") from e
+    return validate(raw, today)
+
+
+def merge(old: dict, new: dict) -> dict:
+    """New values win; anything the new message left empty keeps its earlier value."""
+    return {key: new.get(key) if new.get(key) not in (None, []) else old.get(key)
+            for key in ("intent", *FIELDS)} | {"preferences": new.get("preferences") or old.get("preferences") or []}
+
+
+# ---- 4. Tasks 2, 4, 6 and 8 ----
+
+def run_outlook(f: dict) -> ToolResult:
+    table = task_function("task2_outlook", "outlook")(f["month"])
+    return ToolResult({f"Reported incidents by neighbourhood, {calendar.month_name[f['month']]}": table},
+                      [INCIDENT_SOURCE])
+
+
+def run_hotels(f: dict) -> ToolResult:
+    hotels, meta = task_function("task4_hotels", "search")(
+        dt.date.fromisoformat(f["check_in"]), f["nights"], f["guests"], f["max_price_per_night"])
+    return ToolResult({"Hotels within budget, cheapest first": hotels}, [f"Hotel prices (Xotelo): {price_age(meta)}"])
+
+
+def run_best_month(f: dict) -> ToolResult:
+    table = task_function("task6_best_months", "best_months")()
+    return ToolResult({"Months ranked for a visit": table},
+                      ["Temperatures: city_temperature.csv (Homework 2/4), 2020-2024", INCIDENT_SOURCE])
+
+
+def run_places(f: dict) -> ToolResult:
+    attractions, neighbourhoods, meta = task_function("task8_attractions", "recommend")(
+        f["month"], f["max_price_per_night"])
+    month = calendar.month_name[f["month"]]
+    return ToolResult(
+        {f"Top 10 places to visit, {month}": attractions, f"Top 5 neighbourhoods, {month}": neighbourhoods},
+        [OSM_SOURCE, INCIDENT_SOURCE, f"Hotel prices (Xotelo): {price_age(meta)}"])
+
+
+RUNNERS = {"outlook": run_outlook, "hotels": run_hotels, "best_month": run_best_month, "places": run_places}
+
+
+# ---- 5. Grounded answer ----
+
+def grounded_answer(message: str, fields: dict, result: ToolResult) -> str | None:
+    """The LLM's answer from `result` only, or None if it fails the number check twice."""
+    tables = "\n\n".join(f"{name} (CSV):\n{df.to_csv(index=False)}" for name, df in result.tables.items())
+    data = (f"Traveler's request: {message}\n\nRequest details (JSON): {json.dumps(fields)}\n\n"
+            f"Sources: {'; '.join(result.sources)}\n\n{tables}")
+    prompt = data
+    for _ in range(2):
+        text = chat(ANSWER_SYSTEM, prompt)
+        bad = unsupported_numbers(text, data)
+        if not bad:
+            return text
+        prompt = (f"{data}\n\nYour previous answer used numbers that are not in the data ({', '.join(bad)}). "
+                  "Rewrite it using only numbers from the data.")
+    return None
+
+
+# ---- The whole turn ----
+
+def respond(message: str, collected: dict, history: list[dict], runners: dict = RUNNERS,
+            today: dt.date | None = None) -> Reply:
+    """One assistant turn. `collected` is the fields dict from the previous Reply ({} to start)."""
+    today = today or dt.date.today()
+    try:
+        new, problems = extract(message, collected, history, today)
+    except LLMError as e:
+        return Reply(f"Sorry, the language model is not available right now ({e}). Please try again.", collected)
+
+    if new["intent"] == "out_of_scope":
+        return Reply(f"Sorry, I can't help with that. {CAPABILITIES} I never make reservations or take payments.",
+                     collected)
+    if new["city"] and new["city"].split(",")[0].strip().lower() != CITY.lower():
+        return Reply(f"Sorry, SafeStay only covers {CITY}, so I can't help with {new['city']}.", collected)
+
+    fields = merge(collected, new)
+    fields["city"] = CITY  # the only city covered; a request that names no city is about it
+    notes = "".join(f"Note: {p}. " for p in problems)
+    intent = fields["intent"]
+    if intent is None:
+        return Reply(f"{notes}{CAPABILITIES} What would you like to know?", fields)
+    missing = [key for key in REQUIRED[intent] if fields[key] is None]
+    if missing:
+        asks = [ASK_FOR[key] for key in missing]
+        wanted = asks[0] if len(asks) == 1 else f"{', '.join(asks[:-1])} and {asks[-1]}"
+        return Reply(f"{notes}To {INTENTS[intent]}, I still need {wanted}.", fields)
+
+    try:
+        result = runners[intent](fields)
+    except TaskUnavailable as e:
+        return Reply(str(e), fields)
+    try:
+        text = grounded_answer(message, fields, result)
+    except LLMError:
+        text = None
+    if text is None:
+        text = "I could not write a summary that uses only numbers from the data, so here are the results."
+    return Reply(notes + text, fields, result.tables, result.sources)
