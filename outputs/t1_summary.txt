@@ -1,0 +1,54 @@
+Task 1 - Chicago incident data (data.cityofchicago.org, dataset ijzp-q8t2)
+
+Cleaning steps:
+  Raw rows, 2022-01-01 to 2024-12-31                      rows   764,129
+  Duplicate reports (same id)                             removed       0  rows   764,129
+  No valid date                                           removed       0  rows   764,129
+  No neighbourhood (community_area missing or not 1-77)   removed   1,097  rows   763,032
+  No valid coordinates (missing or 0)                     removed   9,442  rows   753,590
+  Outside the city (in no community-area polygon)         removed   2,526  rows   751,064
+
+Rows before cleaning: 764,129
+Rows after cleaning:  751,064 (13,065 removed)
+Neighbourhoods (community areas): 77
+Date range: 2022-01-01T00:00:00.000 to 2024-12-31T23:58:00.000
+
+Category mapping (primary_type -> category, rows):
+  OTHER OFFENSE                       other        46,809
+  WEAPONS VIOLATION                   other        25,084
+  NARCOTICS                           other        15,068
+  PUBLIC PEACE VIOLATION              other         2,535
+  INTERFERENCE WITH PUBLIC OFFICER    other         1,661
+  PROSTITUTION                        other           792
+  LIQUOR LAW VIOLATION                other           579
+  CONCEALED CARRY LICENSE VIOLATION   other           573
+  OBSCENITY                           other           139
+  GAMBLING                            other            46
+  PUBLIC INDECENCY                    other            20
+  OTHER NARCOTIC VIOLATION            other            14
+  NON-CRIMINAL                        other            11
+  BATTERY                             persons     130,503
+  ASSAULT                             persons      66,457
+  ROBBERY                             persons      28,986
+  OFFENSE INVOLVING CHILDREN          persons       5,041
+  CRIMINAL SEXUAL ASSAULT             persons       4,658
+  SEX OFFENSE                         persons       3,661
+  HOMICIDE                            persons       1,970
+  STALKING                            persons       1,460
+  INTIMIDATION                        persons         570
+  KIDNAPPING                          persons         350
+  HUMAN TRAFFICKING                   persons          34
+  THEFT                               property    170,305
+  CRIMINAL DAMAGE                     property     85,266
+  MOTOR VEHICLE THEFT                 property     72,030
+  DECEPTIVE PRACTICE                  property     47,924
+  BURGLARY                            property     23,355
+  CRIMINAL TRESPASS                   property     13,754
+  ARSON                               property      1,409
+
+Rows per category:
+  other        93,331
+  persons     243,690
+  property    414,043
+
+neighbourhood_month.parquet: 2,772 rows (77 neighbourhoods x 36 months), 751,064 incidents, 0 neighbourhood-months with no incidents

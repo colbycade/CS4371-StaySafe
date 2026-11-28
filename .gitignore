@@ -17,6 +17,7 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+cache/
 
 # Testing and tooling
 .pytest_cache/
@@ -32,6 +33,8 @@ htmlcov/
 .vscode/
 .idea/
 *.swp
+.cursor/
+.zcode/
 
 # Operating system files
 .DS_Store
@@ -53,6 +56,9 @@ data/raw/*
 data/cache/*
 !data/cache/.gitkeep
 
+# Cleaned intermediate datasets
+data/processed/
+
 # Large final datasets
 outputs/**/*.parquet
 
@@ -62,3 +68,14 @@ outputs/**/*.parquet
 
 # Submission archives
 *.zip
+
+# ai outputs
+graphify-out/
+.agents/
+CLAUDE.md
+AGENTS.md
+transcripts/
+skills-lock.json
+
+# marimo
+__marimo__/
