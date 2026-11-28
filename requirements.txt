@@ -1,0 +1,12 @@
+pyspark>=3.5,<3.6
+pandas
+numpy
+pyarrow
+requests
+python-dotenv
+groq
+google-genai
+streamlit
+scipy
+pydantic
+pytest
