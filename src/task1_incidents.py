@@ -40,6 +40,7 @@ from src.utils import geo
 BOUNDARIES_URL = "https://data.cityofchicago.org/resource/igwz-8jzy.geojson"
 RAW_INCIDENTS = RAW_DIR / "crimes_2022_2024.parquet"
 CLEAN_INCIDENTS = PROCESSED_DIR / "crimes_clean.parquet"
+PAGES_CACHE = CACHE_DIR / "socrata" / "crimes"
 T1_SUMMARY = OUTPUT_DIR / "t1_summary.txt"
 CATEGORIES = ("persons", "property", "other")
 
