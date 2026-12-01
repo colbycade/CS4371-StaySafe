@@ -11,8 +11,8 @@
 | 1 Incident pipeline (Spark) | 18 | Julian | `src/task1_incidents.py` | ✅ Done | `neighbourhood_month.parquet`, `t1_summary.txt` |
 | 2 Monthly outlook | 18 | Julian | `src/task2_outlook.py` | ✅ Done | `t2_outlook_{january,july}.csv`, `t2_summary_{january,july}.md` |
 | 3 LLM crime levels vs data | 18 | | `src/task3_llm_evaluation.py` | ⬜ Not started (empty file) | `t3_llm_answers.json`, `t3_comparison.csv`, `t3_metrics.txt` |
-| 4 Hotel search | 24 | | `src/task4_hotels.py` | ⬜ Not started (empty file) | `t4_hotels.csv`, `t4_nearby.csv` (≥ 2 hotels) |
-| 5 Assistant + web app | 20 | Everyone | `src/task5_assistant.py`, `app.py` | 🟡 Built; waits on T4, T8 | `t5_transcripts.md` (≥ 5 conversations) |
+| 4 Hotel search | 24 | Colby | `src/task4_hotels.py` | ✅ Done (56 hotels, Xotelo + cache fallback) | `t4_hotels.csv`, `t4_nearby.csv` (2 selected hotels, 37 alternatives within 2 km) |
+| 5 Assistant + web app | 20 | Everyone | `src/task5_assistant.py`, `app.py` | 🟡 Built; T4 wired in; waits on T8 | `t5_transcripts.md` (≥ 5 conversations) |
 | 6 Best month | 8 | Connor | `src/task6_best_months.py` | ✅ Done (top 3: Sep, Jun, May) | `t6_best_months.csv` |
 | 7 Evaluation | 12 | | `src/task7_evaluation.py` | ⬜ Not started (empty file); needs T5 done | `t7_evaluation.csv` |
 | 8 Attractions + neighbourhoods | 22 | | `src/task8_attractions.py` | ⬜ Not started (empty file) | `t8_attractions_<month>.csv`, `t8_neighbourhoods_<month>.csv`, `t8_summary_<month>.md` (≥ 2 months) |
@@ -23,13 +23,14 @@
 ### Open items
 
 - [ ] T3: Gemini Flash or Ollama as the second model (`GEMINI_API_KEY` / `OLLAMA_BASE_URL` are in config).
-- [ ] T4: haversine in `src/utils/geo.py` (T4 nearby hotels, T8 hotels within 1 km); ray casting already there.
-- [ ] T4: Xotelo backup source and cached-price fallback labelled with its age.
+- [ ] T4: fill REPORT §5.3 (hotel count, check-in dates, retrieval timestamps, what the user sees when Xotelo is
+      down and cached prices are used).
 - [ ] T6: write up the scoring rule in REPORT §5.5. Implemented: score = 100 × (0.7 × closeness to 70 °F +
       0.3 × fewer incidents), both min-max scaled over the 12 months; temperatures 2020–2024, incidents 2022–2024.
 - [ ] T7: ≥ 20 hand-labelled requests (Appendix B + ours); measure field accuracy, number-check pass rate,
       follow-up/decline accuracy, time and API calls per request.
-- [ ] T8: attraction and neighbourhood scoring rules (go in the report).
+- [ ] T8: attraction and neighbourhood scoring rules (go in the report). Use `haversine_km` from
+      `src/utils/geo.py` for hotels within 1 km.
 - [ ] T5: record `t5_transcripts.md`, incl. one missing-field and one out-of-scope conversation.
 - [ ] Final README (install, env vars, run each task and the app).
 - [ ] Submission ZIP `<GroupNumber>-Chicago-GP2.zip`: code, README, cache (if < 200 MB), all outputs, report PDF,
@@ -69,10 +70,10 @@ streamlit run app.py                 # http://localhost:8501
 - T1 downloads into `data/raw/` unless already there and caches every Socrata page under
   `data/cache/socrata/crimes/`.
 - T2 writes the 15-row list and the LLM summary per month; the summary is kept only if it passes the number check.
-- T4 writes all retrieved hotels to `outputs/t4_hotels.csv` and nearby
-  alternatives for two automatically selected hotels to `outputs/t4_nearby.csv`.
-  Per-site offers are stored as JSON in the `site_prices` CSV column.
-  Run T1 first so the monthly Task 2 top-five areas are available.
+- T4 (`python -m src.task4_hotels [month] [--max-price 200] [--refresh]`) writes all retrieved hotels to
+  `outputs/t4_hotels.csv` and nearby alternatives for two automatically selected hotels to
+  `outputs/t4_nearby.csv`. Per-site offers are stored as JSON in the `site_prices` CSV column. Xotelo responses
+  are cached under `data/cache/xotelo/`; a failed refresh falls back to the cache and sets `price_warning`.
 - The app has two pages: **Chat** (T5 assistant) and **Plan your trip** (month picker with T6 best months
   starred, budget, map of T2 incidents + T4 hotels + T8 attractions, tables). Clicking a row in a Neighbourhoods
   table outlines that area in purple and zooms the map to it; clearing the row zooms back out. Parts whose task
@@ -83,14 +84,15 @@ streamlit run app.py                 # http://localhost:8501
 | Path | Contents |
 | --- | --- |
 | `src/config.py` | Paths, API URLs, keys from `.env`, city/years, T1 offence → category mapping |
-| `src/utils/geo.py` | Community-area GeoJSON loader, hand-written ray-casting point-in-polygon (`find_area`) |
+| `src/utils/geo.py` | `haversine_km()`, community-area GeoJSON loader, hand-written ray-casting point-in-polygon (`find_area`) |
+| `src/utils/hotel_dates.py` | `reference_stay(month)`: check-in/out, nights, guests for the map's hotel price snapshot |
 | `src/utils/llm.py` | Groq `chat()` (temperature 0, ≥ 1 s between calls, cached in `data/cache/groq/`), `grounded_chat()` (number check + one retry) |
 | `src/utils/validation.py` | `unsupported_numbers()`: the number check shared by T2, T5, T8 |
 | `src/taskN_*.py` | One module per task, each runnable with `python -m` |
 | `app.py` | Streamlit web app (T5) |
 | `data/raw/` | Raw incidents Parquet (gitignored) |
 | `data/reference/` | `city_temperature.csv` (T6), `community_areas.geojson` |
-| `data/cache/` | API responses: `socrata/`, `boundaries/`, `groq/` (gitignored) |
+| `data/cache/` | API responses: `socrata/`, `boundaries/`, `groq/`, `xotelo/` (gitignored) |
 | `data/processed/` | `crimes_clean.parquet` (gitignored) |
 | `outputs/` | Task deliverables |
 | `task1.py` | Early marimo exploration notebook; not part of the pipeline |
@@ -103,10 +105,12 @@ docstring at the top of `src/task5_assistant.py`. Implement them with these exac
 | Function | Returns |
 | --- | --- |
 | `task2_outlook.get_lists(month)` | ✅ 15 rows (5 most, 5 largest seasonal increase, 5 fewest) with persons/property split |
-| `task4_hotels.search(check_in, nights, guests, max_price)` | `(DataFrame, PriceMeta)`: hotels within budget, cheapest first; price per site, cheapest site, stay total |
-| `task4_hotels.load_hotels()` | `(DataFrame, PriceMeta)`: all hotels with `name, lat, lon, neighbourhood` (as named in the T1 table), `cheapest_price` |
+| `task4_hotels.search(check_in, nights, guests, max_price)` | ✅ DataFrame: hotels within budget, cheapest first; price per site, cheapest site, stay total, `is_cheapest_in_budget`, `is_cheapest_outside_top5`, `in_top5_incident_areas` |
+| `task4_hotels.get_hotel_inventory(check_in, nights, guests)` | ✅ DataFrame: every hotel before budget filtering (hotels with no rates kept) |
+| `task4_hotels.find_nearby_hotels(hotels, selected_hotel_key)` | ✅ DataFrame: priced hotels within 2 km of the selected one, with `distance_km`, cheapest first; needs the full inventory |
+| `task4_hotels.load_hotels(month)` | ✅ DataFrame: all hotels priced for the month's 3-night, 2-guest reference stay; `name, lat, lon, neighbourhood, cheapest_price` |
 | `task6_best_months.best_months()` | ✅ DataFrame, one row per month: `month` (1–12), `avg_temp_f`, `temp_distance_f`, `avg_incidents`, `score` (higher = better), `rank` (1 = best) |
-| `task8_attractions.recommend(month, max_price)` | `(top10_attractions, top5_neighbourhoods, PriceMeta)`; attractions need `name, lat, lon` |
+| `task8_attractions.recommend(month, max_price)` | `(top10_attractions, top5_neighbourhoods)`; attractions need `name, lat, lon`; hotel prices carry their source and retrieval time |
 | `task8_attractions.summarise(month, attractions, neighbourhoods)` | Number-checked summary string, or `None` |
 
 Hotel tables include `price_source` (`live` or `cached`) and `retrieved_at` (ISO-8601 with time zone) on each hotel row. `price_warning` is `None` normally and contains a notice when a failed API refresh used cached data. The UI derives and displays each price's age. Map reference prices use tomorrow when the selected month is the current month and tomorrow is still within it; otherwise they use the first day of the selected month's next occurrence. The 3-night and 2-guest defaults are configured in `src/config.py`; this reference stay is shown separately from a traveler's actual trip dates.
