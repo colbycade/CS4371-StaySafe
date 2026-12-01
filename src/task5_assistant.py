@@ -14,16 +14,16 @@ that part is not available yet.
       the 15 rows (5 most incidents, 5 largest seasonal increase, 5 fewest) with the persons/property split.
   task4_hotels.search(check_in: date, nights: int, guests: int, max_price: float) -> DataFrame
       hotels within budget, cheapest first: price per booking site, cheapest site, total for the stay,
-      plus hotel_key and price_source and retrieved_at for each hotel's rates response.
+      plus hotel_key, price_source, retrieved_at and nullable price_warning for each hotel's rates response.
   task4_hotels.get_hotel_inventory(check_in: date, nights: int, guests: int) -> DataFrame
       the complete hotel inventory for those stay details, before budget filtering; includes hotel_key,
-      coordinates, neighbourhood, cheapest_price, price_source and retrieved_at where rates were returned.
+      coordinates, neighbourhood, cheapest_price, price_source, retrieved_at and nullable price_warning.
   task4_hotels.find_nearby_hotels(hotels: DataFrame, selected_hotel_key: str) -> DataFrame
       requires the complete get_hotel_inventory result; returns every other hotel with a price within 2 km,
       with the original columns plus distance_km, cheapest first.
   task4_hotels.load_hotels(month: int) -> DataFrame
       every Task 4 hotel priced for the next occurrence of that month, using a 3-night, 2-guest reference stay;
-      includes name, lat, lon, neighbourhood, cheapest_price, price_source and retrieved_at.
+      includes name, lat, lon, neighbourhood, cheapest_price, price_source, retrieved_at and nullable price_warning.
   task6_best_months.best_months() -> DataFrame
       one row per month, ranked by the Task 6 score; the web app uses the columns month (1-12), avg_temp_f,
       avg_incidents, score (higher is better) and rank (1 = best).

@@ -32,9 +32,21 @@ class XoteloAPIError(RuntimeError):
 
 @dataclass(frozen=True)
 class XoteloResponse:
+    """One API response; warning is set only when a failed refresh uses cached data."""
+
     payload: dict[str, Any]
     source: Literal["live", "cached"]
     retrieved_at: str
+    warning: str | None = None
+
+
+def hotel_price_metadata(response: XoteloResponse) -> dict[str, str | None]:
+    """Return the per-hotel columns to copy from a rates response into the hotel DataFrame."""
+    return {
+        "price_source": response.source,
+        "retrieved_at": response.retrieved_at,
+        "price_warning": response.warning,
+    }
 
 
 def _xotelo_cache_path(endpoint: str, params: Mapping[str, str | int]) -> Path:
@@ -49,13 +61,14 @@ def _xotelo_cache_path(endpoint: str, params: Mapping[str, str | int]) -> Path:
     return XOTELO_CACHE_DIR / f"{digest}.json"
 
 
-def _read_xotelo_cache(path: Path) -> XoteloResponse:
+def _read_xotelo_cache(path: Path, warning: str | None = None) -> XoteloResponse:
     entry = json.loads(path.read_text(encoding="utf-8"))
     # Mark this call as cached while retaining when the underlying response was retrieved.
     return XoteloResponse(
         payload=entry["payload"],
         source="cached",
         retrieved_at=entry["retrieved_at"],
+        warning=warning,
     )
 
 
@@ -100,7 +113,10 @@ def xotelo_get(
                     raise XoteloAPIError(f"Xotelo {endpoint} request failed: {payload['error']}")
             except (requests.RequestException, XoteloAPIError) as e:
                 if path.exists():
-                    return _read_xotelo_cache(path)
+                    return _read_xotelo_cache(
+                        path,
+                        warning=f"Xotelo request failed; using cached data ({e}).",
+                    )
                 raise XoteloAPIError(
                     f"Xotelo {endpoint} unavailable and no matching cached response exists: {e}"
                 ) from e
