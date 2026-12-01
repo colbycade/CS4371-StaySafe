@@ -23,7 +23,7 @@
 ### Open items
 
 - [ ] T3: Gemini Flash or Ollama as the second model (`GEMINI_API_KEY` / `OLLAMA_BASE_URL` are in config).
-- [ ] T4: haversine in `src/utils/geo.py` (T4 nearby hotels, T8 hotels within 1 km); ray casting already there.
+- [ ] T8: use haversine from `src/utils/geo.py` for hotels within 1 km.
 - [ ] T4: Xotelo backup source and cached-price fallback labelled with its age.
 - [ ] T6: choose and justify the scoring rule (goes in the report).
 - [ ] T7: ≥ 20 hand-labelled requests (Appendix B + ours); measure field accuracy, number-check pass rate,
@@ -97,7 +97,9 @@ docstring at the top of `src/task5_assistant.py`. Implement them with these exac
 | Function | Returns |
 | --- | --- |
 | `task2_outlook.get_lists(month)` | ✅ 15 rows (5 most, 5 largest seasonal increase, 5 fewest) with persons/property split |
-| `task4_hotels.search(check_in, nights, guests, max_price)` | DataFrame: hotels within budget, cheapest first; price per site, cheapest site, stay total, and per-hotel `price_source` / `retrieved_at` |
+| `task4_hotels.search(check_in, nights, guests, max_price)` | DataFrame: hotels within budget, cheapest first; includes `hotel_key`, price per site, cheapest site, stay total, and per-hotel `price_source` / `retrieved_at` |
+| `task4_hotels.get_hotel_inventory(check_in, nights, guests)` | DataFrame: complete hotel inventory for the stay before budget filtering; includes `hotel_key`, coordinates, neighbourhood, cheapest price, and price metadata where rates were returned |
+| `task4_hotels.find_nearby_hotels(hotels, selected_hotel_key)` | DataFrame: every other hotel with a price within 2 km of the selected hotel, including `distance_km`, sorted cheapest first; requires the full unfiltered inventory |
 | `task4_hotels.load_hotels(month)` | DataFrame: all hotels for the next occurrence of that month, using a 3-night, 2-guest reference stay; includes per-hotel `price_source` / `retrieved_at` |
 | `task6_best_months.best_months()` | DataFrame, one row per month: `month` (1–12), `avg_temp_f`, `avg_incidents`, `score` (higher = better), `rank` (1 = best) |
 | `task8_attractions.recommend(month, max_price)` | `(top10_attractions, top5_neighbourhoods)`; any hotel prices shown include their source and retrieval time |
