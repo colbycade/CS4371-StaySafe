@@ -11,7 +11,7 @@
 | 1 Incident pipeline (Spark) | 18 | Julian | `src/task1_incidents.py` | ✅ Done | `neighbourhood_month.parquet`, `t1_summary.txt` |
 | 2 Monthly outlook | 18 | Julian | `src/task2_outlook.py` | ✅ Done (uncommitted) | `t2_outlook_{january,july}.csv`, `t2_summary_{january,july}.md` |
 | 3 LLM crime levels vs data | 18 | | `src/task3_llm_evaluation.py` | ⬜ Not started (empty file) | `t3_llm_answers.json`, `t3_comparison.csv`, `t3_metrics.txt` |
-| 4 Hotel search | 24 | | `src/task4_hotels.py` | 🟡 Listing/cache/nearby helpers and one-hotel rate parser; bulk rates/search pending | `t4_hotels.csv`, `t4_nearby.csv` (≥ 2 hotels) |
+| 4 Hotel search | 24 | | `src/task4_hotels.py` | 🟡 Listing/cache/nearby helpers, per-hotel rates, and full-inventory builder; search/exports pending | `t4_hotels.csv`, `t4_nearby.csv` (≥ 2 hotels) |
 | 5 Assistant + web app | 20 | Everyone | `src/task5_assistant.py`, `app.py` | 🟡 Built; waits on T4, T6, T8 | `t5_transcripts.md` (≥ 5 conversations) |
 | 6 Best month | 8 | | `src/task6_best_months.py` | ⬜ Not started (empty file) | `t6_best_months.csv` |
 | 7 Evaluation | 12 | | `src/task7_evaluation.py` | ⬜ Not started (empty file); needs T5 done | `t7_evaluation.csv` |
@@ -24,8 +24,7 @@
 
 - [ ] T3: Gemini Flash or Ollama as the second model (`GEMINI_API_KEY` / `OLLAMA_BASE_URL` are in config).
 - [ ] T8: use haversine from `src/utils/geo.py` for hotels within 1 km.
-- [ ] T4: Xotelo backup source and cached-price fallback labelled with its age.
-- [ ] T4: retrieve rates for the full inventory, implement `search()` / `load_hotels()`, and export both required CSVs.
+- [ ] T4: implement `search()` / `load_hotels()` and export both required CSVs.
 - [ ] T6: choose and justify the scoring rule (goes in the report).
 - [ ] T7: ≥ 20 hand-labelled requests (Appendix B + ours); measure field accuracy, number-check pass rate,
       follow-up/decline accuracy, time and API calls per request.
@@ -99,7 +98,7 @@ docstring at the top of `src/task5_assistant.py`. Implement them with these exac
 | --- | --- |
 | `task2_outlook.get_lists(month)` | ✅ 15 rows (5 most, 5 largest seasonal increase, 5 fewest) with persons/property split |
 | `task4_hotels.search(check_in, nights, guests, max_price)` | DataFrame: hotels within budget, cheapest first; includes `hotel_key`, price per site, cheapest site, stay total, `price_source`, `retrieved_at`, and nullable `price_warning` |
-| `task4_hotels.get_hotel_inventory(check_in, nights, guests)` | DataFrame: complete hotel inventory for the stay before budget filtering; includes `hotel_key`, coordinates, neighbourhood, cheapest price, `price_source`, `retrieved_at`, and nullable `price_warning` |
+| `task4_hotels.get_hotel_inventory(check_in, nights, guests)` | DataFrame: complete inventory before budget filtering; includes `hotel_key`, coordinates, neighbourhood, per-site `site_prices`, `cheapest_site`, nightly `cheapest_price`, `stay_total`, `price_source`, `retrieved_at`, and nullable `price_warning`. Hotels with no rates remain present. |
 | `task4_hotels.find_nearby_hotels(hotels, selected_hotel_key)` | DataFrame: every other hotel with a price within 2 km of the selected hotel, including `distance_km`, sorted cheapest first; requires the full unfiltered inventory |
 | `task4_hotels.load_hotels(month)` | DataFrame: all hotels for the next occurrence of that month, using a 3-night, 2-guest reference stay; includes per-hotel `price_source`, `retrieved_at`, and nullable `price_warning` |
 | `task6_best_months.best_months()` | DataFrame, one row per month: `month` (1–12), `avg_temp_f`, `avg_incidents`, `score` (higher = better), `rank` (1 = best) |

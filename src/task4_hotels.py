@@ -20,7 +20,7 @@ NEARBY_RADIUS_KM = 2.0
 NEARBY_REQUIRED_COLUMNS = {"hotel_key", "lat", "lon", "cheapest_price"}
 HOTEL_LIST_LIMIT = 60
 MIN_HOTEL_LISTINGS = 50
-HOTEL_RATE_COLUMNS = [
+HOTEL_RATE_OFFER_COLUMNS = [
     "hotel_key",
     "site_code",
     "site_name",
@@ -28,6 +28,23 @@ HOTEL_RATE_COLUMNS = [
     "stay_total",
     "currency",
     "tax",
+]
+HOTEL_RATE_COLUMNS = [
+    *HOTEL_RATE_OFFER_COLUMNS,
+    "price_source",
+    "retrieved_at",
+    "price_warning",
+]
+HOTEL_INVENTORY_COLUMNS = [
+    "hotel_key",
+    "name",
+    "lat",
+    "lon",
+    "neighbourhood",
+    "site_prices",
+    "cheapest_site",
+    "cheapest_price",
+    "stay_total",
     "price_source",
     "retrieved_at",
     "price_warning",
@@ -217,12 +234,29 @@ def get_hotel_rates(
     check_in: dt.date,
     nights: int,
     guests: int,
+    *,
+    refresh: bool = False,
 ) -> pd.DataFrame:
     """Return one row per available booking-site rate for one hotel and stay.
 
     Xotelo rates are per room per night. `stay_total` multiplies that rate by the
     requested nights; tax is retained separately as returned by the API.
     """
+    rates, response = _fetch_hotel_rates(hotel_key, check_in, nights, guests, refresh=refresh)
+    for column, value in hotel_price_metadata(response).items():
+        rates[column] = value
+    return rates[HOTEL_RATE_COLUMNS]
+
+
+def _fetch_hotel_rates(
+    hotel_key: str,
+    check_in: dt.date,
+    nights: int,
+    guests: int,
+    *,
+    refresh: bool,
+) -> tuple[pd.DataFrame, XoteloResponse]:
+    """Fetch and parse site rates while retaining response metadata for empty-rate cases."""
     if not isinstance(hotel_key, str) or not hotel_key.strip():
         raise ValueError("hotel_key must be a non-empty string")
     if not isinstance(check_in, dt.date) or isinstance(check_in, dt.datetime):
@@ -243,6 +277,7 @@ def get_hotel_rates(
             "adults": guests,
             "currency": "USD",
         },
+        refresh=refresh,
     )
     result = response.payload.get("result")
     if not isinstance(result, dict) or not isinstance(result.get("rates"), list):
@@ -267,10 +302,47 @@ def get_hotel_rates(
                 "stay_total": nightly_price * nights,
                 "currency": result.get("currency", "USD"),
                 "tax": offer.get("tax"),
+            }
+        )
+    return pd.DataFrame(rows, columns=HOTEL_RATE_OFFER_COLUMNS), response
+
+
+def get_hotel_inventory(
+    check_in: dt.date,
+    nights: int,
+    guests: int,
+    *,
+    refresh: bool = False,
+) -> pd.DataFrame:
+    """Return all listed hotels with site rates and per-hotel response metadata.
+
+    `cheapest_price` is the lowest nightly rate; `stay_total` is that offer multiplied
+    by the requested nights. Hotels with no returned rates remain in the inventory.
+    """
+    rows = []
+    for hotel in load_hotel_listings().to_dict("records"):
+        rates, response = _fetch_hotel_rates(
+            hotel["hotel_key"],
+            check_in,
+            nights,
+            guests,
+            refresh=refresh,
+        )
+        rates = rates.sort_values("nightly_price", kind="stable")
+        cheapest = rates.iloc[0] if not rates.empty else None
+        rows.append(
+            {
+                **hotel,
+                "site_prices": rates[
+                    ["site_code", "site_name", "nightly_price", "stay_total", "currency", "tax"]
+                ].to_dict("records"),
+                "cheapest_site": cheapest["site_name"] if cheapest is not None else None,
+                "cheapest_price": cheapest["nightly_price"] if cheapest is not None else None,
+                "stay_total": cheapest["stay_total"] if cheapest is not None else None,
                 **hotel_price_metadata(response),
             }
         )
-    return pd.DataFrame(rows, columns=HOTEL_RATE_COLUMNS)
+    return pd.DataFrame(rows, columns=HOTEL_INVENTORY_COLUMNS)
 
 
 def find_nearby_hotels(hotels: pd.DataFrame, selected_hotel_key: str) -> pd.DataFrame:

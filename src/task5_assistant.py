@@ -17,7 +17,8 @@ that part is not available yet.
       plus hotel_key, price_source, retrieved_at and nullable price_warning for each hotel's rates response.
   task4_hotels.get_hotel_inventory(check_in: date, nights: int, guests: int) -> DataFrame
       the complete hotel inventory for those stay details, before budget filtering; includes hotel_key,
-      coordinates, neighbourhood, cheapest_price, price_source, retrieved_at and nullable price_warning.
+      coordinates, neighbourhood, all site_prices, cheapest_site, nightly cheapest_price, stay_total,
+      price_source, retrieved_at and nullable price_warning. Hotels with no returned rates remain in the inventory.
   task4_hotels.find_nearby_hotels(hotels: DataFrame, selected_hotel_key: str) -> DataFrame
       requires the complete get_hotel_inventory result; returns every other hotel with a price within 2 km,
       with the original columns plus distance_km, cheapest first.
