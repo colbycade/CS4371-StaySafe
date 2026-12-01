@@ -17,6 +17,7 @@ import streamlit as st
 from src import task2_outlook as task2
 from src import task5_assistant as assistant
 from src.config import CITY, COMMUNITY_AREAS, END_YEAR, GROQ_MODEL, START_YEAR
+from src.utils.hotel_dates import reference_stay
 from src.utils.llm import LLMError
 
 # Hotel searches stay uncached here so their live/cached price labels stay true; Task 4 caches API responses itself.
@@ -110,8 +111,9 @@ def load_best_months() -> pd.DataFrame:
 
 
 @st.cache_data(show_spinner=False)
-def load_hotels():
-    return assistant.task_function("task4_hotels", "load_hotels")()
+def load_hotels(month: int, cache_day: dt.date) -> pd.DataFrame:
+    """Cache by day because a current-month reference stay can roll to next year."""
+    return assistant.task_function("task4_hotels", "load_hotels")(month)
 
 
 @st.cache_data(show_spinner=False)
@@ -121,7 +123,7 @@ def load_places(month: int, budget: float):
 
 @st.cache_data(show_spinner=False)
 def places_summary(month: int, budget: float) -> str | None:
-    attractions, neighbourhoods, _ = load_places(month, budget)
+    attractions, neighbourhoods = load_places(month, budget)
     return assistant.task_function("task8_attractions", "summarise")(month, attractions, neighbourhoods)
 
 
@@ -208,7 +210,11 @@ def trip_map(month: int, hotels: pd.DataFrame | None, attractions: pd.DataFrame 
         legend.append(f"Purple outline: {focus} (selected row).")
     if hotels is not None:
         layers.append(point_layer(hotels.assign(
-            detail=[f"from ${p:,.0f} per night, {n}" for p, n in zip(hotels["cheapest_price"], hotels["neighbourhood"])]),
+            detail=[
+                f"from ${price:,.0f} per night, {neighbourhood}; {age}"
+                for price, neighbourhood, age in zip(
+                    hotels["cheapest_price"], hotels["neighbourhood"], hotels["price_age"])
+            ]),
             HOTEL_COLOUR))
         legend.append("Blue: hotels within budget.")
     if attractions is not None:
@@ -284,7 +290,7 @@ def months_tab(months: pd.DataFrame, month: int, best: list[int]) -> None:
     st.dataframe(months.sort_values("rank"), hide_index=True)
 
 
-def hotels_tab(hotels: pd.DataFrame, meta: dict, most: set[str]) -> None:
+def hotels_tab(hotels: pd.DataFrame, most: set[str]) -> None:
     hotels = hotels.sort_values("cheapest_price")
     outside = hotels[~hotels["neighbourhood"].isin(most)]
     left, right = st.columns(2)
@@ -296,10 +302,12 @@ def hotels_tab(hotels: pd.DataFrame, meta: dict, most: set[str]) -> None:
         else:
             column.metric(label, f"${rows['cheapest_price'].iloc[0]:,.0f}")
             column.caption(f"{rows['name'].iloc[0]} ({rows['neighbourhood'].iloc[0]})")
-    st.dataframe(hotels[["name", "neighbourhood", "cheapest_price"]], hide_index=True, column_config={
+    st.dataframe(hotels[["name", "neighbourhood", "cheapest_price", "price_source", "retrieved_at", "price_age"]],
+                 hide_index=True, column_config={
         "name": "Hotel", "neighbourhood": "Neighbourhood",
-        "cheapest_price": st.column_config.NumberColumn("Cheapest per night", format="$%.0f")})
-    st.caption(md(f"Hotel prices (Xotelo): {assistant.price_age(meta)}. Prices for your own dates: ask in Chat."))
+        "cheapest_price": st.column_config.NumberColumn("Cheapest per night", format="$%.0f"),
+        "price_source": "Price source", "retrieved_at": "Retrieved at", "price_age": "Price age"})
+    st.caption("Prices are reference prices, not quotes for your trip. For prices on your own dates, ask in Chat.")
 
 
 def plan_page() -> None:
@@ -323,17 +331,18 @@ def plan_page() -> None:
     budget = float(stats[0].number_input("Max price per night (USD)", min_value=20, value=200, step=10))
     name = calendar.month_name[month]
 
-    hotels = meta = attractions = neighbourhoods = None
+    hotels = attractions = neighbourhoods = None
+    check_in, check_out, reference_nights, reference_guests = reference_stay(month, today)
     with st.spinner("Loading hotels and places..."):
         lists = outlook_lists(month)
         try:
-            all_hotels, meta = load_hotels()
+            all_hotels = assistant.add_price_age_column(load_hotels(month, today))
             hotels = all_hotels[all_hotels["cheapest_price"] <= budget]
-            sources.append(f"Hotel prices (Xotelo): {assistant.price_age(meta)}")
+            sources.append("Hotel prices: Xotelo")
         except assistant.TaskUnavailable as e:
             hotels_error = str(e)
         try:
-            attractions, neighbourhoods, _ = load_places(month, budget)
+            attractions, neighbourhoods = load_places(month, budget)
             sources.append(assistant.OSM_SOURCE)
         except assistant.TaskUnavailable as e:
             places_error = str(e)
@@ -355,6 +364,10 @@ def plan_page() -> None:
     map_column, summary_column = st.columns([3, 2])
     with map_column:
         trip_map(month, hotels, attractions, focus and focus[1])
+        st.caption(
+            f"Hotel reference stay: {check_in:%Y-%m-%d} to {check_out:%Y-%m-%d}, "
+            f"{reference_nights} nights, {reference_guests} guests."
+        )
     with summary_column.container(height=620, border=False):
         st.subheader(f"{name} at a glance")
         with st.spinner("Writing the summary..."):
@@ -391,7 +404,7 @@ def plan_page() -> None:
         if hotels is None:
             st.info(hotels_error)
         else:
-            hotels_tab(hotels, meta, most)
+            hotels_tab(hotels, most)
     with all_months_tab:
         if months is None:
             st.info(months_error)

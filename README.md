@@ -69,6 +69,10 @@ streamlit run app.py                 # http://localhost:8501
 - T1 downloads into `data/raw/` unless already there and caches every Socrata page under
   `data/cache/socrata/crimes/`.
 - T2 writes the 15-row list and the LLM summary per month; the summary is kept only if it passes the number check.
+- T4 writes all retrieved hotels to `outputs/t4_hotels.csv` and nearby
+  alternatives for two automatically selected hotels to `outputs/t4_nearby.csv`.
+  Per-site offers are stored as JSON in the `site_prices` CSV column.
+  Run T1 first so the monthly Task 2 top-five areas are available.
 - The app has two pages: **Chat** (T5 assistant) and **Plan your trip** (month picker with T6 best months
   starred, budget, map of T2 incidents + T4 hotels + T8 attractions, tables). Clicking a row in a Neighbourhoods
   table outlines that area in purple and zooms the map to it; clearing the row zooms back out. Parts whose task
@@ -105,7 +109,7 @@ docstring at the top of `src/task5_assistant.py`. Implement them with these exac
 | `task8_attractions.recommend(month, max_price)` | `(top10_attractions, top5_neighbourhoods, PriceMeta)`; attractions need `name, lat, lon` |
 | `task8_attractions.summarise(month, attractions, neighbourhoods)` | Number-checked summary string, or `None` |
 
-`PriceMeta = {"source": "live" | "cached", "retrieved_at": <ISO-8601 with time zone>}`
+Hotel tables include `price_source` (`live` or `cached`) and `retrieved_at` (ISO-8601 with time zone) on each hotel row. `price_warning` is `None` normally and contains a notice when a failed API refresh used cached data. The UI derives and displays each price's age. Map reference prices use tomorrow when the selected month is the current month and tomorrow is still within it; otherwise they use the first day of the selected month's next occurrence. The 3-night and 2-guest defaults are configured in `src/config.py`; this reference stay is shown separately from a traveler's actual trip dates.
 
 ## Conventions (from the spec's ground rules)
 
