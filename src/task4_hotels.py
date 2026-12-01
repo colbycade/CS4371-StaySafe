@@ -1,5 +1,6 @@
 """Task 4 hotel-result helpers."""
 
+import argparse
 import datetime as dt
 import hashlib
 import json
@@ -13,7 +14,7 @@ from typing import Any, Literal, Mapping
 import pandas as pd
 import requests
 
-from src.config import CACHE_DIR, XOTELO_LOCATION_KEY, XOTELO_URL
+from src.config import CACHE_DIR, OUTPUT_DIR, XOTELO_LOCATION_KEY, XOTELO_URL
 from src.utils.geo import find_area, haversine_km, load_community_areas
 from src.utils.hotel_dates import reference_stay
 
@@ -346,6 +347,25 @@ def get_hotel_inventory(
     return pd.DataFrame(rows, columns=HOTEL_INVENTORY_COLUMNS)
 
 
+def _top_five_incident_neighbourhoods(month: int) -> set[str]:
+    from src.task2_outlook import MOST, get_lists
+
+    monthly_lists = get_lists(month)
+    if not {"list", "neighbourhood"}.issubset(monthly_lists.columns):
+        raise ValueError("Task 2 results are missing list or neighbourhood columns")
+    top_five = set(
+        monthly_lists.loc[
+            monthly_lists["list"].eq(MOST), "neighbourhood"
+        ].dropna()
+    )
+    if len(top_five) != 5:
+        raise ValueError(
+            "Task 2 must return exactly five distinct neighbourhoods "
+            "in its most-reported-incidents list"
+        )
+    return top_five
+
+
 def search(
     check_in: dt.date,
     nights: int,
@@ -363,22 +383,7 @@ def search(
     ):
         raise ValueError("max_price must be a finite positive amount")
 
-    from src.task2_outlook import MOST, get_lists
-
-    monthly_lists = get_lists(check_in.month)
-    if not {"list", "neighbourhood"}.issubset(monthly_lists.columns):
-        raise ValueError("Task 2 results are missing list or neighbourhood columns")
-    top_five = set(
-        monthly_lists.loc[
-            monthly_lists["list"].eq(MOST), "neighbourhood"
-        ].dropna()
-    )
-    if len(top_five) != 5:
-        raise ValueError(
-            "Task 2 must return exactly five distinct neighbourhoods "
-            "in its most-reported-incidents list"
-        )
-
+    top_five = _top_five_incident_neighbourhoods(check_in.month)
     hotels = get_hotel_inventory(check_in, nights, guests)
     affordable = hotels.loc[
         hotels["cheapest_price"].notna() & hotels["cheapest_price"].le(max_price)
@@ -393,6 +398,87 @@ def search(
         if len(outside_top_five):
             affordable.loc[outside_top_five[0], "is_cheapest_outside_top5"] = True
     return affordable
+
+
+def _json_safe(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {key: _json_safe(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_json_safe(item) for item in value]
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    return value
+
+
+def _hotel_csv_frame(hotels: pd.DataFrame) -> pd.DataFrame:
+    result = hotels.copy()
+    if "site_prices" in result:
+        result["site_prices"] = result["site_prices"].map(
+            lambda offers: json.dumps(_json_safe(offers), separators=(",", ":"), allow_nan=False)
+        )
+    return result
+
+
+def write_outputs(month: int, max_price: float = 200.0, *, refresh: bool = False) -> tuple[Path, Path]:
+    """Write the full priced inventory and nearby examples for two selected hotels."""
+    if isinstance(month, bool) or not isinstance(month, int) or not 1 <= month <= 12:
+        raise ValueError("month must be an integer from 1 to 12")
+    if (
+        isinstance(max_price, bool)
+        or not isinstance(max_price, (int, float))
+        or not math.isfinite(max_price)
+        or max_price <= 0
+    ):
+        raise ValueError("max_price must be a finite positive amount")
+
+    top_five = _top_five_incident_neighbourhoods(month)
+    check_in, _, nights, guests = reference_stay(month)
+    hotels = get_hotel_inventory(check_in, nights, guests, refresh=refresh)
+
+    prices = pd.to_numeric(hotels["cheapest_price"], errors="coerce")
+    hotels = hotels.copy()
+    hotels["in_top5_incident_areas"] = hotels["neighbourhood"].isin(top_five)
+    hotels["within_budget"] = prices.notna() & prices.le(max_price)
+    hotels["is_cheapest_in_budget"] = False
+    hotels["is_cheapest_outside_top5"] = False
+
+    priced = hotels.loc[prices.notna()].sort_values("cheapest_price", kind="stable")
+    affordable = priced.loc[priced["cheapest_price"].le(max_price)]
+    if not affordable.empty:
+        hotels.loc[affordable.index[0], "is_cheapest_in_budget"] = True
+        affordable_outside_top5 = affordable.loc[~affordable["in_top5_incident_areas"]]
+        if not affordable_outside_top5.empty:
+            hotels.loc[affordable_outside_top5.index[0], "is_cheapest_outside_top5"] = True
+
+    selected_keys = []
+    if not affordable.empty:
+        selected_keys.append(affordable.iloc[0]["hotel_key"])
+        if not affordable_outside_top5.empty:
+            second = affordable_outside_top5.iloc[0]["hotel_key"]
+            if second not in selected_keys:
+                selected_keys.append(second)
+    if len(selected_keys) < 2:
+        selected_keys.extend(
+            key for key in priced["hotel_key"] if key not in selected_keys
+        )
+    selected_keys = selected_keys[:2]
+    if len(selected_keys) < 2:
+        raise XoteloAPIError("At least two hotels with returned prices are needed for nearby examples")
+
+    nearby_frames = []
+    for selected_key in selected_keys:
+        selected = hotels.loc[hotels["hotel_key"].eq(selected_key)].iloc[0]
+        nearby = find_nearby_hotels(hotels, selected_key)
+        nearby.insert(0, "selected_hotel_name", selected["name"])
+        nearby.insert(0, "selected_hotel_key", selected_key)
+        nearby_frames.append(nearby)
+    nearby_output = pd.concat(nearby_frames, ignore_index=True)
+
+    hotels_path = OUTPUT_DIR / "t4_hotels.csv"
+    nearby_path = OUTPUT_DIR / "t4_nearby.csv"
+    _hotel_csv_frame(hotels).to_csv(hotels_path, index=False)
+    _hotel_csv_frame(nearby_output).to_csv(nearby_path, index=False)
+    return hotels_path, nearby_path
 
 
 def load_hotels(month: int) -> pd.DataFrame:
@@ -450,3 +536,18 @@ def find_nearby_hotels(hotels: pd.DataFrame, selected_hotel_key: str) -> pd.Data
     result = result.loc[nearby].copy()
     result["cheapest_price"] = prices.to_numpy()[nearby]
     return result.sort_values("cheapest_price", kind="stable").reset_index(drop=True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate the Task 4 hotel CSV deliverables.")
+    parser.add_argument("month", nargs="?", type=int, default=dt.date.today().month)
+    parser.add_argument("--max-price", type=float, default=200.0, help="Nightly USD budget (default: 200)")
+    parser.add_argument("--refresh", action="store_true", help="Refresh live Xotelo rates before using cache")
+    args = parser.parse_args()
+    hotels_path, nearby_path = write_outputs(args.month, args.max_price, refresh=args.refresh)
+    print(f"Wrote {hotels_path}")
+    print(f"Wrote {nearby_path}")
+
+
+if __name__ == "__main__":
+    main()

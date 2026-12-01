@@ -11,8 +11,8 @@
 | 1 Incident pipeline (Spark) | 18 | Julian | `src/task1_incidents.py` | ✅ Done | `neighbourhood_month.parquet`, `t1_summary.txt` |
 | 2 Monthly outlook | 18 | Julian | `src/task2_outlook.py` | ✅ Done (uncommitted) | `t2_outlook_{january,july}.csv`, `t2_summary_{january,july}.md` |
 | 3 LLM crime levels vs data | 18 | | `src/task3_llm_evaluation.py` | ⬜ Not started (empty file) | `t3_llm_answers.json`, `t3_comparison.csv`, `t3_metrics.txt` |
-| 4 Hotel search | 24 | | `src/task4_hotels.py` | 🟡 Core logic implemented (listing, rates/cache, inventory, budget search, monthly loader, nearby lookup); required CSV exports pending | `t4_hotels.csv`, `t4_nearby.csv` (≥ 2 hotels) |
-| 5 Assistant + web app | 20 | Everyone | `src/task5_assistant.py`, `app.py` | 🟡 Built; waits on T4, T6, T8 | `t5_transcripts.md` (≥ 5 conversations) |
+| 4 Hotel search | 24 | | `src/task4_hotels.py` | ✅ Core logic and required CSV exports complete; cached-price fallback included | `t4_hotels.csv` (56 hotels; 52 priced), `t4_nearby.csv` (37 alternatives for 2 hotels) |
+| 5 Assistant + web app | 20 | Everyone | `src/task5_assistant.py`, `app.py` | 🟡 Built; waits on T6, T8 | `t5_transcripts.md` (≥ 5 conversations) |
 | 6 Best month | 8 | | `src/task6_best_months.py` | ⬜ Not started (empty file) | `t6_best_months.csv` |
 | 7 Evaluation | 12 | | `src/task7_evaluation.py` | ⬜ Not started (empty file); needs T5 done | `t7_evaluation.csv` |
 | 8 Attractions + neighbourhoods | 22 | | `src/task8_attractions.py` | ⬜ Not started (empty file) | `t8_attractions_<month>.csv`, `t8_neighbourhoods_<month>.csv`, `t8_summary_<month>.md` (≥ 2 months) |
@@ -24,7 +24,6 @@
 
 - [ ] T3: Gemini Flash or Ollama as the second model (`GEMINI_API_KEY` / `OLLAMA_BASE_URL` are in config).
 - [ ] T8: use haversine from `src/utils/geo.py` for hotels within 1 km.
-- [ ] T4: generate `t4_hotels.csv` and `t4_nearby.csv` for at least two selected hotels.
 - [ ] T6: choose and justify the scoring rule (goes in the report).
 - [ ] T7: ≥ 20 hand-labelled requests (Appendix B + ours); measure field accuracy, number-check pass rate,
       follow-up/decline accuracy, time and API calls per request.
@@ -61,12 +60,17 @@ at import time, so T2 and `app.py` (which imports T2 directly) fail without it.
 ```sh
 python -m src.task1_incidents        # download 2022–2024 incidents (cached), clean, classify, summarise
 python -m src.task2_outlook 1 7      # month numbers, default 1 7
+python -m src.task4_hotels 12 --max-price 200  # full hotel inventory + nearby examples
 streamlit run app.py                 # http://localhost:8501
 ```
 
 - T1 downloads into `data/raw/` unless already there and caches every Socrata page under
   `data/cache/socrata/crimes/`.
 - T2 writes the 15-row list and the LLM summary per month; the summary is kept only if it passes the number check.
+- T4 writes all retrieved hotels to `outputs/t4_hotels.csv` and nearby
+  alternatives for two automatically selected hotels to `outputs/t4_nearby.csv`.
+  Per-site offers are stored as JSON in the `site_prices` CSV column.
+  Run T1 first so the monthly Task 2 top-five areas are available.
 - The app has two pages: **Chat** (T5 assistant) and **Plan your trip** (month picker with T6 best months
   starred, budget, map of T2 incidents + T4 hotels + T8 attractions, tables). Clicking a row in a Neighbourhoods
   table outlines that area in purple and zooms the map to it; clearing the row zooms back out. Parts whose task
