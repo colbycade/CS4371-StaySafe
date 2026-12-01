@@ -112,7 +112,7 @@ def load_best_months() -> pd.DataFrame:
 
 @st.cache_data(show_spinner=False)
 def load_hotels(month: int, cache_day: dt.date) -> pd.DataFrame:
-    """Cache by day because the reference stay can roll to the next year's month."""
+    """Cache by day because a current-month reference stay can roll to next year."""
     return assistant.task_function("task4_hotels", "load_hotels")(month)
 
 

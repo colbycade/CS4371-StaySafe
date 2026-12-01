@@ -20,6 +20,8 @@ OUTPUT_DIR = ROOT_DIR / "outputs"
 CITY = "Chicago"
 START_YEAR = 2022
 END_YEAR = 2024
+REFERENCE_STAY_NIGHTS = 3
+REFERENCE_STAY_GUESTS = 2
 
 # Task 1 `category` column: Chicago `primary_type` -> category. Based on the FBI NIBRS split into crimes
 # against persons, property and society ("other"), except robbery (persons) and criminal trespass
