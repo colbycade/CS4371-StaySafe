@@ -345,6 +345,55 @@ def get_hotel_inventory(
     return pd.DataFrame(rows, columns=HOTEL_INVENTORY_COLUMNS)
 
 
+def search(
+    check_in: dt.date,
+    nights: int,
+    guests: int,
+    max_price: float,
+) -> pd.DataFrame:
+    """Return in-budget hotels with Task 2 top-five membership and cheapest-option flags."""
+    if not isinstance(check_in, dt.date) or isinstance(check_in, dt.datetime):
+        raise TypeError("check_in must be a date")
+    if (
+        isinstance(max_price, bool)
+        or not isinstance(max_price, (int, float))
+        or not math.isfinite(max_price)
+        or max_price <= 0
+    ):
+        raise ValueError("max_price must be a finite positive amount")
+
+    from src.task2_outlook import MOST, get_lists
+
+    monthly_lists = get_lists(check_in.month)
+    if not {"list", "neighbourhood"}.issubset(monthly_lists.columns):
+        raise ValueError("Task 2 results are missing list or neighbourhood columns")
+    top_five = set(
+        monthly_lists.loc[
+            monthly_lists["list"].eq(MOST), "neighbourhood"
+        ].dropna()
+    )
+    if len(top_five) != 5:
+        raise ValueError(
+            "Task 2 must return exactly five distinct neighbourhoods "
+            "in its most-reported-incidents list"
+        )
+
+    hotels = get_hotel_inventory(check_in, nights, guests)
+    affordable = hotels.loc[
+        hotels["cheapest_price"].notna() & hotels["cheapest_price"].le(max_price)
+    ].sort_values("cheapest_price", kind="stable").reset_index(drop=True)
+    affordable["in_top5_incident_areas"] = affordable["neighbourhood"].isin(top_five)
+    affordable["is_cheapest_in_budget"] = False
+    affordable["is_cheapest_outside_top5"] = False
+
+    if not affordable.empty:
+        affordable.loc[0, "is_cheapest_in_budget"] = True
+        outside_top_five = affordable.index[~affordable["in_top5_incident_areas"]]
+        if len(outside_top_five):
+            affordable.loc[outside_top_five[0], "is_cheapest_outside_top5"] = True
+    return affordable
+
+
 def find_nearby_hotels(hotels: pd.DataFrame, selected_hotel_key: str) -> pd.DataFrame:
     """Return priced alternatives within 2 km, cheapest first.
 

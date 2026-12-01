@@ -13,8 +13,10 @@ that part is not available yet.
   task2_outlook.get_lists(month: int) -> DataFrame
       the 15 rows (5 most incidents, 5 largest seasonal increase, 5 fewest) with the persons/property split.
   task4_hotels.search(check_in: date, nights: int, guests: int, max_price: float) -> DataFrame
-      hotels within budget, cheapest first: price per booking site, cheapest site, total for the stay,
-      plus hotel_key, price_source, retrieved_at and nullable price_warning for each hotel's rates response.
+      hotels within budget, cheapest first; marks the cheapest overall and the cheapest outside Task 2's
+      top-five most-reported neighbourhoods for the check-in month (`is_cheapest_in_budget`,
+      `is_cheapest_outside_top5`, `in_top5_incident_areas`). Includes price per site, hotel_key,
+      price_source, retrieved_at and nullable price_warning for each hotel's rates response.
   task4_hotels.get_hotel_inventory(check_in: date, nights: int, guests: int) -> DataFrame
       the complete hotel inventory for those stay details, before budget filtering; includes hotel_key,
       coordinates, neighbourhood, all site_prices, cheapest_site, nightly cheapest_price, stay_total,
