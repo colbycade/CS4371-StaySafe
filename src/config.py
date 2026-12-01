@@ -70,6 +70,7 @@ SOCRATA_URL = (
 )
 
 XOTELO_URL = "https://data.xotelo.com/api"
+XOTELO_LOCATION_KEY = "g35805"
 OVERPASS_URL = (
     "https://overpass-api.de/api/interpreter"
 )

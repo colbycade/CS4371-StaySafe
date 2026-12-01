@@ -13,11 +13,13 @@ from typing import Any, Literal, Mapping
 import pandas as pd
 import requests
 
-from src.config import CACHE_DIR, XOTELO_URL
-from src.utils.geo import haversine_km
+from src.config import CACHE_DIR, XOTELO_LOCATION_KEY, XOTELO_URL
+from src.utils.geo import find_area, haversine_km, load_community_areas
 
 NEARBY_RADIUS_KM = 2.0
 NEARBY_REQUIRED_COLUMNS = {"hotel_key", "lat", "lon", "cheapest_price"}
+HOTEL_LIST_LIMIT = 60
+MIN_HOTEL_LISTINGS = 50
 XOTELO_CACHE_DIR = CACHE_DIR / "xotelo"
 XOTELO_CACHE_DIR.mkdir(parents=True, exist_ok=True)
 XOTELO_MIN_INTERVAL_SECONDS = 1.0
@@ -27,7 +29,7 @@ _xotelo_lock = threading.Lock()
 
 
 class XoteloAPIError(RuntimeError):
-    """Xotelo returned an API-level error."""
+    """Xotelo failed or returned a response unusable for the requested Task 4 operation."""
 
 
 @dataclass(frozen=True)
@@ -142,6 +144,60 @@ def xotelo_get(
         # Replace atomically so an interrupted write cannot leave a partial cache entry.
         temporary_path.replace(path)
         return XoteloResponse(payload=payload, source="live", retrieved_at=retrieved_at)
+
+
+def load_hotel_listings() -> pd.DataFrame:
+    """Load at least 50 Chicago hotels with coordinates and community-area names."""
+    response = xotelo_get(
+        "list",
+        {"location_key": XOTELO_LOCATION_KEY, "limit": HOTEL_LIST_LIMIT},
+    )
+    result = response.payload.get("result")
+    if not isinstance(result, dict) or not isinstance(result.get("list"), list):
+        raise XoteloAPIError("Xotelo list response is missing result.list")
+
+    areas = load_community_areas()
+    rows = []
+    seen_keys = set()
+    for hotel in result["list"]:
+        if not isinstance(hotel, dict) or hotel.get("accommodation_type") != "Hotel":
+            continue
+        hotel_key, name = hotel.get("key"), hotel.get("name")
+        geo = hotel.get("geo")
+        if (
+            not isinstance(hotel_key, str)
+            or not hotel_key.strip()
+            or not isinstance(name, str)
+            or not name.strip()
+            or not isinstance(geo, dict)
+        ):
+            continue
+        try:
+            lat, lon = float(geo["latitude"]), float(geo["longitude"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not math.isfinite(lat) or not math.isfinite(lon) or not -90 <= lat <= 90 or not -180 <= lon <= 180:
+            continue
+        area_number = find_area(areas, lon, lat)
+        if area_number is None or hotel_key in seen_keys:
+            continue
+
+        seen_keys.add(hotel_key)
+        rows.append(
+            {
+                "hotel_key": hotel_key,
+                "name": name,
+                "lat": lat,
+                "lon": lon,
+                "neighbourhood": areas[area_number]["name"],
+            }
+        )
+
+    if len(rows) < MIN_HOTEL_LISTINGS:
+        raise XoteloAPIError(
+            f"Xotelo returned {len(rows)} usable Chicago hotels; at least {MIN_HOTEL_LISTINGS} are required"
+        )
+    return pd.DataFrame(rows, columns=["hotel_key", "name", "lat", "lon", "neighbourhood"])
 
 
 def find_nearby_hotels(hotels: pd.DataFrame, selected_hotel_key: str) -> pd.DataFrame:
