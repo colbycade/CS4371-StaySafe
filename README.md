@@ -9,22 +9,24 @@
 | Task | Marks | Owner | Module | Status | Outputs |
 | --- | --- | --- | --- | --- | --- |
 | 1 Incident pipeline (Spark) | 18 | Julian | `src/task1_incidents.py` | ✅ Done | `neighbourhood_month.parquet`, `t1_summary.txt` |
-| 2 Monthly outlook | 18 | Julian | `src/task2_outlook.py` | ✅ Done (uncommitted) | `t2_outlook_{january,july}.csv`, `t2_summary_{january,july}.md` |
+| 2 Monthly outlook | 18 | Julian | `src/task2_outlook.py` | ✅ Done | `t2_outlook_{january,july}.csv`, `t2_summary_{january,july}.md` |
 | 3 LLM crime levels vs data | 18 | | `src/task3_llm_evaluation.py` | ⬜ Not started (empty file) | `t3_llm_answers.json`, `t3_comparison.csv`, `t3_metrics.txt` |
-| 4 Hotel search | 24 | | `src/task4_hotels.py` | ✅ Core logic and required CSV exports complete; cached-price fallback included | `t4_hotels.csv` (56 hotels; 52 priced), `t4_nearby.csv` (37 alternatives for 2 hotels) |
-| 5 Assistant + web app | 20 | Everyone | `src/task5_assistant.py`, `app.py` | 🟡 Built; waits on T6, T8 | `t5_transcripts.md` (≥ 5 conversations) |
-| 6 Best month | 8 | | `src/task6_best_months.py` | ⬜ Not started (empty file) | `t6_best_months.csv` |
+| 4 Hotel search | 24 | | `src/task4_hotels.py` | ⬜ Not started (empty file) | `t4_hotels.csv`, `t4_nearby.csv` (≥ 2 hotels) |
+| 5 Assistant + web app | 20 | Everyone | `src/task5_assistant.py`, `app.py` | 🟡 Built; waits on T4, T8 | `t5_transcripts.md` (≥ 5 conversations) |
+| 6 Best month | 8 | Connor | `src/task6_best_months.py` | ✅ Done (top 3: Sep, Jun, May) | `t6_best_months.csv` |
 | 7 Evaluation | 12 | | `src/task7_evaluation.py` | ⬜ Not started (empty file); needs T5 done | `t7_evaluation.csv` |
 | 8 Attractions + neighbourhoods | 22 | | `src/task8_attractions.py` | ⬜ Not started (empty file) | `t8_attractions_<month>.csv`, `t8_neighbourhoods_<month>.csv`, `t8_summary_<month>.md` (≥ 2 months) |
 | Report + responsible use | 30 + 10 | | `REPORT.md` | 🟡 Outline only | PDF, 10–15 pages |
-| AI use disclosure | required | | — | ⬜ | Report appendix + `ai_transcripts/<Member>-<Tool>-<NN>.pdf` |
+| AI use disclosure | required | | — | 🟡 Julian's raw transcripts in `transcripts/` (gitignored); not yet PDFs | Report appendix + `ai_transcripts/<Member>-<Tool>-<NN>.pdf` |
 | Live demo | 20 | | — | ⬜ Book a slot | — |
 
 ### Open items
 
 - [ ] T3: Gemini Flash or Ollama as the second model (`GEMINI_API_KEY` / `OLLAMA_BASE_URL` are in config).
-- [ ] T8: use haversine from `src/utils/geo.py` for hotels within 1 km.
-- [ ] T6: choose and justify the scoring rule (goes in the report).
+- [ ] T4: haversine in `src/utils/geo.py` (T4 nearby hotels, T8 hotels within 1 km); ray casting already there.
+- [ ] T4: Xotelo backup source and cached-price fallback labelled with its age.
+- [ ] T6: write up the scoring rule in REPORT §5.5. Implemented: score = 100 × (0.7 × closeness to 70 °F +
+      0.3 × fewer incidents), both min-max scaled over the 12 months; temperatures 2020–2024, incidents 2022–2024.
 - [ ] T7: ≥ 20 hand-labelled requests (Appendix B + ours); measure field accuracy, number-check pass rate,
       follow-up/decline accuracy, time and API calls per request.
 - [ ] T8: attraction and neighbourhood scoring rules (go in the report).
@@ -53,14 +55,14 @@ cp .env.example .env                 # then fill in the keys
 
 ## Running
 
-Run from the project root as modules. **Run Task 1 first**: `data/`, `data/processed/` and
-`outputs/*.parquet` are gitignored, and `src/task2_outlook.py` reads `outputs/neighbourhood_month.parquet`
-at import time, so T2 and `app.py` (which imports T2 directly) fail without it.
+Run from the project root as modules. `outputs/neighbourhood_month.parquet` (the T1 table) is committed, so T2,
+T6 and `app.py` work on a fresh clone; `src/task2_outlook.py` reads it at import time. Rerun Task 1 only to
+rebuild it: `data/` and `data/processed/` are gitignored.
 
 ```sh
 python -m src.task1_incidents        # download 2022–2024 incidents (cached), clean, classify, summarise
 python -m src.task2_outlook 1 7      # month numbers, default 1 7
-python -m src.task4_hotels 12 --max-price 200  # full hotel inventory + nearby examples
+python -m src.task6_best_months      # ranks the 12 months, prints the top 3
 streamlit run app.py                 # http://localhost:8501
 ```
 
@@ -101,12 +103,10 @@ docstring at the top of `src/task5_assistant.py`. Implement them with these exac
 | Function | Returns |
 | --- | --- |
 | `task2_outlook.get_lists(month)` | ✅ 15 rows (5 most, 5 largest seasonal increase, 5 fewest) with persons/property split |
-| `task4_hotels.search(check_in, nights, guests, max_price)` | DataFrame: hotels within budget, cheapest first; marks `is_cheapest_in_budget`, `is_cheapest_outside_top5`, and `in_top5_incident_areas` using Task 2's top-five most-reported neighbourhoods for the check-in month. Includes `hotel_key`, per-site prices, cheapest site, stay total, `price_source`, `retrieved_at`, and nullable `price_warning`. |
-| `task4_hotels.get_hotel_inventory(check_in, nights, guests)` | DataFrame: complete inventory before budget filtering; includes `hotel_key`, coordinates, neighbourhood, per-site `site_prices`, `cheapest_site`, nightly `cheapest_price`, `stay_total`, `price_source`, `retrieved_at`, and nullable `price_warning`. Hotels with no rates remain present. |
-| `task4_hotels.find_nearby_hotels(hotels, selected_hotel_key)` | DataFrame: every other hotel with a price within 2 km of the selected hotel, including `distance_km`, sorted cheapest first; requires the full unfiltered inventory |
-| `task4_hotels.load_hotels(month)` | DataFrame: all hotels priced for the configured reference stay in that month (tomorrow if it remains in the current month; otherwise the first day of its next occurrence); includes per-site prices, cheapest price, `price_source`, `retrieved_at`, and nullable `price_warning` |
-| `task6_best_months.best_months()` | DataFrame, one row per month: `month` (1–12), `avg_temp_f`, `avg_incidents`, `score` (higher = better), `rank` (1 = best) |
-| `task8_attractions.recommend(month, max_price)` | `(top10_attractions, top5_neighbourhoods)`; any hotel prices shown include their source and retrieval time |
+| `task4_hotels.search(check_in, nights, guests, max_price)` | `(DataFrame, PriceMeta)`: hotels within budget, cheapest first; price per site, cheapest site, stay total |
+| `task4_hotels.load_hotels()` | `(DataFrame, PriceMeta)`: all hotels with `name, lat, lon, neighbourhood` (as named in the T1 table), `cheapest_price` |
+| `task6_best_months.best_months()` | ✅ DataFrame, one row per month: `month` (1–12), `avg_temp_f`, `temp_distance_f`, `avg_incidents`, `score` (higher = better), `rank` (1 = best) |
+| `task8_attractions.recommend(month, max_price)` | `(top10_attractions, top5_neighbourhoods, PriceMeta)`; attractions need `name, lat, lon` |
 | `task8_attractions.summarise(month, attractions, neighbourhoods)` | Number-checked summary string, or `None` |
 
 Hotel tables include `price_source` (`live` or `cached`) and `retrieved_at` (ISO-8601 with time zone) on each hotel row. `price_warning` is `None` normally and contains a notice when a failed API refresh used cached data. The UI derives and displays each price's age. Map reference prices use tomorrow when the selected month is the current month and tomorrow is still within it; otherwise they use the first day of the selected month's next occurrence. The 3-night and 2-guest defaults are configured in `src/config.py`; this reference stay is shown separately from a traveler's actual trip dates.
