@@ -20,6 +20,18 @@ NEARBY_RADIUS_KM = 2.0
 NEARBY_REQUIRED_COLUMNS = {"hotel_key", "lat", "lon", "cheapest_price"}
 HOTEL_LIST_LIMIT = 60
 MIN_HOTEL_LISTINGS = 50
+HOTEL_RATE_COLUMNS = [
+    "hotel_key",
+    "site_code",
+    "site_name",
+    "nightly_price",
+    "stay_total",
+    "currency",
+    "tax",
+    "price_source",
+    "retrieved_at",
+    "price_warning",
+]
 XOTELO_CACHE_DIR = CACHE_DIR / "xotelo"
 XOTELO_CACHE_DIR.mkdir(parents=True, exist_ok=True)
 XOTELO_MIN_INTERVAL_SECONDS = 1.0
@@ -198,6 +210,67 @@ def load_hotel_listings() -> pd.DataFrame:
             f"Xotelo returned {len(rows)} usable Chicago hotels; at least {MIN_HOTEL_LISTINGS} are required"
         )
     return pd.DataFrame(rows, columns=["hotel_key", "name", "lat", "lon", "neighbourhood"])
+
+
+def get_hotel_rates(
+    hotel_key: str,
+    check_in: dt.date,
+    nights: int,
+    guests: int,
+) -> pd.DataFrame:
+    """Return one row per available booking-site rate for one hotel and stay.
+
+    Xotelo rates are per room per night. `stay_total` multiplies that rate by the
+    requested nights; tax is retained separately as returned by the API.
+    """
+    if not isinstance(hotel_key, str) or not hotel_key.strip():
+        raise ValueError("hotel_key must be a non-empty string")
+    if not isinstance(check_in, dt.date) or isinstance(check_in, dt.datetime):
+        raise TypeError("check_in must be a date")
+    if not isinstance(nights, int) or isinstance(nights, bool) or not 1 <= nights <= 30:
+        raise ValueError("nights must be an integer from 1 to 30")
+    if not isinstance(guests, int) or isinstance(guests, bool) or not 1 <= guests <= 32:
+        raise ValueError("guests must be an integer from 1 to 32")
+
+    check_out = check_in + dt.timedelta(days=nights)
+    response = xotelo_get(
+        "rates",
+        {
+            "hotel_key": hotel_key,
+            "chk_in": check_in.isoformat(),
+            "chk_out": check_out.isoformat(),
+            "rooms": 1,
+            "adults": guests,
+            "currency": "USD",
+        },
+    )
+    result = response.payload.get("result")
+    if not isinstance(result, dict) or not isinstance(result.get("rates"), list):
+        raise XoteloAPIError("Xotelo rates response is missing result.rates")
+
+    rows = []
+    for offer in result["rates"]:
+        if not isinstance(offer, dict):
+            raise XoteloAPIError("Xotelo returned a malformed booking-site rate")
+        site_code, site_name, rate = offer.get("code"), offer.get("name"), offer.get("rate")
+        if not isinstance(site_code, str) or not isinstance(site_name, str):
+            raise XoteloAPIError("Xotelo returned a rate without a booking-site code or name")
+        if isinstance(rate, bool) or not isinstance(rate, (int, float)) or not math.isfinite(rate) or rate < 0:
+            raise XoteloAPIError(f"Xotelo returned an invalid rate for {site_name}")
+        nightly_price = float(rate)
+        rows.append(
+            {
+                "hotel_key": hotel_key,
+                "site_code": site_code,
+                "site_name": site_name,
+                "nightly_price": nightly_price,
+                "stay_total": nightly_price * nights,
+                "currency": result.get("currency", "USD"),
+                "tax": offer.get("tax"),
+                **hotel_price_metadata(response),
+            }
+        )
+    return pd.DataFrame(rows, columns=HOTEL_RATE_COLUMNS)
 
 
 def find_nearby_hotels(hotels: pd.DataFrame, selected_hotel_key: str) -> pd.DataFrame:
