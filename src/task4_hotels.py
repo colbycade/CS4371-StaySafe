@@ -1,13 +1,123 @@
 """Task 4 hotel-result helpers."""
 
+import datetime as dt
+import hashlib
+import json
 import math
+import threading
+import time
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Literal, Mapping
 
 import pandas as pd
+import requests
 
+from src.config import CACHE_DIR, XOTELO_URL
 from src.utils.geo import haversine_km
 
 NEARBY_RADIUS_KM = 2.0
 NEARBY_REQUIRED_COLUMNS = {"hotel_key", "lat", "lon", "cheapest_price"}
+XOTELO_CACHE_DIR = CACHE_DIR / "xotelo"
+XOTELO_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+XOTELO_MIN_INTERVAL_SECONDS = 1.0
+# Share the throttle across requests from concurrent Streamlit sessions in this process.
+_last_xotelo_call = 0.0
+_xotelo_lock = threading.Lock()
+
+
+class XoteloAPIError(RuntimeError):
+    """Xotelo returned an API-level error."""
+
+
+@dataclass(frozen=True)
+class XoteloResponse:
+    payload: dict[str, Any]
+    source: Literal["live", "cached"]
+    retrieved_at: str
+
+
+def _xotelo_cache_path(endpoint: str, params: Mapping[str, str | int]) -> Path:
+    # Sort keys so equivalent requests map to the same cache entry regardless of parameter order.
+    request_key = json.dumps(
+        {"endpoint": endpoint, "params": dict(params)},
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    # Hash the request to keep cache filenames short and filesystem-friendly.
+    digest = hashlib.sha256(request_key.encode("utf-8")).hexdigest()
+    return XOTELO_CACHE_DIR / f"{digest}.json"
+
+
+def _read_xotelo_cache(path: Path) -> XoteloResponse:
+    entry = json.loads(path.read_text(encoding="utf-8"))
+    # Mark this call as cached while retaining when the underlying response was retrieved.
+    return XoteloResponse(
+        payload=entry["payload"],
+        source="cached",
+        retrieved_at=entry["retrieved_at"],
+    )
+
+
+def xotelo_get(
+    endpoint: Literal["list", "rates"],
+    params: Mapping[str, str | int],
+    *,
+    refresh: bool = False,
+) -> XoteloResponse:
+    """Get one Xotelo response, caching by endpoint and exact query parameters.
+
+    Set `refresh=True` to bypass a cached response. Live requests are serialized and
+    throttled to at least one second apart; cache hits do not wait.
+    """
+    global _last_xotelo_call
+    path = _xotelo_cache_path(endpoint, params)
+    if not refresh and path.exists():
+        return _read_xotelo_cache(path)
+
+    # Recheck after locking so simultaneous cache misses don't duplicate the same API request.
+    with _xotelo_lock:
+        if not refresh and path.exists():
+            return _read_xotelo_cache(path)
+
+        wait = XOTELO_MIN_INTERVAL_SECONDS - (time.monotonic() - _last_xotelo_call)
+        if wait > 0:
+            time.sleep(wait)
+
+        try:
+            response = requests.get(
+                f"{XOTELO_URL.rstrip('/')}/{endpoint}",
+                params=dict(params),
+                timeout=30,
+            )
+            response.raise_for_status()
+            payload = response.json()
+            if not isinstance(payload, dict):
+                raise XoteloAPIError("Xotelo returned a non-object JSON response")
+            if payload.get("error"):
+                raise XoteloAPIError(f"Xotelo {endpoint} request failed: {payload['error']}")
+        finally:
+            # Throttle from the end of the request, including requests that fail.
+            _last_xotelo_call = time.monotonic()
+
+        retrieved_at = dt.datetime.now(dt.timezone.utc).isoformat()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary_path = path.with_suffix(".tmp")
+        temporary_path.write_text(
+            json.dumps(
+                {
+                    "endpoint": endpoint,
+                    "params": dict(params),
+                    "payload": payload,
+                    "retrieved_at": retrieved_at,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        # Replace atomically so an interrupted write cannot leave a partial cache entry.
+        temporary_path.replace(path)
+        return XoteloResponse(payload=payload, source="live", retrieved_at=retrieved_at)
 
 
 def find_nearby_hotels(hotels: pd.DataFrame, selected_hotel_key: str) -> pd.DataFrame:
@@ -48,6 +158,7 @@ def find_nearby_hotels(hotels: pd.DataFrame, selected_hotel_key: str) -> pd.Data
     ]
     result = hotels.copy()
     result["distance_km"] = distances
+    # Nearby results exclude the selection and hotels without a returned price.
     nearby = (
         ~selected_mask
         & result["distance_km"].le(NEARBY_RADIUS_KM).to_numpy()
