@@ -11,19 +11,20 @@ Per user message:
 Task functions this module calls. Until one exists, the assistant says that part is not available yet.
   task2_outlook.get_lists(month: int) -> DataFrame
       the 15 rows (5 most incidents, 5 largest seasonal increase, 5 fewest) with the persons/property split.
-  task4_hotels.search(check_in: date, nights: int, guests: int, max_price: float) -> (DataFrame, PriceMeta)
-      hotels within budget, cheapest first: price per booking site, cheapest site, total for the stay.
-  task4_hotels.load_hotels() -> (DataFrame, PriceMeta)
-      every Task 4 hotel with columns name, lat, lon, neighbourhood (named as in the Task 1 table),
-      cheapest_price (web app).
+  task4_hotels.search(check_in: date, nights: int, guests: int, max_price: float) -> DataFrame
+      hotels within budget, cheapest first: price per booking site, cheapest site, total for the stay,
+      plus price_source and retrieved_at for each hotel's rates response.
+  task4_hotels.load_hotels(month: int) -> DataFrame
+      every Task 4 hotel priced for the next occurrence of that month, using a 3-night, 2-guest reference stay;
+      includes name, lat, lon, neighbourhood, cheapest_price, price_source and retrieved_at.
   task6_best_months.best_months() -> DataFrame
       one row per month, ranked by the Task 6 score; the web app uses the columns month (1-12), avg_temp_f,
       avg_incidents, score (higher is better) and rank (1 = best).
-  task8_attractions.recommend(month: int, max_price: float | None) -> (DataFrame, DataFrame, PriceMeta)
-      top 10 attractions (with name, lat, lon) and top 5 neighbourhoods.
+  task8_attractions.recommend(month: int, max_price: float | None) -> (DataFrame, DataFrame)
+      top 10 attractions (with name, lat, lon) and top 5 neighbourhoods; any hotel prices shown include
+      their source and retrieval time.
   task8_attractions.summarise(month: int, attractions: DataFrame, neighbourhoods: DataFrame) -> str | None
       the number-checked summary of recommend's two tables, or None if it failed the check (web app).
-  PriceMeta = {"source": "live" | "cached", "retrieved_at": ISO-8601 timestamp with time zone}
 """
 
 import calendar
@@ -125,12 +126,25 @@ def task_function(module: str, name: str):
     return fn
 
 
-def price_age(meta: dict, now: dt.datetime | None = None) -> str:
-    """'cached, retrieved 2026-11-28 14:02 UTC (3 h ago)' from a PriceMeta."""
-    retrieved = dt.datetime.fromisoformat(meta["retrieved_at"]).astimezone(dt.timezone.utc)
-    minutes = int(((now or dt.datetime.now(dt.timezone.utc)) - retrieved).total_seconds() // 60)
+def price_age(source: str, retrieved_at: str, now: dt.datetime | None = None) -> str:
+    """Format one hotel's source and retrieval timestamp with its current age."""
+    retrieved = dt.datetime.fromisoformat(retrieved_at)
+    if retrieved.tzinfo is None:
+        raise ValueError("retrieved_at must include a time zone")
+    retrieved = retrieved.astimezone(dt.timezone.utc)
+    minutes = max(0, int(((now or dt.datetime.now(dt.timezone.utc)) - retrieved).total_seconds() // 60))
     age = f"{minutes} min" if minutes < 60 else f"{minutes // 60} h" if minutes < 48 * 60 else f"{minutes // 1440} days"
-    return f"{meta['source']}, retrieved {retrieved:%Y-%m-%d %H:%M} UTC ({age} ago)"
+    return f"{source}, retrieved {retrieved:%Y-%m-%d %H:%M} UTC ({age} ago)"
+
+
+def add_price_age_column(table: pd.DataFrame, now: dt.datetime | None = None) -> pd.DataFrame:
+    """Return a copy with a human-readable price age for each hotel's rate response."""
+    result = table.copy()
+    result["price_age"] = [
+        price_age(source, retrieved_at, now)
+        for source, retrieved_at in zip(result["price_source"], result["retrieved_at"])
+    ]
+    return result
 
 
 # ---- 1-2. Extraction and validation ----
@@ -240,9 +254,13 @@ def run_outlook(f: dict) -> ToolResult:
 
 
 def run_hotels(f: dict) -> ToolResult:
-    hotels, meta = task_function("task4_hotels", "search")(
+    hotels = task_function("task4_hotels", "search")(
         dt.date.fromisoformat(f["check_in"]), f["nights"], f["guests"], f["max_price_per_night"])
-    return ToolResult({"Hotels within budget, cheapest first": hotels}, [f"Hotel prices (Xotelo): {price_age(meta)}"])
+    hotels = add_price_age_column(hotels)
+    return ToolResult(
+        {"Hotels within budget, cheapest first": hotels},
+        ["Hotel prices: Xotelo; source and retrieval age are shown per hotel in the table"],
+    )
 
 
 def run_best_month(f: dict) -> ToolResult:
@@ -252,12 +270,13 @@ def run_best_month(f: dict) -> ToolResult:
 
 
 def run_places(f: dict) -> ToolResult:
-    attractions, neighbourhoods, meta = task_function("task8_attractions", "recommend")(
+    attractions, neighbourhoods = task_function("task8_attractions", "recommend")(
         f["month"], f["max_price_per_night"])
     month = calendar.month_name[f["month"]]
     return ToolResult(
         {f"Top 10 places to visit, {month}": attractions, f"Top 5 neighbourhoods, {month}": neighbourhoods},
-        [OSM_SOURCE, INCIDENT_SOURCE, f"Hotel prices (Xotelo): {price_age(meta)}"])
+        [OSM_SOURCE, INCIDENT_SOURCE,
+         "Hotel prices: Xotelo; source and retrieval time are included with hotel-derived results"])
 
 
 RUNNERS = {"outlook": run_outlook, "hotels": run_hotels, "best_month": run_best_month, "places": run_places}

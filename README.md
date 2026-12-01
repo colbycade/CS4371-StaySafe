@@ -97,13 +97,13 @@ docstring at the top of `src/task5_assistant.py`. Implement them with these exac
 | Function | Returns |
 | --- | --- |
 | `task2_outlook.get_lists(month)` | ✅ 15 rows (5 most, 5 largest seasonal increase, 5 fewest) with persons/property split |
-| `task4_hotels.search(check_in, nights, guests, max_price)` | `(DataFrame, PriceMeta)`: hotels within budget, cheapest first; price per site, cheapest site, stay total |
-| `task4_hotels.load_hotels()` | `(DataFrame, PriceMeta)`: all hotels with `name, lat, lon, neighbourhood` (as named in the T1 table), `cheapest_price` |
+| `task4_hotels.search(check_in, nights, guests, max_price)` | DataFrame: hotels within budget, cheapest first; price per site, cheapest site, stay total, and per-hotel `price_source` / `retrieved_at` |
+| `task4_hotels.load_hotels(month)` | DataFrame: all hotels for the next occurrence of that month, using a 3-night, 2-guest reference stay; includes per-hotel `price_source` / `retrieved_at` |
 | `task6_best_months.best_months()` | DataFrame, one row per month: `month` (1–12), `avg_temp_f`, `avg_incidents`, `score` (higher = better), `rank` (1 = best) |
-| `task8_attractions.recommend(month, max_price)` | `(top10_attractions, top5_neighbourhoods, PriceMeta)`; attractions need `name, lat, lon` |
+| `task8_attractions.recommend(month, max_price)` | `(top10_attractions, top5_neighbourhoods)`; any hotel prices shown include their source and retrieval time |
 | `task8_attractions.summarise(month, attractions, neighbourhoods)` | Number-checked summary string, or `None` |
 
-`PriceMeta = {"source": "live" | "cached", "retrieved_at": <ISO-8601 with time zone>}`
+Hotel tables include `price_source` (`live` or `cached`) and `retrieved_at` (ISO-8601 with time zone) on each hotel row. The UI derives and displays each price's age. Map reference prices use the first day of the selected month's next future occurrence, with the 3-night and 2-guest defaults configured in `src/config.py`; this reference stay is shown separately from a traveler's actual trip dates.
 
 ## Conventions (from the spec's ground rules)
 
