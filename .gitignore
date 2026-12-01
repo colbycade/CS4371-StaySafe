@@ -59,8 +59,6 @@ data/cache/*
 # Cleaned intermediate datasets
 data/processed/
 
-# Large final datasets
-outputs/**/*.parquet
 
 # Logs and temporary files
 *.log
