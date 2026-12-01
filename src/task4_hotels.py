@@ -67,8 +67,9 @@ def xotelo_get(
 ) -> XoteloResponse:
     """Get one Xotelo response, caching by endpoint and exact query parameters.
 
-    Set `refresh=True` to bypass a cached response. Live requests are serialized and
-    throttled to at least one second apart; cache hits do not wait.
+    Set `refresh=True` to try the API before using cache. If that request fails, a matching
+    cached response is returned. Live requests are serialized and throttled to at least one
+    second apart; cache hits do not wait.
     """
     global _last_xotelo_call
     path = _xotelo_cache_path(endpoint, params)
@@ -85,17 +86,24 @@ def xotelo_get(
             time.sleep(wait)
 
         try:
-            response = requests.get(
-                f"{XOTELO_URL.rstrip('/')}/{endpoint}",
-                params=dict(params),
-                timeout=30,
-            )
-            response.raise_for_status()
-            payload = response.json()
-            if not isinstance(payload, dict):
-                raise XoteloAPIError("Xotelo returned a non-object JSON response")
-            if payload.get("error"):
-                raise XoteloAPIError(f"Xotelo {endpoint} request failed: {payload['error']}")
+            try:
+                response = requests.get(
+                    f"{XOTELO_URL.rstrip('/')}/{endpoint}",
+                    params=dict(params),
+                    timeout=30,
+                )
+                response.raise_for_status()
+                payload = response.json()
+                if not isinstance(payload, dict):
+                    raise XoteloAPIError("Xotelo returned a non-object JSON response")
+                if payload.get("error"):
+                    raise XoteloAPIError(f"Xotelo {endpoint} request failed: {payload['error']}")
+            except (requests.RequestException, XoteloAPIError) as e:
+                if path.exists():
+                    return _read_xotelo_cache(path)
+                raise XoteloAPIError(
+                    f"Xotelo {endpoint} unavailable and no matching cached response exists: {e}"
+                ) from e
         finally:
             # Throttle from the end of the request, including requests that fail.
             _last_xotelo_call = time.monotonic()
