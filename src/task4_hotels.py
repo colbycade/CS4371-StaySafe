@@ -15,6 +15,7 @@ import requests
 
 from src.config import CACHE_DIR, XOTELO_LOCATION_KEY, XOTELO_URL
 from src.utils.geo import find_area, haversine_km, load_community_areas
+from src.utils.hotel_dates import reference_stay
 
 NEARBY_RADIUS_KM = 2.0
 NEARBY_REQUIRED_COLUMNS = {"hotel_key", "lat", "lon", "cheapest_price"}
@@ -392,6 +393,14 @@ def search(
         if len(outside_top_five):
             affordable.loc[outside_top_five[0], "is_cheapest_outside_top5"] = True
     return affordable
+
+
+def load_hotels(month: int) -> pd.DataFrame:
+    """Load every hotel with prices for the configured reference stay in `month`."""
+    if isinstance(month, bool) or not isinstance(month, int) or not 1 <= month <= 12:
+        raise ValueError("month must be an integer from 1 to 12")
+    check_in, _, nights, guests = reference_stay(month)
+    return get_hotel_inventory(check_in, nights, guests)
 
 
 def find_nearby_hotels(hotels: pd.DataFrame, selected_hotel_key: str) -> pd.DataFrame:
