@@ -9,15 +9,15 @@
 | Task | Marks | Owner | Module | Status | Outputs |
 | --- | --- | --- | --- | --- | --- |
 | 1 Incident pipeline (Spark) | 18 | Julian | `src/task1_incidents.py` | ✅ Done | `neighbourhood_month.parquet`, `t1_summary.txt` |
-| 2 Monthly outlook | 18 | Julian | `src/task2_outlook.py` | ✅ Done (uncommitted) | `t2_outlook_{january,july}.csv`, `t2_summary_{january,july}.md` |
+| 2 Monthly outlook | 18 | Julian | `src/task2_outlook.py` | ✅ Done | `t2_outlook_{january,july}.csv`, `t2_summary_{january,july}.md` |
 | 3 LLM crime levels vs data | 18 | | `src/task3_llm_evaluation.py` | ⬜ Not started (empty file) | `t3_llm_answers.json`, `t3_comparison.csv`, `t3_metrics.txt` |
 | 4 Hotel search | 24 | | `src/task4_hotels.py` | ⬜ Not started (empty file) | `t4_hotels.csv`, `t4_nearby.csv` (≥ 2 hotels) |
-| 5 Assistant + web app | 20 | Everyone | `src/task5_assistant.py`, `app.py` | 🟡 Built; waits on T4, T6, T8 | `t5_transcripts.md` (≥ 5 conversations) |
-| 6 Best month | 8 | | `src/task6_best_months.py` | ⬜ Not started (empty file) | `t6_best_months.csv` |
+| 5 Assistant + web app | 20 | Everyone | `src/task5_assistant.py`, `app.py` | 🟡 Built; waits on T4, T8 | `t5_transcripts.md` (≥ 5 conversations) |
+| 6 Best month | 8 | Connor | `src/task6_best_months.py` | ✅ Done (top 3: Sep, Jun, May) | `t6_best_months.csv` |
 | 7 Evaluation | 12 | | `src/task7_evaluation.py` | ⬜ Not started (empty file); needs T5 done | `t7_evaluation.csv` |
 | 8 Attractions + neighbourhoods | 22 | | `src/task8_attractions.py` | ⬜ Not started (empty file) | `t8_attractions_<month>.csv`, `t8_neighbourhoods_<month>.csv`, `t8_summary_<month>.md` (≥ 2 months) |
 | Report + responsible use | 30 + 10 | | `REPORT.md` | 🟡 Outline only | PDF, 10–15 pages |
-| AI use disclosure | required | | — | ⬜ | Report appendix + `ai_transcripts/<Member>-<Tool>-<NN>.pdf` |
+| AI use disclosure | required | | — | 🟡 Julian's raw transcripts in `transcripts/` (gitignored); not yet PDFs | Report appendix + `ai_transcripts/<Member>-<Tool>-<NN>.pdf` |
 | Live demo | 20 | | — | ⬜ Book a slot | — |
 
 ### Open items
@@ -25,7 +25,8 @@
 - [ ] T3: Gemini Flash or Ollama as the second model (`GEMINI_API_KEY` / `OLLAMA_BASE_URL` are in config).
 - [ ] T4: haversine in `src/utils/geo.py` (T4 nearby hotels, T8 hotels within 1 km); ray casting already there.
 - [ ] T4: Xotelo backup source and cached-price fallback labelled with its age.
-- [ ] T6: choose and justify the scoring rule (goes in the report).
+- [ ] T6: write up the scoring rule in REPORT §5.5. Implemented: score = 100 × (0.7 × closeness to 70 °F +
+      0.3 × fewer incidents), both min-max scaled over the 12 months; temperatures 2020–2024, incidents 2022–2024.
 - [ ] T7: ≥ 20 hand-labelled requests (Appendix B + ours); measure field accuracy, number-check pass rate,
       follow-up/decline accuracy, time and API calls per request.
 - [ ] T8: attraction and neighbourhood scoring rules (go in the report).
@@ -54,13 +55,14 @@ cp .env.example .env                 # then fill in the keys
 
 ## Running
 
-Run from the project root as modules. **Run Task 1 first**: `data/`, `data/processed/` and
-`outputs/*.parquet` are gitignored, and `src/task2_outlook.py` reads `outputs/neighbourhood_month.parquet`
-at import time, so T2 and `app.py` (which imports T2 directly) fail without it.
+Run from the project root as modules. `outputs/neighbourhood_month.parquet` (the T1 table) is committed, so T2,
+T6 and `app.py` work on a fresh clone; `src/task2_outlook.py` reads it at import time. Rerun Task 1 only to
+rebuild it: `data/` and `data/processed/` are gitignored.
 
 ```sh
 python -m src.task1_incidents        # download 2022–2024 incidents (cached), clean, classify, summarise
 python -m src.task2_outlook 1 7      # month numbers, default 1 7
+python -m src.task6_best_months      # ranks the 12 months, prints the top 3
 streamlit run app.py                 # http://localhost:8501
 ```
 
@@ -99,7 +101,7 @@ docstring at the top of `src/task5_assistant.py`. Implement them with these exac
 | `task2_outlook.get_lists(month)` | ✅ 15 rows (5 most, 5 largest seasonal increase, 5 fewest) with persons/property split |
 | `task4_hotels.search(check_in, nights, guests, max_price)` | `(DataFrame, PriceMeta)`: hotels within budget, cheapest first; price per site, cheapest site, stay total |
 | `task4_hotels.load_hotels()` | `(DataFrame, PriceMeta)`: all hotels with `name, lat, lon, neighbourhood` (as named in the T1 table), `cheapest_price` |
-| `task6_best_months.best_months()` | DataFrame, one row per month: `month` (1–12), `avg_temp_f`, `avg_incidents`, `score` (higher = better), `rank` (1 = best) |
+| `task6_best_months.best_months()` | ✅ DataFrame, one row per month: `month` (1–12), `avg_temp_f`, `temp_distance_f`, `avg_incidents`, `score` (higher = better), `rank` (1 = best) |
 | `task8_attractions.recommend(month, max_price)` | `(top10_attractions, top5_neighbourhoods, PriceMeta)`; attractions need `name, lat, lon` |
 | `task8_attractions.summarise(month, attractions, neighbourhoods)` | Number-checked summary string, or `None` |
 
