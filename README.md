@@ -10,25 +10,24 @@
 | --- | --- | --- | --- | --- | --- |
 | 1 Incident pipeline (Spark) | 18 | Julian | `src/task1_incidents.py` | ✅ Done | `neighbourhood_month.parquet`, `t1_summary.txt` |
 | 2 Monthly outlook | 18 | Julian | `src/task2_outlook.py` | ✅ Done | `t2_outlook_{january,july}.csv`, `t2_summary_{january,july}.md` |
-| 3 LLM crime levels vs data | 18 | | `src/task3_llm_evaluation.py` | ⬜ Not started (empty file) | `t3_llm_answers.json`, `t3_comparison.csv`, `t3_metrics.txt` |
+| 3 LLM crime levels vs data | 18 | Sobbing0551 | `src/task3_llm_evaluation.py` | 🟡 Implemented; results pending model calls | `t3_llm_answers.json`, `t3_comparison.csv`, `t3_metrics.txt` |
 | 4 Hotel search | 24 | Colby | `src/task4_hotels.py` | ✅ Done (56 hotels, Xotelo + cache fallback) | `t4_hotels.csv`, `t4_nearby.csv` (2 selected hotels, 37 alternatives within 2 km) |
 | 5 Assistant + web app | 20 | Everyone | `src/task5_assistant.py`, `app.py` | 🟡 Built; T4 wired in; waits on T8 | `t5_transcripts.md` (≥ 5 conversations) |
 | 6 Best month | 8 | Connor | `src/task6_best_months.py` | ✅ Done (top 3: Sep, Jun, May) | `t6_best_months.csv` |
-| 7 Evaluation | 12 | | `src/task7_evaluation.py` | ⬜ Not started (empty file); needs T5 done | `t7_evaluation.csv` |
-| 8 Attractions + neighbourhoods | 22 | | `src/task8_attractions.py` | ⬜ Not started (empty file) | `t8_attractions_<month>.csv`, `t8_neighbourhoods_<month>.csv`, `t8_summary_<month>.md` (≥ 2 months) |
+| 7 Evaluation | 12 | Sobbing0551 | `src/task7_evaluation.py` | 🟡 20 hand-labelled requests prepared; measurements need Groq | `t7_test_cases.csv`, `t7_evaluation.csv` |
+| 8 Attractions + neighbourhoods | 22 | Nitrix | `src/task8_attractions.py` | 🟡 Code present; outputs/report details pending | `t8_attractions_<month>.csv`, `t8_neighbourhoods_<month>.csv`, `t8_summary_<month>.md` (≥ 2 months) |
 | Report + responsible use | 30 + 10 | | `REPORT.md` | 🟡 Outline only | PDF, 10–15 pages |
 | AI use disclosure | required | | — | 🟡 Julian's raw transcripts in `transcripts/` (gitignored); not yet PDFs | Report appendix + `ai_transcripts/<Member>-<Tool>-<NN>.pdf` |
 | Live demo | 20 | | — | ⬜ Book a slot | — |
 
 ### Open items
 
-- [ ] T3: Gemini Flash or Ollama as the second model (`GEMINI_API_KEY` / `OLLAMA_BASE_URL` are in config).
+- [ ] T3: run both models and record metrics; use OpenRouter if Groq is unavailable.
 - [ ] T4: fill REPORT §5.3 (hotel count, check-in dates, retrieval timestamps, what the user sees when Xotelo is
       down and cached prices are used).
 - [ ] T6: write up the scoring rule in REPORT §5.5. Implemented: score = 100 × (0.7 × closeness to 70 °F +
       0.3 × fewer incidents), both min-max scaled over the 12 months; temperatures 2020–2024, incidents 2022–2024.
-- [ ] T7: ≥ 20 hand-labelled requests (Appendix B + ours); measure field accuracy, number-check pass rate,
-      follow-up/decline accuracy, time and API calls per request.
+- [ ] T7: set `GROQ_API_KEY` and run `python -m src.task7_evaluation` to measure field accuracy, number checks, follow-up/decline accuracy, response time, and API calls.
 - [ ] T8: attraction and neighbourhood scoring rules (go in the report). Use `haversine_km` from
       `src/utils/geo.py` for hotels within 1 km.
 - [ ] T5: record `t5_transcripts.md`, incl. one missing-field and one out-of-scope conversation.
@@ -51,18 +50,19 @@ cp .env.example .env                 # then fill in the keys
 | --- | --- |
 | `GROQ_API_KEY` | T2, T3, T5, T8 (main LLM). Cached Groq replies are reused without it. |
 | `GROQ_MODEL` | Defaults to `openai/gpt-oss-120b` (required by the spec). |
-| `GEMINI_API_KEY` or `OLLAMA_BASE_URL` | T3 second model. |
+| `OLLAMA_BASE_URL` / `OLLAMA_MODEL` | T3 second model; defaults to local Ollama with `llama3.2`. |
+| `OPENROUTER_API_KEY` / `OPENROUTER_MODEL` | Optional Groq fallback; defaults to the free `openrouter/free` router. |
 | `SOCRATA_APP_TOKEN` | Optional; avoids throttling on the T1 download. |
 
 ## Running
 
-Run from the project root as modules. `outputs/neighbourhood_month.parquet` (the T1 table) is committed, so T2,
-T6 and `app.py` work on a fresh clone; `src/task2_outlook.py` reads it at import time. Rerun Task 1 only to
-rebuild it: `data/` and `data/processed/` are gitignored.
+Run from the project root as modules. `outputs/neighbourhood_month.parquet` (the T1 table) is committed, so T2, T3, T6 and `app.py` work on a fresh clone; `src/task2_outlook.py` reads it at import time. Rerun Task 1 only to rebuild it: `data/` and `data/processed/` are gitignored.
 
 ```sh
 python -m src.task1_incidents        # download 2022–2024 incidents (cached), clean, classify, summarise
 python -m src.task2_outlook 1 7      # month numbers, default 1 7
+python -m src.task3_llm_evaluation  # Groq (OpenRouter fallback) + local Ollama
+python -m src.task7_evaluation       # prepares 20 requests; measures when Groq is configured
 python -m src.task6_best_months      # ranks the 12 months, prints the top 3
 streamlit run app.py                 # http://localhost:8501
 ```
@@ -127,3 +127,4 @@ Hotel tables include `price_source` (`live` or `cached`) and `retrieved_at` (ISO
 - **Wording:** "reported incidents", never "safe"/"dangerous" neighbourhoods. No demographic fields.
 - **Hotels:** search and compare only; no bookings or payment details.
 - Neighbourhood = Chicago community area (77), keyed by `community_area`, named via `neighbourhood`.
+

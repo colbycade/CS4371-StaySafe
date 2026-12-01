@@ -43,7 +43,7 @@ Wording: "reported incidents", never "dangerous"/"safe" neighbourhoods.
 | SerpApi Google Hotels (backup) | [used? / not used] | | | |
 | OpenStreetMap Overpass | Attractions | `overpass-api.de/api/interpreter` | [date] | ODbL |
 | Homework 2/4 | Temperatures | `city_temperature.csv` | n/a | |
-| Groq / [Gemini or Ollama] | LLM calls | chat endpoints | [date range] | [ ] |
+| Groq / Ollama; OpenRouter backup if used | LLM calls | chat endpoints | [date range] | [ ] |
 
 ## 2.3 Data cleaning overview
 
@@ -95,20 +95,25 @@ Wording: "reported incidents", never "dangerous"/"safe" neighbourhoods.
 
 ## 4.1 LLM call setup
 
-- One HTTPS request per call, system + user message, temperature 0, JSON parsing; retry policy; models and endpoints.
+- Task 3 uses a system and user message, temperature 0, and JSON output. Groq is the primary model; if Groq is unavailable, the code tries OpenRouter’s free model router when `OPENROUTER_API_KEY` is set. The second model is Ollama. All provider responses are cached and calls to each service are spaced by at least one second.
 
 ## 4.2 Prompts
 
 - One subsection or boxed listing per prompt (full text, or full text in an appendix with key lines here):
   - Task 2 grounded outlook summary.
-  - Task 3 rating without data / with data (both models).
+  - Task 3 system prompt (both providers):
+    > Return one JSON object with exactly one key, "neighbourhoods".
+    > Its value is a list of objects with `name` (text), `rating` (integer 1–5), and `estimated_incidents_per_month` (a non-negative number).
+    > Include each neighbourhood once. Do not add explanations or Markdown. Treat estimates as your own estimates.
+  - Task 3 without-data user message: “Estimate reported incidents in Chicago. Rate each neighbourhood from 1 to 5 and estimate its average number of reported incidents per month. Return the required JSON.” It then provides `Neighbourhoods:` and the newline-separated Task 1 names, without incident figures.
+  - Task 3 with-data user message: the same text and names, followed by “Here are the Task 1 average reported incidents per neighbourhood-month. Use these figures to rate and estimate each neighbourhood.” and the Task 1 CSV. The exact system and user messages and responses are saved in `outputs/t3_llm_answers.json`.
   - Task 5 request extraction (JSON fields `city`, `check_in`, `nights`, `guests`, `max_price_per_night`, `month`, `preferences`).
   - Task 5 grounded answer.
   - Task 8 grounded places / neighbourhoods summary.
 
 ## 4.3 JSON validation
 
-- Schema checks for Task 3 and Task 5 outputs: required fields, types, ranges, date formats, unknown / missing neighbourhoods; what happens on failure.
+- Task 3 requires exactly the `neighbourhoods` JSON list and exact fields per row; names must be non-empty, ratings integers from 1–5, and estimates finite non-negative numbers. Duplicate names or malformed JSON stop the run. Missing real neighbourhoods and invented names are retained in the comparison. Task 5 checks its required fields, types, ranges and dates before running an intent.
 
 ## 4.4 Number check
 
@@ -117,7 +122,7 @@ Wording: "reported incidents", never "dangerous"/"safe" neighbourhoods.
 
 ## 4.5 Task 3 conclusion
 
-- Plain statement: can an LLM alone be trusted to rate Chicago community areas by reported incidents? Why the final system uses the data, not model memory. (Metrics in §5.2.)
+An LLM alone should not be trusted to rate Chicago community areas by reported incidents. Without supplied figures it relies on model memory, which can be incomplete or inaccurate; it may also skip or invent neighbourhoods. The system therefore treats Task 1 as the source of incident levels and uses the LLM only to explain figures supplied by the data pipeline. The measured comparison is reported in §5.2.
 
 # 5. Results (Tasks 2–8)
 
@@ -138,7 +143,7 @@ Wording: "reported incidents", never "dangerous"/"safe" neighbourhoods.
 | [second model] | without data | | | | | |
 | [second model] | with data | | | | | |
 
-- Short interpretation.
+- Compare the four runs: whether supplying Task 1 averages improves rank correlation and estimate error, and whether either model omits or invents neighbourhoods. Use the measured values from `outputs/t3_comparison.csv`; do not fill this table until the model runs complete.
 
 ## 5.3 Task 4 — Hotel search
 
