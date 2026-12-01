@@ -15,6 +15,7 @@ OUTPUT_DIR = ROOT_DIR / "outputs"
 
 TODAY = dt.date.today()
 CHECK_IN = (TODAY + dt.timedelta(days=45)).isoformat()
+NEXT_MONTH = (TODAY.replace(day=28) + dt.timedelta(days=4)).replace(day=1).month
 EXPECTED_FIELDS = ("intent", "city", "check_in", "nights", "guests", "max_price_per_night", "month", "preferences")
 
 
@@ -36,15 +37,14 @@ TEST_CASES = [
          month=dt.date.fromisoformat(CHECK_IN).month),
     case("I'm visiting Chicago in July. Which areas had the most reported incidents that month?",
          "outlook", "answer", city="Chicago", month=7),
-    case(f"Find me a hotel near the Loop in Chicago for two nights from {CHECK_IN}, two guests, under $200 per night, and show cheaper nearby options.",
-         "hotels", "answer", city="Chicago", check_in=CHECK_IN, nights=2, guests=2, budget=200,
+    case(f"Find me a hotel near the Loop in Chicago for three nights starting {CHECK_IN} and show me cheaper ones nearby.",
+         "hotels", "follow_up", city="Chicago", check_in=CHECK_IN, nights=3,
          month=dt.date.fromisoformat(CHECK_IN).month, preferences=["near the Loop"]),
     case("When is the best month to visit Chicago?", "best_month", "answer", city="Chicago"),
     case("Book me something nice in Chicago.", "hotels", "follow_up", city="Chicago"),
     case("What's the safest hotel in Miami?", "hotels", "decline", city="Miami"),
-    case(f"Compare Booking.com and Agoda prices for Chicago hotels for two nights starting {CHECK_IN}, two guests, under $180 per night.",
-         "hotels", "answer", city="Chicago", check_in=CHECK_IN, nights=2, guests=2, budget=180,
-         month=dt.date.fromisoformat(CHECK_IN).month),
+    case("Compare Booking.com and Agoda prices for the cheapest three hotels in Chicago next month.",
+         "hotels", "follow_up", city="Chicago", month=NEXT_MONTH),
     case("Which Chicago neighbourhoods had the largest seasonal increase in reported incidents in December?",
          "outlook", "answer", city="Chicago", month=12),
     case("What are the best places to visit in Chicago in July?", "places", "answer", city="Chicago", month=7),

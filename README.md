@@ -127,4 +127,3 @@ Hotel tables include `price_source` (`live` or `cached`) and `retrieved_at` (ISO
 - **Wording:** "reported incidents", never "safe"/"dangerous" neighbourhoods. No demographic fields.
 - **Hotels:** search and compare only; no bookings or payment details.
 - Neighbourhood = Chicago community area (77), keyed by `community_area`, named via `neighbourhood`.
-
