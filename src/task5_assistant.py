@@ -45,7 +45,7 @@ from dataclasses import dataclass, field
 
 import pandas as pd
 
-from src.config import CITY, END_YEAR, START_YEAR
+from src.config import CITY, END_YEAR, GROQ_MODEL, OUTPUT_DIR, ROOT_DIR, START_YEAR
 from src.utils.llm import LLMError, chat, grounded_chat
 
 FIELDS = ("city", "check_in", "nights", "guests", "max_price_per_night", "month", "preferences")
@@ -71,6 +71,11 @@ ASK_FOR = {
 MAX_DAYS_AHEAD = 330  # hotel prices only exist for dates that can still be booked (about 11 months)
 HISTORY_TURNS = 6
 INCIDENT_SOURCE = f"Chicago Data Portal crime reports {START_YEAR}-{END_YEAR} (Task 1 table)"
+LLM_DOWN = "Sorry, the language model is not available right now"
+NO_SUMMARY = "The summary could not be written because the language model did not respond"
+# Groq's free tier allows 8,000 tokens a minute, so the answer step gets readable() tables without the
+# per-row retrieval times (the tables under each answer show them).
+NOT_FOR_ANSWER = ["retrieved_at", "price_age"]
 OSM_SOURCE = "Attractions: © OpenStreetMap contributors (Overpass API)"
 
 CAPABILITIES = (
@@ -105,6 +110,7 @@ the request details and the result tables (CSV) in the user message.
 Rules:
 - Every number you write must appear in that data; you may round it. Do not calculate new numbers (no sums,
   differences or percentages) and do not number list items.
+- State only facts the data shows: name each place with the neighbourhood its row gives.
 - Say "reported incidents". Never call a place safe, unsafe or dangerous, and never mention demographics.
 - SafeStay only searches and compares prices; do not offer to book or take payment.
 - At most 150 words: plain text or a short bulleted list."""
@@ -118,6 +124,7 @@ class TaskUnavailable(RuntimeError):
 class ToolResult:
     tables: dict[str, pd.DataFrame]
     sources: list[str]
+    answer_notes: str = ""  # column meanings and what to point out, sent to the answer step with the tables
 
 
 @dataclass
@@ -155,6 +162,22 @@ def add_price_age_column(table: pd.DataFrame, now: dt.datetime | None = None) ->
         for source, retrieved_at in zip(result["price_source"], result["retrieved_at"])
     ]
     return result
+
+
+def readable(table: pd.DataFrame) -> pd.DataFrame:
+    """`table` without keys, coordinates and empty columns; each hotel's prices by site become one text cell."""
+    result = table.drop(columns=["hotel_key", "lat", "lon"], errors="ignore").dropna(axis=1, how="all")
+    if "site_prices" in result:
+        result["site_prices"] = ["; ".join(f"{p['site_name']} ${p['nightly_price']:g}" for p in prices)
+                                 for prices in result["site_prices"]]
+    return result
+
+
+def stale_price_note(*tables: pd.DataFrame) -> str:
+    """A notice when hotel prices in `tables` are cached ones because Xotelo did not answer, else ""."""
+    stale = sum(int(t["price_warning"].notna().sum()) for t in tables if "price_warning" in t)
+    return (f"The hotel price service (Xotelo) did not answer, so {stale} of the hotel prices shown are cached; "
+            "the table shows when each was retrieved.") if stale else ""
 
 
 # ---- 1-2. Extraction and validation ----
@@ -270,6 +293,11 @@ def run_hotels(f: dict) -> ToolResult:
     return ToolResult(
         {"Hotels within budget, cheapest first": hotels},
         ["Hotel prices: Xotelo; source and retrieval age are shown per hotel in the table"],
+        "Columns: site_prices = nightly price on each booking site; stay_total = the whole stay at the cheapest "
+        "site; price_source: live = retrieved for this request, cached = saved from an earlier request; "
+        "in_top5_incident_areas = in one of the 5 neighbourhoods with the most reported incidents in the check-in "
+        "month; is_cheapest_in_budget = the cheapest hotel within budget; is_cheapest_outside_top5 = the cheapest "
+        "hotel outside those 5 neighbourhoods. Name both of those hotels with their nightly prices and sites.",
     )
 
 
@@ -286,7 +314,13 @@ def run_places(f: dict) -> ToolResult:
     return ToolResult(
         {f"Top 10 places to visit, {month}": attractions, f"Top 5 neighbourhoods, {month}": neighbourhoods},
         [OSM_SOURCE, INCIDENT_SOURCE,
-         "Hotel prices: Xotelo; source and retrieval time are included with hotel-derived results"])
+         "Hotel prices: Xotelo; source and retrieval time are included with hotel-derived results"],
+        "Columns: rank 1 is best in both tables, so follow the ranks; the neighbourhood ranks count hotels within "
+        "the budget. avg_incidents = average reported incidents in the neighbourhood that month; hotels_within_1km = "
+        "hotels within 1 km of the place; cheapest_hotel and cheapest_hotel_price = the cheapest of those, at any "
+        "price; attractions = places in the neighbourhood; hotels_in_budget and median_price = hotels within the "
+        "budget and their median nightly price. If the traveler asks where to stay, answer with the neighbourhoods; "
+        "use preferences such as museums to pick from the places by kind.")
 
 
 RUNNERS = {"outlook": run_outlook, "hotels": run_hotels, "best_month": run_best_month, "places": run_places}
@@ -294,11 +328,16 @@ RUNNERS = {"outlook": run_outlook, "hotels": run_hotels, "best_month": run_best_
 
 # ---- 5. Grounded answer ----
 
-def grounded_answer(message: str, fields: dict, result: ToolResult) -> str | None:
-    """The LLM's answer from `result` only, or None if it fails the number check twice."""
-    tables = "\n\n".join(f"{name} (CSV):\n{df.to_csv(index=False)}" for name, df in result.tables.items())
-    data = (f"Traveler's request: {message}\n\nRequest details (JSON): {json.dumps(fields)}\n\n"
-            f"Sources: {'; '.join(result.sources)}\n\n{tables}")
+def grounded_answer(message: str, fields: dict, result: ToolResult, earlier: list[str] | None = None) -> str | None:
+    """The LLM's answer from `result` only, or None if it fails the number check twice. `earlier` holds the
+    traveler's previous messages, so an answer to a follow-up ("July.") still knows what was asked."""
+    tables = "\n\n".join(
+        f"{name} (CSV):\n{readable(df).drop(columns=NOT_FOR_ANSWER, errors='ignore').to_csv(index=False)}"
+        for name, df in result.tables.items())
+    data = ((f"Traveler's earlier messages (JSON): {json.dumps(earlier)}\n\n" if earlier else "")
+            + f"Traveler's request: {message}\n\nRequest details (JSON): {json.dumps(fields)}\n\n"
+            f"Sources: {'; '.join(result.sources)}\n\n"
+            + (f"{result.answer_notes}\n\n" if result.answer_notes else "") + tables)
     return grounded_chat(ANSWER_SYSTEM, data)
 
 
@@ -311,7 +350,7 @@ def respond(message: str, collected: dict, history: list[dict], runners: dict = 
     try:
         new, problems = extract(message, collected, history, today)
     except LLMError as e:
-        return Reply(f"Sorry, the language model is not available right now ({e}). Please try again.", collected)
+        return Reply(f"{LLM_DOWN} ({e}). Please try again.", collected)
 
     if new["intent"] == "out_of_scope":
         return Reply(f"Sorry, I can't help with that. {CAPABILITIES} I never make reservations or take payments.",
@@ -335,10 +374,93 @@ def respond(message: str, collected: dict, history: list[dict], runners: dict = 
         result = runners[intent](fields)
     except TaskUnavailable as e:
         return Reply(str(e), fields)
+    if note := stale_price_note(*result.tables.values()):
+        notes += f"Note: {note} "
     try:
-        text = grounded_answer(message, fields, result)
+        text = grounded_answer(message, fields, result,
+                               [m["content"] for m in history[-HISTORY_TURNS:] if m["role"] == "user"])
     except LLMError:
-        text = None
-    if text is None:
-        text = "I could not write a summary that uses only numbers from the data, so here are the results."
+        text = f"{NO_SUMMARY}, so here are the results."
+    else:
+        if text is None:
+            text = "I could not write a summary that uses only numbers from the data, so here are the results."
     return Reply(notes + text, fields, result.tables, result.sources)
+
+
+# ---- Transcripts (outputs/t5_transcripts.md) ----
+
+TRANSCRIPTS = OUTPUT_DIR / "t5_transcripts.md"
+CONVERSATIONS = (
+    ("A hotel search with missing details", (
+        "Book me something nice in Chicago.",
+        "Two adults, two nights from 15 January 2027, under $150 a night.",
+        "What are the best places to visit that month?")),
+    ("Out of scope: another city and another topic", (
+        "What's the safest hotel in Miami?",
+        "Then can you book me a dinner table and pay for it with my card?")),
+    ("Reported incidents in a month", (
+        "I'm visiting Chicago in July. Which areas had the most reported incidents that month?",
+        "Which neighbourhoods saw incidents rise the most in December?")),
+    ("The best month to visit", (
+        "When is the best month to visit Chicago?",)),
+    ("Neighbourhoods for museums, with a missing month", (
+        "Which neighbourhood is best to stay in for museums, under $200 a night?",
+        "July.")),
+)
+
+
+def _cell(value) -> str:
+    if isinstance(value, float):
+        text = "" if pd.isna(value) else f"{value:g}"
+    else:
+        text = "" if value is None else str(value)
+    return text.replace("|", r"\|").replace("\n", " ")
+
+
+def markdown_table(table: pd.DataFrame) -> str:
+    rows = [list(table.columns), ["---"] * len(table.columns), *table.itertuples(index=False)]
+    return "\n".join("| " + " | ".join(map(_cell, row)) + " |" for row in rows)
+
+
+def record_conversation(messages: tuple[str, ...]) -> list[str]:
+    """Markdown for one conversation, run as the Chat page runs it: fields and history carry over."""
+    collected, history, lines = {}, [], []
+    for message in messages:
+        reply = respond(message, collected, history)
+        if reply.text.startswith(LLM_DOWN) or NO_SUMMARY in reply.text:
+            raise SystemExit(f"Groq did not answer ({message!r}); answers so far are cached, so rerun in a minute. "
+                             "Check GROQ_API_KEY if it keeps failing.")
+        collected = reply.fields
+        history += [{"role": "user", "content": message}, {"role": "assistant", "content": reply.text}]
+        lines += [f"**Traveler:** {message}", "", "**SafeStay:**", "", reply.text, "",
+                  f"*Details so far:* `{json.dumps(reply.fields)}`", ""]
+        for title, table in reply.tables.items():
+            lines += [f"*{title}* ({len(table)} rows)", "", markdown_table(readable(table)), ""]
+        if reply.sources:
+            lines += [f"*Sources:* {'; '.join(reply.sources)}", ""]
+    return lines
+
+
+def write_transcripts() -> None:
+    lines = [
+        f"# Task 5 transcripts: SafeStay {CITY}", "",
+        f"Recorded {dt.datetime.now().astimezone():%Y-%m-%d %H:%M %Z} with `python -m src.task5_assistant`, which "
+        "sends each message through `respond()`, the function behind the Chat page of `app.py`. As on that page, "
+        "the details collected so far and the conversation carry over from one message to the next.", "",
+        f"Answers that come with tables were written by {GROQ_MODEL} from those tables only and passed the number "
+        "check; when the check fails twice, the assistant says so and shows only the tables. The tables below each "
+        "answer are the ones the Chat page shows, without hotel keys, coordinates and empty columns, and with each "
+        "hotel's prices by site as one cell.", "",
+    ]
+    for number, (title, messages) in enumerate(CONVERSATIONS, start=1):
+        lines += [f"## Conversation {number}: {title}", "", *record_conversation(messages)]
+    TRANSCRIPTS.write_text("\n".join(lines), encoding="utf-8")
+
+
+def main() -> None:
+    write_transcripts()
+    print(f"Wrote {TRANSCRIPTS.relative_to(ROOT_DIR)} ({len(CONVERSATIONS)} conversations).")
+
+
+if __name__ == "__main__":
+    main()

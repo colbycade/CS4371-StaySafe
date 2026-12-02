@@ -69,8 +69,8 @@ EXIT_CODES = {OK: 0, WARN: 3, FAIL: 4}
 SYSTEM_CODE = [ROOT_DIR / "app.py", *sorted((ROOT_DIR / "src").rglob("*.py"))]
 TASKS = {"T1": "task1_incidents", "T2": "task2_outlook", "T3": "task3_llm_evaluation", "T4": "task4_hotels",
          "T5": "task5_assistant", "T6": "task6_best_months", "T7": "task7_evaluation", "T8": "task8_attractions"}
-GENERATED = ("T1", "T2", "T3", "T4", "T6", "T8", "T7")  # generation order: every other task reads the Task 1 table
-READS_T1_TABLE = ("T2", "T3", "T4", "T6", "T8")
+GENERATED = ("T1", "T2", "T3", "T4", "T6", "T8", "T5", "T7")  # generation order: every other task reads the Task 1 table
+READS_T1_TABLE = ("T2", "T3", "T4", "T6", "T8", "T5")
 DEFAULT_MONTHS = (1, 7)  # the Task 2 and Task 8 command lines' default months
 MONTHS = {calendar.month_name[m].lower(): m for m in range(1, 13)}
 APP_BUDGET = 200.0  # the map page's default nightly budget in app.py
@@ -1032,8 +1032,6 @@ def runnable(task: str) -> bool:
 
 
 def how_to_make(task: str) -> str:
-    if task == "T5":
-        return "record ≥ 5 chats in the app, one missing a field, one out of scope"
     if not runnable(task):
         return f"src/{TASKS[task]}.py is not implemented yet"
     return f"`./preflight generate {task}`"
@@ -1066,7 +1064,7 @@ def outputs_section() -> Section:
 # ---- Generator ----
 
 def plan(targets: list[str] | None) -> None:
-    """One tab-separated line per task: task, state (rebuild, ok, blocked or manual), reason, command.
+    """One tab-separated line per task: task, state (rebuild, ok or blocked), reason, command.
 
     Without targets, tasks with missing, invalid or stale outputs are rebuilt. Rebuilding Task 1 rebuilds every task
     that reads its table."""
@@ -1091,7 +1089,6 @@ def plan(targets: list[str] | None) -> None:
         else:
             state, reason = "ok", "outputs present and valid"
         print(f"{task}\t{state}\t{reason}\t{command}")
-    print(f"T5\tmanual\t{'; '.join(reasons['T5']) or 'transcripts present'}\t-")
 
 
 # ---- Live demo ----
@@ -1287,7 +1284,7 @@ def service_rows(fresh: bool) -> list[tuple[str, list]]:
         status, text = OK, f"answering ({answered(entry)}); {slots[1] if slots else 0} slots free"
     else:
         status, text = WARN, entry.get("error") or f"answered {entry['status']}"
-    rows.append((status, ["Overpass", "attractions not cached yet", text]))
+    rows.append((status, ["Overpass", "attractions, only if their cache is missing", text]))
 
     entry = socrata_probe(config.SOCRATA_APP_TOKEN, fresh)
     status, text = (OK, f"answering ({answered(entry)})") if entry["status"] == 200 else \
