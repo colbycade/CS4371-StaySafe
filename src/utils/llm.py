@@ -21,7 +21,9 @@ class LLMError(RuntimeError):
     """The LLM could not be reached or returned an unusable response."""
 
 
-def chat(system: str, user: str, json_mode: bool = False) -> str:
+def chat(system: str, user: str, json_mode: bool = False,
+         max_completion_tokens: int | None = None,
+         reasoning_effort: str | None = None) -> str:
     """Reply text for one system + user message. Identical requests are answered from the cache."""
     global _last_call
     body = {
@@ -31,6 +33,10 @@ def chat(system: str, user: str, json_mode: bool = False) -> str:
     }
     if json_mode:
         body["response_format"] = {"type": "json_object"}
+    if max_completion_tokens is not None:
+        body["max_completion_tokens"] = max_completion_tokens
+    if reasoning_effort is not None:
+        body["reasoning_effort"] = reasoning_effort
     path = LLM_CACHE / f"{hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()}.json"
     if path.exists():
         return json.loads(path.read_text())["content"]

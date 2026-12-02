@@ -1,0 +1,5 @@
+model,condition,spearman_rank_correlation,real_top5_in_model_top5,median_percentage_error,skipped_neighbourhoods,invented_neighbourhoods
+openai/gpt-oss-120b,without_data,0.2883393830174023,1,85.09888088302928,[],[]
+openai/gpt-oss-120b,with_data,0.9626965810055174,5,0.01025115325474349,[],[]
+Ollama/llama3.2:1b,without_data,0.1493236406973307,1,92.56122504597433,['washington park'],[]
+Ollama/llama3.2:1b,with_data,0.6647332014907754,5,0.01025115325474349,[],[]

@@ -1,0 +1,1574 @@
+[
+  {
+    "model": "openai/gpt-oss-120b",
+    "condition": "without_data",
+    "system_prompt": "Return one JSON object with exactly one key, \"neighbourhoods\".\nIts value must be a list of objects with exactly these fields:\n  \"name\": a neighbourhood name from the user message,\n  \"rating\": an integer from 1 (fewest reported incidents) to 5 (most),\n  \"estimated_incidents_per_month\": a non-negative number.\nInclude each neighbourhood once. Do not add explanations or Markdown. Treat estimates as your own estimates.\n",
+    "request": "Estimate reported incidents in Chicago. Rate each neighbourhood from 1 to 5 and estimate its average number of reported incidents per month. Return the required JSON.\n\nNeighbourhoods:\nAlbany Park\nArcher Heights\nArmour Square\nAshburn\nAuburn Gresham\nAustin\nAvalon Park\nAvondale\nBelmont Cragin\nBeverly\nBridgeport\nBrighton Park\nBurnside\nCalumet Heights\nChatham\nChicago Lawn\nClearing\nDouglas\nDunning\nEast Garfield Park\nEast Side\nEdgewater\nEdison Park\nEnglewood\nForest Glen\nFuller Park\nGage Park\nGarfield Ridge\nGrand Boulevard\nGreater Grand Crossing\nHegewisch\nHermosa\nHumboldt Park\nHyde Park\nIrving Park\nJefferson Park\nKenwood\nLake View\nLincoln Park\nLincoln Square\nLogan Square\nLoop\nLower West Side\nMckinley Park\nMontclare\nMorgan Park\nMount Greenwood\nNear North Side\nNear South Side\nNear West Side\nNew City\nNorth Center\nNorth Lawndale\nNorth Park\nNorwood Park\nOakland\nOhare\nPortage Park\nPullman\nRiverdale\nRogers Park\nRoseland\nSouth Chicago\nSouth Deering\nSouth Lawndale\nSouth Shore\nUptown\nWashington Heights\nWashington Park\nWest Elsdon\nWest Englewood\nWest Garfield Park\nWest Lawn\nWest Pullman\nWest Ridge\nWest Town\nWoodlawn",
+    "raw_response": "{\"neighbourhoods\":[{\"name\":\"Albany Park\",\"rating\":3,\"estimated_incidents_per_month\":45},{\"name\":\"Archer Heights\",\"rating\":2,\"estimated_incidents_per_month\":20},{\"name\":\"Armour Square\",\"rating\":2,\"estimated_incidents_per_month\":15},{\"name\":\"Ashburn\",\"rating\":2,\"estimated_incidents_per_month\":12},{\"name\":\"Auburn Gresham\",\"rating\":4,\"estimated_incidents_per_month\":70},{\"name\":\"Austin\",\"rating\":4,\"estimated_incidents_per_month\":85},{\"name\":\"Avalon Park\",\"rating\":3,\"estimated_incidents_per_month\":30},{\"name\":\"Avondale\",\"rating\":3,\"estimated_incidents_per_month\":40},{\"name\":\"Belmont Cragin\",\"rating\":3,\"estimated_incidents_per_month\":35},{\"name\":\"Beverly\",\"rating\":3,\"estimated_incidents_per_month\":28},{\"name\":\"Bridgeport\",\"rating\":2,\"estimated_incidents_per_month\":22},{\"name\":\"Brighton Park\",\"rating\":3,\"estimated_incidents_per_month\":38},{\"name\":\"Burnside\",\"rating\":3,\"estimated_incidents_per_month\":18},{\"name\":\"Calumet Heights\",\"rating\":4,\"estimated_incidents_per_month\":55},{\"name\":\"Chatham\",\"rating\":3,\"estimated_incidents_per_month\":32},{\"name\":\"Chicago Lawn\",\"rating\":4,\"estimated_incidents_per_month\":60},{\"name\":\"Clearing\",\"rating\":3,\"estimated_incidents_per_month\":25},{\"name\":\"Douglas\",\"rating\":3,\"estimated_incidents_per_month\":30},{\"name\":\"Dunning\",\"rating\":2,\"estimated_incidents_per_month\":15},{\"name\":\"East Garfield Park\",\"rating\":4,\"estimated_incidents_per_month\":68},{\"name\":\"East Side\",\"rating\":3,\"estimated_incidents_per_month\":22},{\"name\":\"Edgewater\",\"rating\":2,\"estimated_incidents_per_month\":18},{\"name\":\"Edison Park\",\"rating\":1,\"estimated_incidents_per_month\":8},{\"name\":\"Englewood\",\"rating\":5,\"estimated_incidents_per_month\":95},{\"name\":\"Forest Glen\",\"rating\":1,\"estimated_incidents_per_month\":10},{\"name\":\"Fuller Park\",\"rating\":4,\"estimated_incidents_per_month\":50},{\"name\":\"Gage Park\",\"rating\":4,\"estimated_incidents_per_month\":58},{\"name\":\"Garfield Ridge\",\"rating\":3,\"estimated_incidents_per_month\":27},{\"name\":\"Grand Boulevard\",\"rating\":4,\"estimated_incidents_per_month\":62},{\"name\":\"Greater Grand Crossing\",\"rating\":4,\"estimated_incidents_per_month\":70},{\"name\":\"Hegewisch\",\"rating\":2,\"estimated_incidents_per_month\":12},{\"name\":\"Hermosa\",\"rating\":3,\"estimated_incidents_per_month\":30},{\"name\":\"Humboldt Park\",\"rating\":4,\"estimated_incidents_per_month\":65},{\"name\":\"Hyde Park\",\"rating\":2,\"estimated_incidents_per_month\":20},{\"name\":\"Irving Park\",\"rating\":2,\"estimated_incidents_per_month\":18},{\"name\":\"Jefferson Park\",\"rating\":2,\"estimated_incidents_per_month\":16},{\"name\":\"Kenwood\",\"rating\":2,\"estimated_incidents_per_month\":14},{\"name\":\"Lake View\",\"rating\":1,\"estimated_incidents_per_month\":22},{\"name\":\"Lincoln Park\",\"rating\":1,\"estimated_incidents_per_month\":25},{\"name\":\"Lincoln Square\",\"rating\":1,\"estimated_incidents_per_month\":12},{\"name\":\"Logan Square\",\"rating\":2,\"estimated_incidents_per_month\":28},{\"name\":\"Loop\",\"rating\":1,\"estimated_incidents_per_month\":30},{\"name\":\"Lower West Side\",\"rating\":3,\"estimated_incidents_per_month\":35},{\"name\":\"Mckinley Park\",\"rating\":2,\"estimated_incidents_per_month\":14},{\"name\":\"Montclare\",\"rating\":1,\"estimated_incidents_per_month\":9},{\"name\":\"Morgan Park\",\"rating\":3,\"estimated_incidents_per_month\":33},{\"name\":\"Mount Greenwood\",\"rating\":2,\"estimated_incidents_per_month\":15},{\"name\":\"Near North Side\",\"rating\":1,\"estimated_incidents_per_month\":20},{\"name\":\"Near South Side\",\"rating\":2,\"estimated_incidents_per_month\":22},{\"name\":\"Near West Side\",\"rating\":2,\"estimated_incidents_per_month\":24},{\"name\":\"New City\",\"rating\":2,\"estimated_incidents_per_month\":16},{\"name\":\"North Center\",\"rating\":1,\"estimated_incidents_per_month\":12},{\"name\":\"North Lawndale\",\"rating\":4,\"estimated_incidents_per_month\":72},{\"name\":\"North Park\",\"rating\":1,\"estimated_incidents_per_month\":10},{\"name\":\"Norwood Park\",\"rating\":1,\"estimated_incidents_per_month\":8},{\"name\":\"Oakland\",\"rating\":3,\"estimated_incidents_per_month\":28},{\"name\":\"Ohare\",\"rating\":1,\"estimated_incidents_per_month\":5},{\"name\":\"Portage Park\",\"rating\":2,\"estimated_incidents_per_month\":18},{\"name\":\"Pullman\",\"rating\":3,\"estimated_incidents_per_month\":30},{\"name\":\"Riverdale\",\"rating\":4,\"estimated_incidents_per_month\":55},{\"name\":\"Rogers Park\",\"rating\":3,\"estimated_incidents_per_month\":40},{\"name\":\"Roseland\",\"rating\":4,\"estimated_incidents_per_month\":68},{\"name\":\"South Chicago\",\"rating\":3,\"estimated_incidents_per_month\":45},{\"name\":\"South Deering\",\"rating\":3,\"estimated_incidents_per_month\":38},{\"name\":\"South Lawndale\",\"rating\":4,\"estimated_incidents_per_month\":75},{\"name\":\"South Shore\",\"rating\":3,\"estimated_incidents_per_month\":42},{\"name\":\"Uptown\",\"rating\":2,\"estimated_incidents_per_month\":25},{\"name\":\"Washington Heights\",\"rating\":3,\"estimated_incidents_per_month\":32},{\"name\":\"Washington Park\",\"rating\":4,\"estimated_incidents_per_month\":60},{\"name\":\"West Elsdon\",\"rating\":2,\"estimated_incidents_per_month\":20},{\"name\":\"West Englewood\",\"rating\":5,\"estimated_incidents_per_month\":88},{\"name\":\"West Garfield Park\",\"rating\":4,\"estimated_incidents_per_month\":70},{\"name\":\"West Lawn\",\"rating\":3,\"estimated_incidents_per_month\":34},{\"name\":\"West Pullman\",\"rating\":4,\"estimated_incidents_per_month\":58},{\"name\":\"West Ridge\",\"rating\":2,\"estimated_incidents_per_month\":22},{\"name\":\"West Town\",\"rating\":2,\"estimated_incidents_per_month\":26},{\"name\":\"Woodlawn\",\"rating\":4,\"estimated_incidents_per_month\":65}]}",
+    "validated_predictions": [
+      {
+        "name": "Albany Park",
+        "rating": 3,
+        "estimated_incidents_per_month": 45.0
+      },
+      {
+        "name": "Archer Heights",
+        "rating": 2,
+        "estimated_incidents_per_month": 20.0
+      },
+      {
+        "name": "Armour Square",
+        "rating": 2,
+        "estimated_incidents_per_month": 15.0
+      },
+      {
+        "name": "Ashburn",
+        "rating": 2,
+        "estimated_incidents_per_month": 12.0
+      },
+      {
+        "name": "Auburn Gresham",
+        "rating": 4,
+        "estimated_incidents_per_month": 70.0
+      },
+      {
+        "name": "Austin",
+        "rating": 4,
+        "estimated_incidents_per_month": 85.0
+      },
+      {
+        "name": "Avalon Park",
+        "rating": 3,
+        "estimated_incidents_per_month": 30.0
+      },
+      {
+        "name": "Avondale",
+        "rating": 3,
+        "estimated_incidents_per_month": 40.0
+      },
+      {
+        "name": "Belmont Cragin",
+        "rating": 3,
+        "estimated_incidents_per_month": 35.0
+      },
+      {
+        "name": "Beverly",
+        "rating": 3,
+        "estimated_incidents_per_month": 28.0
+      },
+      {
+        "name": "Bridgeport",
+        "rating": 2,
+        "estimated_incidents_per_month": 22.0
+      },
+      {
+        "name": "Brighton Park",
+        "rating": 3,
+        "estimated_incidents_per_month": 38.0
+      },
+      {
+        "name": "Burnside",
+        "rating": 3,
+        "estimated_incidents_per_month": 18.0
+      },
+      {
+        "name": "Calumet Heights",
+        "rating": 4,
+        "estimated_incidents_per_month": 55.0
+      },
+      {
+        "name": "Chatham",
+        "rating": 3,
+        "estimated_incidents_per_month": 32.0
+      },
+      {
+        "name": "Chicago Lawn",
+        "rating": 4,
+        "estimated_incidents_per_month": 60.0
+      },
+      {
+        "name": "Clearing",
+        "rating": 3,
+        "estimated_incidents_per_month": 25.0
+      },
+      {
+        "name": "Douglas",
+        "rating": 3,
+        "estimated_incidents_per_month": 30.0
+      },
+      {
+        "name": "Dunning",
+        "rating": 2,
+        "estimated_incidents_per_month": 15.0
+      },
+      {
+        "name": "East Garfield Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 68.0
+      },
+      {
+        "name": "East Side",
+        "rating": 3,
+        "estimated_incidents_per_month": 22.0
+      },
+      {
+        "name": "Edgewater",
+        "rating": 2,
+        "estimated_incidents_per_month": 18.0
+      },
+      {
+        "name": "Edison Park",
+        "rating": 1,
+        "estimated_incidents_per_month": 8.0
+      },
+      {
+        "name": "Englewood",
+        "rating": 5,
+        "estimated_incidents_per_month": 95.0
+      },
+      {
+        "name": "Forest Glen",
+        "rating": 1,
+        "estimated_incidents_per_month": 10.0
+      },
+      {
+        "name": "Fuller Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 50.0
+      },
+      {
+        "name": "Gage Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 58.0
+      },
+      {
+        "name": "Garfield Ridge",
+        "rating": 3,
+        "estimated_incidents_per_month": 27.0
+      },
+      {
+        "name": "Grand Boulevard",
+        "rating": 4,
+        "estimated_incidents_per_month": 62.0
+      },
+      {
+        "name": "Greater Grand Crossing",
+        "rating": 4,
+        "estimated_incidents_per_month": 70.0
+      },
+      {
+        "name": "Hegewisch",
+        "rating": 2,
+        "estimated_incidents_per_month": 12.0
+      },
+      {
+        "name": "Hermosa",
+        "rating": 3,
+        "estimated_incidents_per_month": 30.0
+      },
+      {
+        "name": "Humboldt Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 65.0
+      },
+      {
+        "name": "Hyde Park",
+        "rating": 2,
+        "estimated_incidents_per_month": 20.0
+      },
+      {
+        "name": "Irving Park",
+        "rating": 2,
+        "estimated_incidents_per_month": 18.0
+      },
+      {
+        "name": "Jefferson Park",
+        "rating": 2,
+        "estimated_incidents_per_month": 16.0
+      },
+      {
+        "name": "Kenwood",
+        "rating": 2,
+        "estimated_incidents_per_month": 14.0
+      },
+      {
+        "name": "Lake View",
+        "rating": 1,
+        "estimated_incidents_per_month": 22.0
+      },
+      {
+        "name": "Lincoln Park",
+        "rating": 1,
+        "estimated_incidents_per_month": 25.0
+      },
+      {
+        "name": "Lincoln Square",
+        "rating": 1,
+        "estimated_incidents_per_month": 12.0
+      },
+      {
+        "name": "Logan Square",
+        "rating": 2,
+        "estimated_incidents_per_month": 28.0
+      },
+      {
+        "name": "Loop",
+        "rating": 1,
+        "estimated_incidents_per_month": 30.0
+      },
+      {
+        "name": "Lower West Side",
+        "rating": 3,
+        "estimated_incidents_per_month": 35.0
+      },
+      {
+        "name": "Mckinley Park",
+        "rating": 2,
+        "estimated_incidents_per_month": 14.0
+      },
+      {
+        "name": "Montclare",
+        "rating": 1,
+        "estimated_incidents_per_month": 9.0
+      },
+      {
+        "name": "Morgan Park",
+        "rating": 3,
+        "estimated_incidents_per_month": 33.0
+      },
+      {
+        "name": "Mount Greenwood",
+        "rating": 2,
+        "estimated_incidents_per_month": 15.0
+      },
+      {
+        "name": "Near North Side",
+        "rating": 1,
+        "estimated_incidents_per_month": 20.0
+      },
+      {
+        "name": "Near South Side",
+        "rating": 2,
+        "estimated_incidents_per_month": 22.0
+      },
+      {
+        "name": "Near West Side",
+        "rating": 2,
+        "estimated_incidents_per_month": 24.0
+      },
+      {
+        "name": "New City",
+        "rating": 2,
+        "estimated_incidents_per_month": 16.0
+      },
+      {
+        "name": "North Center",
+        "rating": 1,
+        "estimated_incidents_per_month": 12.0
+      },
+      {
+        "name": "North Lawndale",
+        "rating": 4,
+        "estimated_incidents_per_month": 72.0
+      },
+      {
+        "name": "North Park",
+        "rating": 1,
+        "estimated_incidents_per_month": 10.0
+      },
+      {
+        "name": "Norwood Park",
+        "rating": 1,
+        "estimated_incidents_per_month": 8.0
+      },
+      {
+        "name": "Oakland",
+        "rating": 3,
+        "estimated_incidents_per_month": 28.0
+      },
+      {
+        "name": "Ohare",
+        "rating": 1,
+        "estimated_incidents_per_month": 5.0
+      },
+      {
+        "name": "Portage Park",
+        "rating": 2,
+        "estimated_incidents_per_month": 18.0
+      },
+      {
+        "name": "Pullman",
+        "rating": 3,
+        "estimated_incidents_per_month": 30.0
+      },
+      {
+        "name": "Riverdale",
+        "rating": 4,
+        "estimated_incidents_per_month": 55.0
+      },
+      {
+        "name": "Rogers Park",
+        "rating": 3,
+        "estimated_incidents_per_month": 40.0
+      },
+      {
+        "name": "Roseland",
+        "rating": 4,
+        "estimated_incidents_per_month": 68.0
+      },
+      {
+        "name": "South Chicago",
+        "rating": 3,
+        "estimated_incidents_per_month": 45.0
+      },
+      {
+        "name": "South Deering",
+        "rating": 3,
+        "estimated_incidents_per_month": 38.0
+      },
+      {
+        "name": "South Lawndale",
+        "rating": 4,
+        "estimated_incidents_per_month": 75.0
+      },
+      {
+        "name": "South Shore",
+        "rating": 3,
+        "estimated_incidents_per_month": 42.0
+      },
+      {
+        "name": "Uptown",
+        "rating": 2,
+        "estimated_incidents_per_month": 25.0
+      },
+      {
+        "name": "Washington Heights",
+        "rating": 3,
+        "estimated_incidents_per_month": 32.0
+      },
+      {
+        "name": "Washington Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 60.0
+      },
+      {
+        "name": "West Elsdon",
+        "rating": 2,
+        "estimated_incidents_per_month": 20.0
+      },
+      {
+        "name": "West Englewood",
+        "rating": 5,
+        "estimated_incidents_per_month": 88.0
+      },
+      {
+        "name": "West Garfield Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 70.0
+      },
+      {
+        "name": "West Lawn",
+        "rating": 3,
+        "estimated_incidents_per_month": 34.0
+      },
+      {
+        "name": "West Pullman",
+        "rating": 4,
+        "estimated_incidents_per_month": 58.0
+      },
+      {
+        "name": "West Ridge",
+        "rating": 2,
+        "estimated_incidents_per_month": 22.0
+      },
+      {
+        "name": "West Town",
+        "rating": 2,
+        "estimated_incidents_per_month": 26.0
+      },
+      {
+        "name": "Woodlawn",
+        "rating": 4,
+        "estimated_incidents_per_month": 65.0
+      }
+    ]
+  },
+  {
+    "model": "openai/gpt-oss-120b",
+    "condition": "with_data",
+    "system_prompt": "Return one JSON object with exactly one key, \"neighbourhoods\".\nIts value must be a list of objects with exactly these fields:\n  \"name\": a neighbourhood name from the user message,\n  \"rating\": an integer from 1 (fewest reported incidents) to 5 (most),\n  \"estimated_incidents_per_month\": a non-negative number.\nInclude each neighbourhood once. Do not add explanations or Markdown. Treat estimates as your own estimates.\n",
+    "request": "Estimate reported incidents in Chicago. Rate each neighbourhood from 1 to 5 and estimate its average number of reported incidents per month. Return the required JSON.\n\nNeighbourhoods:\nAlbany Park\nArcher Heights\nArmour Square\nAshburn\nAuburn Gresham\nAustin\nAvalon Park\nAvondale\nBelmont Cragin\nBeverly\nBridgeport\nBrighton Park\nBurnside\nCalumet Heights\nChatham\nChicago Lawn\nClearing\nDouglas\nDunning\nEast Garfield Park\nEast Side\nEdgewater\nEdison Park\nEnglewood\nForest Glen\nFuller Park\nGage Park\nGarfield Ridge\nGrand Boulevard\nGreater Grand Crossing\nHegewisch\nHermosa\nHumboldt Park\nHyde Park\nIrving Park\nJefferson Park\nKenwood\nLake View\nLincoln Park\nLincoln Square\nLogan Square\nLoop\nLower West Side\nMckinley Park\nMontclare\nMorgan Park\nMount Greenwood\nNear North Side\nNear South Side\nNear West Side\nNew City\nNorth Center\nNorth Lawndale\nNorth Park\nNorwood Park\nOakland\nOhare\nPortage Park\nPullman\nRiverdale\nRogers Park\nRoseland\nSouth Chicago\nSouth Deering\nSouth Lawndale\nSouth Shore\nUptown\nWashington Heights\nWashington Park\nWest Elsdon\nWest Englewood\nWest Garfield Park\nWest Lawn\nWest Pullman\nWest Ridge\nWest Town\nWoodlawn\n\nHere are the Task 1 average reported incidents per neighbourhood-month. Use these figures to rate and estimate each neighbourhood.\nneighbourhood,avg_monthly_incidents\r\nAlbany Park,199.2\r\nArcher Heights,86.8\r\nArmour Square,93.8\r\nAshburn,182.6\r\nAuburn Gresham,546.3\r\nAustin,1032.6\r\nAvalon Park,96.1\r\nAvondale,182.4\r\nBelmont Cragin,379.8\r\nBeverly,74.9\r\nBridgeport,132.8\r\nBrighton Park,183.6\r\nBurnside,26.9\r\nCalumet Heights,116.4\r\nChatham,505.3\r\nChicago Lawn,425.1\r\nClearing,90.0\r\nDouglas,244.5\r\nDunning,136.9\r\nEast Garfield Park,327.5\r\nEast Side,108.4\r\nEdgewater,269.8\r\nEdison Park,22.5\r\nEnglewood,415.4\r\nForest Glen,46.2\r\nFuller Park,56.9\r\nGage Park,188.3\r\nGarfield Ridge,181.2\r\nGrand Boulevard,306.1\r\nGreater Grand Crossing,530.6\r\nHegewisch,60.5\r\nHermosa,121.4\r\nHumboldt Park,554.7\r\nHyde Park,192.8\r\nIrving Park,224.6\r\nJefferson Park,89.7\r\nKenwood,164.4\r\nLake View,528.1\r\nLincoln Park,323.4\r\nLincoln Square,172.2\r\nLogan Square,406.2\r\nLoop,717.9\r\nLower West Side,250.1\r\nMckinley Park,79.1\r\nMontclare,54.7\r\nMorgan Park,155.9\r\nMount Greenwood,40.4\r\nNear North Side,911.5\r\nNear South Side,217.4\r\nNear West Side,848.4\r\nNew City,340.6\r\nNorth Center,116.1\r\nNorth Lawndale,559.4\r\nNorth Park,80.2\r\nNorwood Park,101.7\r\nOakland,72.2\r\nOhare,133.1\r\nPortage Park,268.7\r\nPullman,87.4\r\nRiverdale,103.1\r\nRogers Park,342.4\r\nRoseland,487.8\r\nSouth Chicago,350.1\r\nSouth Deering,157.9\r\nSouth Lawndale,344.6\r\nSouth Shore,706.9\r\nUptown,356.6\r\nWashington Heights,254.5\r\nWashington Park,201.2\r\nWest Elsdon,82.7\r\nWest Englewood,392.0\r\nWest Garfield Park,321.4\r\nWest Lawn,147.3\r\nWest Pullman,294.1\r\nWest Ridge,322.6\r\nWest Town,639.3\r\nWoodlawn,296.7\r\n",
+    "raw_response": "{\"neighbourhoods\":[{\"name\":\"Albany Park\",\"rating\":3,\"estimated_incidents_per_month\":199.2},{\"name\":\"Archer Heights\",\"rating\":2,\"estimated_incidents_per_month\":86.8},{\"name\":\"Armour Square\",\"rating\":2,\"estimated_incidents_per_month\":93.8},{\"name\":\"Ashburn\",\"rating\":3,\"estimated_incidents_per_month\":182.6},{\"name\":\"Auburn Gresham\",\"rating\":4,\"estimated_incidents_per_month\":546.3},{\"name\":\"Austin\",\"rating\":5,\"estimated_incidents_per_month\":1032.6},{\"name\":\"Avalon Park\",\"rating\":2,\"estimated_incidents_per_month\":96.1},{\"name\":\"Avondale\",\"rating\":3,\"estimated_incidents_per_month\":182.4},{\"name\":\"Belmont Cragin\",\"rating\":4,\"estimated_incidents_per_month\":379.8},{\"name\":\"Beverly\",\"rating\":2,\"estimated_incidents_per_month\":74.9},{\"name\":\"Bridgeport\",\"rating\":3,\"estimated_incidents_per_month\":132.8},{\"name\":\"Brighton Park\",\"rating\":3,\"estimated_incidents_per_month\":183.6},{\"name\":\"Burnside\",\"rating\":1,\"estimated_incidents_per_month\":26.9},{\"name\":\"Calumet Heights\",\"rating\":3,\"estimated_incidents_per_month\":116.4},{\"name\":\"Chatham\",\"rating\":4,\"estimated_incidents_per_month\":505.3},{\"name\":\"Chicago Lawn\",\"rating\":4,\"estimated_incidents_per_month\":425.1},{\"name\":\"Clearing\",\"rating\":2,\"estimated_incidents_per_month\":90.0},{\"name\":\"Douglas\",\"rating\":4,\"estimated_incidents_per_month\":244.5},{\"name\":\"Dunning\",\"rating\":3,\"estimated_incidents_per_month\":136.9},{\"name\":\"East Garfield Park\",\"rating\":4,\"estimated_incidents_per_month\":327.5},{\"name\":\"East Side\",\"rating\":3,\"estimated_incidents_per_month\":108.4},{\"name\":\"Edgewater\",\"rating\":4,\"estimated_incidents_per_month\":269.8},{\"name\":\"Edison Park\",\"rating\":1,\"estimated_incidents_per_month\":22.5},{\"name\":\"Englewood\",\"rating\":4,\"estimated_incidents_per_month\":415.4},{\"name\":\"Forest Glen\",\"rating\":1,\"estimated_incidents_per_month\":46.2},{\"name\":\"Fuller Park\",\"rating\":1,\"estimated_incidents_per_month\":56.9},{\"name\":\"Gage Park\",\"rating\":3,\"estimated_incidents_per_month\":188.3},{\"name\":\"Garfield Ridge\",\"rating\":3,\"estimated_incidents_per_month\":181.2},{\"name\":\"Grand Boulevard\",\"rating\":4,\"estimated_incidents_per_month\":306.1},{\"name\":\"Greater Grand Crossing\",\"rating\":4,\"estimated_incidents_per_month\":530.6},{\"name\":\"Hegewisch\",\"rating\":2,\"estimated_incidents_per_month\":60.5},{\"name\":\"Hermosa\",\"rating\":3,\"estimated_incidents_per_month\":121.4},{\"name\":\"Humboldt Park\",\"rating\":5,\"estimated_incidents_per_month\":554.7},{\"name\":\"Hyde Park\",\"rating\":3,\"estimated_incidents_per_month\":192.8},{\"name\":\"Irving Park\",\"rating\":4,\"estimated_incidents_per_month\":224.6},{\"name\":\"Jefferson Park\",\"rating\":2,\"estimated_incidents_per_month\":89.7},{\"name\":\"Kenwood\",\"rating\":3,\"estimated_incidents_per_month\":164.4},{\"name\":\"Lake View\",\"rating\":5,\"estimated_incidents_per_month\":528.1},{\"name\":\"Lincoln Park\",\"rating\":4,\"estimated_incidents_per_month\":323.4},{\"name\":\"Lincoln Square\",\"rating\":3,\"estimated_incidents_per_month\":172.2},{\"name\":\"Logan Square\",\"rating\":4,\"estimated_incidents_per_month\":406.2},{\"name\":\"Loop\",\"rating\":5,\"estimated_incidents_per_month\":717.9},{\"name\":\"Lower West Side\",\"rating\":4,\"estimated_incidents_per_month\":250.1},{\"name\":\"Mckinley Park\",\"rating\":2,\"estimated_incidents_per_month\":79.1},{\"name\":\"Montclare\",\"rating\":1,\"estimated_incidents_per_month\":54.7},{\"name\":\"Morgan Park\",\"rating\":3,\"estimated_incidents_per_month\":155.9},{\"name\":\"Mount Greenwood\",\"rating\":1,\"estimated_incidents_per_month\":40.4},{\"name\":\"Near North Side\",\"rating\":5,\"estimated_incidents_per_month\":911.5},{\"name\":\"Near South Side\",\"rating\":3,\"estimated_incidents_per_month\":217.4},{\"name\":\"Near West Side\",\"rating\":5,\"estimated_incidents_per_month\":848.4},{\"name\":\"New City\",\"rating\":4,\"estimated_incidents_per_month\":340.6},{\"name\":\"North Center\",\"rating\":3,\"estimated_incidents_per_month\":116.1},{\"name\":\"North Lawndale\",\"rating\":5,\"estimated_incidents_per_month\":559.4},{\"name\":\"North Park\",\"rating\":2,\"estimated_incidents_per_month\":80.2},{\"name\":\"Norwood Park\",\"rating\":2,\"estimated_incidents_per_month\":101.7},{\"name\":\"Oakland\",\"rating\":2,\"estimated_incidents_per_month\":72.2},{\"name\":\"Ohare\",\"rating\":3,\"estimated_incidents_per_month\":133.1},{\"name\":\"Portage Park\",\"rating\":4,\"estimated_incidents_per_month\":268.7},{\"name\":\"Pullman\",\"rating\":2,\"estimated_incidents_per_month\":87.4},{\"name\":\"Riverdale\",\"rating\":2,\"estimated_incidents_per_month\":103.1},{\"name\":\"Rogers Park\",\"rating\":4,\"estimated_incidents_per_month\":342.4},{\"name\":\"Roseland\",\"rating\":4,\"estimated_incidents_per_month\":487.8},{\"name\":\"South Chicago\",\"rating\":4,\"estimated_incidents_per_month\":350.1},{\"name\":\"South Deering\",\"rating\":3,\"estimated_incidents_per_month\":157.9},{\"name\":\"South Lawndale\",\"rating\":4,\"estimated_incidents_per_month\":344.6},{\"name\":\"South Shore\",\"rating\":5,\"estimated_incidents_per_month\":706.9},{\"name\":\"Uptown\",\"rating\":4,\"estimated_incidents_per_month\":356.6},{\"name\":\"Washington Heights\",\"rating\":4,\"estimated_incidents_per_month\":254.5},{\"name\":\"Washington Park\",\"rating\":3,\"estimated_incidents_per_month\":201.2},{\"name\":\"West Elsdon\",\"rating\":2,\"estimated_incidents_per_month\":82.7},{\"name\":\"West Englewood\",\"rating\":4,\"estimated_incidents_per_month\":392.0},{\"name\":\"West Garfield Park\",\"rating\":4,\"estimated_incidents_per_month\":321.4},{\"name\":\"West Lawn\",\"rating\":3,\"estimated_incidents_per_month\":147.3},{\"name\":\"West Pullman\",\"rating\":4,\"estimated_incidents_per_month\":294.1},{\"name\":\"West Ridge\",\"rating\":4,\"estimated_incidents_per_month\":322.6},{\"name\":\"West Town\",\"rating\":5,\"estimated_incidents_per_month\":639.3},{\"name\":\"Woodlawn\",\"rating\":4,\"estimated_incidents_per_month\":296.7}]}",
+    "validated_predictions": [
+      {
+        "name": "Albany Park",
+        "rating": 3,
+        "estimated_incidents_per_month": 199.2
+      },
+      {
+        "name": "Archer Heights",
+        "rating": 2,
+        "estimated_incidents_per_month": 86.8
+      },
+      {
+        "name": "Armour Square",
+        "rating": 2,
+        "estimated_incidents_per_month": 93.8
+      },
+      {
+        "name": "Ashburn",
+        "rating": 3,
+        "estimated_incidents_per_month": 182.6
+      },
+      {
+        "name": "Auburn Gresham",
+        "rating": 4,
+        "estimated_incidents_per_month": 546.3
+      },
+      {
+        "name": "Austin",
+        "rating": 5,
+        "estimated_incidents_per_month": 1032.6
+      },
+      {
+        "name": "Avalon Park",
+        "rating": 2,
+        "estimated_incidents_per_month": 96.1
+      },
+      {
+        "name": "Avondale",
+        "rating": 3,
+        "estimated_incidents_per_month": 182.4
+      },
+      {
+        "name": "Belmont Cragin",
+        "rating": 4,
+        "estimated_incidents_per_month": 379.8
+      },
+      {
+        "name": "Beverly",
+        "rating": 2,
+        "estimated_incidents_per_month": 74.9
+      },
+      {
+        "name": "Bridgeport",
+        "rating": 3,
+        "estimated_incidents_per_month": 132.8
+      },
+      {
+        "name": "Brighton Park",
+        "rating": 3,
+        "estimated_incidents_per_month": 183.6
+      },
+      {
+        "name": "Burnside",
+        "rating": 1,
+        "estimated_incidents_per_month": 26.9
+      },
+      {
+        "name": "Calumet Heights",
+        "rating": 3,
+        "estimated_incidents_per_month": 116.4
+      },
+      {
+        "name": "Chatham",
+        "rating": 4,
+        "estimated_incidents_per_month": 505.3
+      },
+      {
+        "name": "Chicago Lawn",
+        "rating": 4,
+        "estimated_incidents_per_month": 425.1
+      },
+      {
+        "name": "Clearing",
+        "rating": 2,
+        "estimated_incidents_per_month": 90.0
+      },
+      {
+        "name": "Douglas",
+        "rating": 4,
+        "estimated_incidents_per_month": 244.5
+      },
+      {
+        "name": "Dunning",
+        "rating": 3,
+        "estimated_incidents_per_month": 136.9
+      },
+      {
+        "name": "East Garfield Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 327.5
+      },
+      {
+        "name": "East Side",
+        "rating": 3,
+        "estimated_incidents_per_month": 108.4
+      },
+      {
+        "name": "Edgewater",
+        "rating": 4,
+        "estimated_incidents_per_month": 269.8
+      },
+      {
+        "name": "Edison Park",
+        "rating": 1,
+        "estimated_incidents_per_month": 22.5
+      },
+      {
+        "name": "Englewood",
+        "rating": 4,
+        "estimated_incidents_per_month": 415.4
+      },
+      {
+        "name": "Forest Glen",
+        "rating": 1,
+        "estimated_incidents_per_month": 46.2
+      },
+      {
+        "name": "Fuller Park",
+        "rating": 1,
+        "estimated_incidents_per_month": 56.9
+      },
+      {
+        "name": "Gage Park",
+        "rating": 3,
+        "estimated_incidents_per_month": 188.3
+      },
+      {
+        "name": "Garfield Ridge",
+        "rating": 3,
+        "estimated_incidents_per_month": 181.2
+      },
+      {
+        "name": "Grand Boulevard",
+        "rating": 4,
+        "estimated_incidents_per_month": 306.1
+      },
+      {
+        "name": "Greater Grand Crossing",
+        "rating": 4,
+        "estimated_incidents_per_month": 530.6
+      },
+      {
+        "name": "Hegewisch",
+        "rating": 2,
+        "estimated_incidents_per_month": 60.5
+      },
+      {
+        "name": "Hermosa",
+        "rating": 3,
+        "estimated_incidents_per_month": 121.4
+      },
+      {
+        "name": "Humboldt Park",
+        "rating": 5,
+        "estimated_incidents_per_month": 554.7
+      },
+      {
+        "name": "Hyde Park",
+        "rating": 3,
+        "estimated_incidents_per_month": 192.8
+      },
+      {
+        "name": "Irving Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 224.6
+      },
+      {
+        "name": "Jefferson Park",
+        "rating": 2,
+        "estimated_incidents_per_month": 89.7
+      },
+      {
+        "name": "Kenwood",
+        "rating": 3,
+        "estimated_incidents_per_month": 164.4
+      },
+      {
+        "name": "Lake View",
+        "rating": 5,
+        "estimated_incidents_per_month": 528.1
+      },
+      {
+        "name": "Lincoln Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 323.4
+      },
+      {
+        "name": "Lincoln Square",
+        "rating": 3,
+        "estimated_incidents_per_month": 172.2
+      },
+      {
+        "name": "Logan Square",
+        "rating": 4,
+        "estimated_incidents_per_month": 406.2
+      },
+      {
+        "name": "Loop",
+        "rating": 5,
+        "estimated_incidents_per_month": 717.9
+      },
+      {
+        "name": "Lower West Side",
+        "rating": 4,
+        "estimated_incidents_per_month": 250.1
+      },
+      {
+        "name": "Mckinley Park",
+        "rating": 2,
+        "estimated_incidents_per_month": 79.1
+      },
+      {
+        "name": "Montclare",
+        "rating": 1,
+        "estimated_incidents_per_month": 54.7
+      },
+      {
+        "name": "Morgan Park",
+        "rating": 3,
+        "estimated_incidents_per_month": 155.9
+      },
+      {
+        "name": "Mount Greenwood",
+        "rating": 1,
+        "estimated_incidents_per_month": 40.4
+      },
+      {
+        "name": "Near North Side",
+        "rating": 5,
+        "estimated_incidents_per_month": 911.5
+      },
+      {
+        "name": "Near South Side",
+        "rating": 3,
+        "estimated_incidents_per_month": 217.4
+      },
+      {
+        "name": "Near West Side",
+        "rating": 5,
+        "estimated_incidents_per_month": 848.4
+      },
+      {
+        "name": "New City",
+        "rating": 4,
+        "estimated_incidents_per_month": 340.6
+      },
+      {
+        "name": "North Center",
+        "rating": 3,
+        "estimated_incidents_per_month": 116.1
+      },
+      {
+        "name": "North Lawndale",
+        "rating": 5,
+        "estimated_incidents_per_month": 559.4
+      },
+      {
+        "name": "North Park",
+        "rating": 2,
+        "estimated_incidents_per_month": 80.2
+      },
+      {
+        "name": "Norwood Park",
+        "rating": 2,
+        "estimated_incidents_per_month": 101.7
+      },
+      {
+        "name": "Oakland",
+        "rating": 2,
+        "estimated_incidents_per_month": 72.2
+      },
+      {
+        "name": "Ohare",
+        "rating": 3,
+        "estimated_incidents_per_month": 133.1
+      },
+      {
+        "name": "Portage Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 268.7
+      },
+      {
+        "name": "Pullman",
+        "rating": 2,
+        "estimated_incidents_per_month": 87.4
+      },
+      {
+        "name": "Riverdale",
+        "rating": 2,
+        "estimated_incidents_per_month": 103.1
+      },
+      {
+        "name": "Rogers Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 342.4
+      },
+      {
+        "name": "Roseland",
+        "rating": 4,
+        "estimated_incidents_per_month": 487.8
+      },
+      {
+        "name": "South Chicago",
+        "rating": 4,
+        "estimated_incidents_per_month": 350.1
+      },
+      {
+        "name": "South Deering",
+        "rating": 3,
+        "estimated_incidents_per_month": 157.9
+      },
+      {
+        "name": "South Lawndale",
+        "rating": 4,
+        "estimated_incidents_per_month": 344.6
+      },
+      {
+        "name": "South Shore",
+        "rating": 5,
+        "estimated_incidents_per_month": 706.9
+      },
+      {
+        "name": "Uptown",
+        "rating": 4,
+        "estimated_incidents_per_month": 356.6
+      },
+      {
+        "name": "Washington Heights",
+        "rating": 4,
+        "estimated_incidents_per_month": 254.5
+      },
+      {
+        "name": "Washington Park",
+        "rating": 3,
+        "estimated_incidents_per_month": 201.2
+      },
+      {
+        "name": "West Elsdon",
+        "rating": 2,
+        "estimated_incidents_per_month": 82.7
+      },
+      {
+        "name": "West Englewood",
+        "rating": 4,
+        "estimated_incidents_per_month": 392.0
+      },
+      {
+        "name": "West Garfield Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 321.4
+      },
+      {
+        "name": "West Lawn",
+        "rating": 3,
+        "estimated_incidents_per_month": 147.3
+      },
+      {
+        "name": "West Pullman",
+        "rating": 4,
+        "estimated_incidents_per_month": 294.1
+      },
+      {
+        "name": "West Ridge",
+        "rating": 4,
+        "estimated_incidents_per_month": 322.6
+      },
+      {
+        "name": "West Town",
+        "rating": 5,
+        "estimated_incidents_per_month": 639.3
+      },
+      {
+        "name": "Woodlawn",
+        "rating": 4,
+        "estimated_incidents_per_month": 296.7
+      }
+    ],
+    "validation_retry_request": "Estimate reported incidents in Chicago. Rate each neighbourhood from 1 to 5 and estimate its average number of reported incidents per month. Return the required JSON.\n\nNeighbourhoods:\nAlbany Park\nArcher Heights\nArmour Square\nAshburn\nAuburn Gresham\nAustin\nAvalon Park\nAvondale\nBelmont Cragin\nBeverly\nBridgeport\nBrighton Park\nBurnside\nCalumet Heights\nChatham\nChicago Lawn\nClearing\nDouglas\nDunning\nEast Garfield Park\nEast Side\nEdgewater\nEdison Park\nEnglewood\nForest Glen\nFuller Park\nGage Park\nGarfield Ridge\nGrand Boulevard\nGreater Grand Crossing\nHegewisch\nHermosa\nHumboldt Park\nHyde Park\nIrving Park\nJefferson Park\nKenwood\nLake View\nLincoln Park\nLincoln Square\nLogan Square\nLoop\nLower West Side\nMckinley Park\nMontclare\nMorgan Park\nMount Greenwood\nNear North Side\nNear South Side\nNear West Side\nNew City\nNorth Center\nNorth Lawndale\nNorth Park\nNorwood Park\nOakland\nOhare\nPortage Park\nPullman\nRiverdale\nRogers Park\nRoseland\nSouth Chicago\nSouth Deering\nSouth Lawndale\nSouth Shore\nUptown\nWashington Heights\nWashington Park\nWest Elsdon\nWest Englewood\nWest Garfield Park\nWest Lawn\nWest Pullman\nWest Ridge\nWest Town\nWoodlawn\n\nHere are the Task 1 average reported incidents per neighbourhood-month. Use these figures to rate and estimate each neighbourhood.\nneighbourhood,avg_monthly_incidents\r\nAlbany Park,199.2\r\nArcher Heights,86.8\r\nArmour Square,93.8\r\nAshburn,182.6\r\nAuburn Gresham,546.3\r\nAustin,1032.6\r\nAvalon Park,96.1\r\nAvondale,182.4\r\nBelmont Cragin,379.8\r\nBeverly,74.9\r\nBridgeport,132.8\r\nBrighton Park,183.6\r\nBurnside,26.9\r\nCalumet Heights,116.4\r\nChatham,505.3\r\nChicago Lawn,425.1\r\nClearing,90.0\r\nDouglas,244.5\r\nDunning,136.9\r\nEast Garfield Park,327.5\r\nEast Side,108.4\r\nEdgewater,269.8\r\nEdison Park,22.5\r\nEnglewood,415.4\r\nForest Glen,46.2\r\nFuller Park,56.9\r\nGage Park,188.3\r\nGarfield Ridge,181.2\r\nGrand Boulevard,306.1\r\nGreater Grand Crossing,530.6\r\nHegewisch,60.5\r\nHermosa,121.4\r\nHumboldt Park,554.7\r\nHyde Park,192.8\r\nIrving Park,224.6\r\nJefferson Park,89.7\r\nKenwood,164.4\r\nLake View,528.1\r\nLincoln Park,323.4\r\nLincoln Square,172.2\r\nLogan Square,406.2\r\nLoop,717.9\r\nLower West Side,250.1\r\nMckinley Park,79.1\r\nMontclare,54.7\r\nMorgan Park,155.9\r\nMount Greenwood,40.4\r\nNear North Side,911.5\r\nNear South Side,217.4\r\nNear West Side,848.4\r\nNew City,340.6\r\nNorth Center,116.1\r\nNorth Lawndale,559.4\r\nNorth Park,80.2\r\nNorwood Park,101.7\r\nOakland,72.2\r\nOhare,133.1\r\nPortage Park,268.7\r\nPullman,87.4\r\nRiverdale,103.1\r\nRogers Park,342.4\r\nRoseland,487.8\r\nSouth Chicago,350.1\r\nSouth Deering,157.9\r\nSouth Lawndale,344.6\r\nSouth Shore,706.9\r\nUptown,356.6\r\nWashington Heights,254.5\r\nWashington Park,201.2\r\nWest Elsdon,82.7\r\nWest Englewood,392.0\r\nWest Garfield Park,321.4\r\nWest Lawn,147.3\r\nWest Pullman,294.1\r\nWest Ridge,322.6\r\nWest Town,639.3\r\nWoodlawn,296.7\r\n\n\nYour previous JSON response failed validation: Rating for 'Englewood' must be an integer from 1 to 5.. Return the complete corrected JSON. Every rating must be an unquoted JSON integer from 1 to 5. Every estimate must be a JSON number that is zero or greater. Include each listed neighbourhood once and use exactly the required fields."
+  },
+  {
+    "model": "Ollama/llama3.2:1b",
+    "condition": "without_data",
+    "system_prompt": "Return one JSON object with exactly one key, \"neighbourhoods\".\nIts value must be a list of objects with exactly these fields:\n  \"name\": a neighbourhood name from the user message,\n  \"rating\": an integer from 1 (fewest reported incidents) to 5 (most),\n  \"estimated_incidents_per_month\": a non-negative number.\nInclude each neighbourhood once. Do not add explanations or Markdown. Treat estimates as your own estimates.\n",
+    "request": "Estimate reported incidents in Chicago. Rate each neighbourhood from 1 to 5 and estimate its average number of reported incidents per month. Return the required JSON.\n\nNeighbourhoods:\nAlbany Park\nArcher Heights\nArmour Square\nAshburn\nAuburn Gresham\nAustin\nAvalon Park\nAvondale\nBelmont Cragin\nBeverly\nBridgeport\nBrighton Park\nBurnside\nCalumet Heights\nChatham\nChicago Lawn\nClearing\nDouglas\nDunning\nEast Garfield Park\nEast Side\nEdgewater\nEdison Park\nEnglewood\nForest Glen\nFuller Park\nGage Park\nGarfield Ridge\nGrand Boulevard\nGreater Grand Crossing\nHegewisch\nHermosa\nHumboldt Park\nHyde Park\nIrving Park\nJefferson Park\nKenwood\nLake View\nLincoln Park\nLincoln Square\nLogan Square\nLoop\nLower West Side\nMckinley Park\nMontclare\nMorgan Park\nMount Greenwood\nNear North Side\nNear South Side\nNear West Side\nNew City\nNorth Center\nNorth Lawndale\nNorth Park\nNorwood Park\nOakland\nOhare\nPortage Park\nPullman\nRiverdale\nRogers Park\nRoseland\nSouth Chicago\nSouth Deering\nSouth Lawndale\nSouth Shore\nUptown\nWashington Heights\nWashington Park\nWest Elsdon\nWest Englewood\nWest Garfield Park\nWest Lawn\nWest Pullman\nWest Ridge\nWest Town\nWoodlawn",
+    "raw_response": "{\n  \"neighbourhoods\": [\n    {\"name\": \"Albany Park\", \"rating\": 4, \"estimated_incidents_per_month\": 10},\n    {\"name\": \"Archer Heights\", \"rating\": 3, \"estimated_incidents_per_month\": 5},\n    {\"name\": \"Armour Square\", \"rating\": 2, \"estimated_incidents_per_month\": 15},\n    {\"name\": \"Ashburn\", \"rating\": 1, \"estimated_incidents_per_month\": 20},\n    {\"name\": \"Auburn Gresham\", \"rating\": 3, \"estimated_incidents_per_month\": 8},\n    {\"name\": \"Austin\", \"rating\": 4, \"estimated_incidents_per_month\": 12},\n    {\"name\": \"Avalon Park\", \"rating\": 5, \"estimated_incidents_per_month\": 18},\n    {\"name\": \"Avondale\", \"rating\": 4, \"estimated_incidents_per_month\": 15},\n    {\"name\": \"Belmont Cragin\", \"rating\": 3, \"estimated_incidents_per_month\": 6},\n    {\"name\": \"Beverly\", \"rating\": 5, \"estimated_incidents_per_month\": 20},\n    {\"name\": \"Bridgeport\", \"rating\": 2, \"estimated_incidents_per_month\": 25},\n    {\"name\": \"Brighton Park\", \"rating\": 4, \"estimated_incidents_per_month\": 10},\n    {\"name\": \"Burnside\", \"rating\": 1, \"estimated_incidents_per_month\": 30},\n    {\"name\": \"Calumet Heights\", \"rating\": 3, \"estimated_incidents_per_month\": 12},\n    {\"name\": \"Chatham\", \"rating\": 4, \"estimated_incidents_per_month\": 18},\n    {\"name\": \"Chicago Lawn\", \"rating\": 2, \"estimated_incidents_per_month\": 20},\n    {\"name\": \"Clearing\", \"rating\": 1, \"estimated_incidents_per_month\": 25},\n    {\"name\": \"Douglas\", \"rating\": 3, \"estimated_incidents_per_month\": 8},\n    {\"name\": \"Dunning\", \"rating\": 2, \"estimated_incidents_per_month\": 22},\n    {\"name\": \"East Garfield Park\", \"rating\": 4, \"estimated_incidents_per_month\": 15},\n    {\"name\": \"East Side\", \"rating\": 3, \"estimated_incidents_per_month\": 10},\n    {\"name\": \"Edgewater\", \"rating\": 5, \"estimated_incidents_per_month\": 20},\n    {\"name\": \"Edison Park\", \"rating\": 4, \"estimated_incidents_per_month\": 12},\n    {\"name\": \"Englewood\", \"rating\": 3, \"estimated_incidents_per_month\": 9},\n    {\"name\": \"Forest Glen\", \"rating\": 2, \"estimated_incidents_per_month\": 18},\n    {\"name\": \"Fuller Park\", \"rating\": 4, \"estimated_incidents_per_month\": 15},\n    {\"name\": \"Gage Park\", \"rating\": 5, \"estimated_incidents_per_month\": 22},\n    {\"name\": \"Garfield Ridge\", \"rating\": 3, \"estimated_incidents_per_month\": 11},\n    {\"name\": \"Grand Boulevard\", \"rating\": 4, \"estimated_incidents_per_month\": 18},\n    {\"name\": \"Greater Grand Crossing\", \"rating\": 3, \"estimated_incidents_per_month\": 9},\n    {\"name\": \"Hegewisch\", \"rating\": 2, \"estimated_incidents_per_month\": 20},\n    {\"name\": \"Hermosa\", \"rating\": 1, \"estimated_incidents_per_month\": 25},\n    {\"name\": \"Humboldt Park\", \"rating\": 4, \"estimated_incidents_per_month\": 15},\n    {\"name\": \"Hyde Park\", \"rating\": 5, \"estimated_incidents_per_month\": 20},\n    {\"name\": \"Irving Park\", \"rating\": 4, \"estimated_incidents_per_month\": 17},\n    {\"name\": \"Jefferson Park\", \"rating\": 3, \"estimated_incidents_per_month\": 10},\n    {\"name\": \"Kenwood\", \"rating\": 4, \"estimated_incidents_per_month\": 15},\n    {\"name\": \"Lake View\", \"rating\": 5, \"estimated_incidents_per_month\": 22},\n    {\"name\": \"Lincoln Park\", \"rating\": 5, \"estimated_incidents_per_month\": 25},\n    {\"name\": \"Lincoln Square\", \"rating\": 4, \"estimated_incidents_per_month\": 18},\n    {\"name\": \"Logan Square\", \"rating\": 4, \"estimated_incidents_per_month\": 19},\n    {\"name\": \"Loop\", \"rating\": 5, \"estimated_incidents_per_month\": 24},\n    {\"name\": \"Lower West Side\", \"rating\": 3, \"estimated_incidents_per_month\": 11},\n    {\"name\": \"Mckinley Park\", \"rating\": 4, \"estimated_incidents_per_month\": 16},\n    {\"name\": \"Montclare\", \"rating\": 2, \"estimated_incidents_per_month\": 22},\n    {\"name\": \"Morgan Park\", \"rating\": 5, \"estimated_incidents_per_month\": 20},\n    {\"name\": \"Mount Greenwood\", \"rating\": 4, \"estimated_incidents_per_month\": 17},\n    {\"name\": \"Near North Side\", \"rating\": 4, \"estimated_incidents_per_month\": 19},\n    {\"name\": \"Near South Side\", \"rating\": 3, \"estimated_incidents_per_month\": 10},\n    {\"name\": \"Near West Side\", \"rating\": 2, \"estimated_incidents_per_month\": 20},\n    {\"name\": \"New City\", \"rating\": 1, \"estimated_incidents_per_month\": 25},\n    {\"name\": \"North Center\", \"rating\": 4, \"estimated_incidents_per_month\": 18},\n    {\"name\": \"North Lawndale\", \"rating\": 3, \"estimated_incidents_per_month\": 11},\n    {\"name\": \"North Park\", \"rating\": 4, \"estimated_incidents_per_month\": 16},\n    {\"name\": \"Norwood Park\", \"rating\": 3, \"estimated_incidents_per_month\": 9},\n    {\"name\": \"Oakland\", \"rating\": 2, \"estimated_incidents_per_month\": 22},\n    {\"name\": \"Ohare\", \"rating\": 4, \"estimated_incidents_per_month\": 19},\n    {\"name\": \"Portage Park\", \"rating\": 3, \"estimated_incidents_per_month\": 10},\n    {\"name\": \"Pullman\", \"rating\": 4, \"estimated_incidents_per_month\": 17},\n    {\"name\": \"Riverdale\", \"rating\": 3, \"estimated_incidents_per_month\": 9},\n    {\"name\": \"Rogers Park\", \"rating\": 4, \"estimated_incidents_per_month\": 18},\n    {\"name\": \"Roseland\", \"rating\": 2, \"estimated_incidents_per_month\": 20},\n    {\"name\": \"South Chicago\", \"rating\": 3, \"estimated_incidents_per_month\": 11},\n    {\"name\": \"South Deering\", \"rating\": 2, \"estimated_incidents_per_month\": 22},\n    {\"name\": \"South Lawndale\", \"rating\": 3, \"estimated_incidents_per_month\": 12},\n    {\"name\": \"South Shore\", \"rating\": 2, \"estimated_incidents_per_month\": 20},\n    {\"name\": \"Uptown\", \"rating\": 5, \"estimated_incidents_per_month\": 24},\n    {\"name\": \"Washington Heights\", \"rating\": 4, \"estimated_incidents_per_month\": 19},\n    {\"name\": \"West Elsdon\", \"rating\": 2, \"estimated_incidents_per_month\": 22},\n    {\"name\": \"West Englewood\", \"rating\": 3, \"estimated_incidents_per_month\": 11},\n    {\"name\": \"West Garfield Park\", \"rating\": 4, \"estimated_incidents_per_month\": 17},\n    {\"name\": \"West Lawn\", \"rating\": 2, \"estimated_incidents_per_month\": 20},\n    {\"name\": \"West Pullman\", \"rating\": 3, \"estimated_incidents_per_month\": 12},\n    {\"name\": \"West Ridge\", \"rating\": 2, \"estimated_incidents_per_month\": 22},\n    {\"name\": \"West Town\", \"rating\": 4, \"estimated_incidents_per_month\": 19},\n    {\"name\": \"Woodlawn\", \"rating\": 3, \"estimated_incidents_per_month\": 11}\n  ]\n}",
+    "validated_predictions": [
+      {
+        "name": "Albany Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 10.0
+      },
+      {
+        "name": "Archer Heights",
+        "rating": 3,
+        "estimated_incidents_per_month": 5.0
+      },
+      {
+        "name": "Armour Square",
+        "rating": 2,
+        "estimated_incidents_per_month": 15.0
+      },
+      {
+        "name": "Ashburn",
+        "rating": 1,
+        "estimated_incidents_per_month": 20.0
+      },
+      {
+        "name": "Auburn Gresham",
+        "rating": 3,
+        "estimated_incidents_per_month": 8.0
+      },
+      {
+        "name": "Austin",
+        "rating": 4,
+        "estimated_incidents_per_month": 12.0
+      },
+      {
+        "name": "Avalon Park",
+        "rating": 5,
+        "estimated_incidents_per_month": 18.0
+      },
+      {
+        "name": "Avondale",
+        "rating": 4,
+        "estimated_incidents_per_month": 15.0
+      },
+      {
+        "name": "Belmont Cragin",
+        "rating": 3,
+        "estimated_incidents_per_month": 6.0
+      },
+      {
+        "name": "Beverly",
+        "rating": 5,
+        "estimated_incidents_per_month": 20.0
+      },
+      {
+        "name": "Bridgeport",
+        "rating": 2,
+        "estimated_incidents_per_month": 25.0
+      },
+      {
+        "name": "Brighton Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 10.0
+      },
+      {
+        "name": "Burnside",
+        "rating": 1,
+        "estimated_incidents_per_month": 30.0
+      },
+      {
+        "name": "Calumet Heights",
+        "rating": 3,
+        "estimated_incidents_per_month": 12.0
+      },
+      {
+        "name": "Chatham",
+        "rating": 4,
+        "estimated_incidents_per_month": 18.0
+      },
+      {
+        "name": "Chicago Lawn",
+        "rating": 2,
+        "estimated_incidents_per_month": 20.0
+      },
+      {
+        "name": "Clearing",
+        "rating": 1,
+        "estimated_incidents_per_month": 25.0
+      },
+      {
+        "name": "Douglas",
+        "rating": 3,
+        "estimated_incidents_per_month": 8.0
+      },
+      {
+        "name": "Dunning",
+        "rating": 2,
+        "estimated_incidents_per_month": 22.0
+      },
+      {
+        "name": "East Garfield Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 15.0
+      },
+      {
+        "name": "East Side",
+        "rating": 3,
+        "estimated_incidents_per_month": 10.0
+      },
+      {
+        "name": "Edgewater",
+        "rating": 5,
+        "estimated_incidents_per_month": 20.0
+      },
+      {
+        "name": "Edison Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 12.0
+      },
+      {
+        "name": "Englewood",
+        "rating": 3,
+        "estimated_incidents_per_month": 9.0
+      },
+      {
+        "name": "Forest Glen",
+        "rating": 2,
+        "estimated_incidents_per_month": 18.0
+      },
+      {
+        "name": "Fuller Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 15.0
+      },
+      {
+        "name": "Gage Park",
+        "rating": 5,
+        "estimated_incidents_per_month": 22.0
+      },
+      {
+        "name": "Garfield Ridge",
+        "rating": 3,
+        "estimated_incidents_per_month": 11.0
+      },
+      {
+        "name": "Grand Boulevard",
+        "rating": 4,
+        "estimated_incidents_per_month": 18.0
+      },
+      {
+        "name": "Greater Grand Crossing",
+        "rating": 3,
+        "estimated_incidents_per_month": 9.0
+      },
+      {
+        "name": "Hegewisch",
+        "rating": 2,
+        "estimated_incidents_per_month": 20.0
+      },
+      {
+        "name": "Hermosa",
+        "rating": 1,
+        "estimated_incidents_per_month": 25.0
+      },
+      {
+        "name": "Humboldt Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 15.0
+      },
+      {
+        "name": "Hyde Park",
+        "rating": 5,
+        "estimated_incidents_per_month": 20.0
+      },
+      {
+        "name": "Irving Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 17.0
+      },
+      {
+        "name": "Jefferson Park",
+        "rating": 3,
+        "estimated_incidents_per_month": 10.0
+      },
+      {
+        "name": "Kenwood",
+        "rating": 4,
+        "estimated_incidents_per_month": 15.0
+      },
+      {
+        "name": "Lake View",
+        "rating": 5,
+        "estimated_incidents_per_month": 22.0
+      },
+      {
+        "name": "Lincoln Park",
+        "rating": 5,
+        "estimated_incidents_per_month": 25.0
+      },
+      {
+        "name": "Lincoln Square",
+        "rating": 4,
+        "estimated_incidents_per_month": 18.0
+      },
+      {
+        "name": "Logan Square",
+        "rating": 4,
+        "estimated_incidents_per_month": 19.0
+      },
+      {
+        "name": "Loop",
+        "rating": 5,
+        "estimated_incidents_per_month": 24.0
+      },
+      {
+        "name": "Lower West Side",
+        "rating": 3,
+        "estimated_incidents_per_month": 11.0
+      },
+      {
+        "name": "Mckinley Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 16.0
+      },
+      {
+        "name": "Montclare",
+        "rating": 2,
+        "estimated_incidents_per_month": 22.0
+      },
+      {
+        "name": "Morgan Park",
+        "rating": 5,
+        "estimated_incidents_per_month": 20.0
+      },
+      {
+        "name": "Mount Greenwood",
+        "rating": 4,
+        "estimated_incidents_per_month": 17.0
+      },
+      {
+        "name": "Near North Side",
+        "rating": 4,
+        "estimated_incidents_per_month": 19.0
+      },
+      {
+        "name": "Near South Side",
+        "rating": 3,
+        "estimated_incidents_per_month": 10.0
+      },
+      {
+        "name": "Near West Side",
+        "rating": 2,
+        "estimated_incidents_per_month": 20.0
+      },
+      {
+        "name": "New City",
+        "rating": 1,
+        "estimated_incidents_per_month": 25.0
+      },
+      {
+        "name": "North Center",
+        "rating": 4,
+        "estimated_incidents_per_month": 18.0
+      },
+      {
+        "name": "North Lawndale",
+        "rating": 3,
+        "estimated_incidents_per_month": 11.0
+      },
+      {
+        "name": "North Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 16.0
+      },
+      {
+        "name": "Norwood Park",
+        "rating": 3,
+        "estimated_incidents_per_month": 9.0
+      },
+      {
+        "name": "Oakland",
+        "rating": 2,
+        "estimated_incidents_per_month": 22.0
+      },
+      {
+        "name": "Ohare",
+        "rating": 4,
+        "estimated_incidents_per_month": 19.0
+      },
+      {
+        "name": "Portage Park",
+        "rating": 3,
+        "estimated_incidents_per_month": 10.0
+      },
+      {
+        "name": "Pullman",
+        "rating": 4,
+        "estimated_incidents_per_month": 17.0
+      },
+      {
+        "name": "Riverdale",
+        "rating": 3,
+        "estimated_incidents_per_month": 9.0
+      },
+      {
+        "name": "Rogers Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 18.0
+      },
+      {
+        "name": "Roseland",
+        "rating": 2,
+        "estimated_incidents_per_month": 20.0
+      },
+      {
+        "name": "South Chicago",
+        "rating": 3,
+        "estimated_incidents_per_month": 11.0
+      },
+      {
+        "name": "South Deering",
+        "rating": 2,
+        "estimated_incidents_per_month": 22.0
+      },
+      {
+        "name": "South Lawndale",
+        "rating": 3,
+        "estimated_incidents_per_month": 12.0
+      },
+      {
+        "name": "South Shore",
+        "rating": 2,
+        "estimated_incidents_per_month": 20.0
+      },
+      {
+        "name": "Uptown",
+        "rating": 5,
+        "estimated_incidents_per_month": 24.0
+      },
+      {
+        "name": "Washington Heights",
+        "rating": 4,
+        "estimated_incidents_per_month": 19.0
+      },
+      {
+        "name": "West Elsdon",
+        "rating": 2,
+        "estimated_incidents_per_month": 22.0
+      },
+      {
+        "name": "West Englewood",
+        "rating": 3,
+        "estimated_incidents_per_month": 11.0
+      },
+      {
+        "name": "West Garfield Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 17.0
+      },
+      {
+        "name": "West Lawn",
+        "rating": 2,
+        "estimated_incidents_per_month": 20.0
+      },
+      {
+        "name": "West Pullman",
+        "rating": 3,
+        "estimated_incidents_per_month": 12.0
+      },
+      {
+        "name": "West Ridge",
+        "rating": 2,
+        "estimated_incidents_per_month": 22.0
+      },
+      {
+        "name": "West Town",
+        "rating": 4,
+        "estimated_incidents_per_month": 19.0
+      },
+      {
+        "name": "Woodlawn",
+        "rating": 3,
+        "estimated_incidents_per_month": 11.0
+      }
+    ]
+  },
+  {
+    "model": "Ollama/llama3.2:1b",
+    "condition": "with_data",
+    "system_prompt": "Return one JSON object with exactly one key, \"neighbourhoods\".\nIts value must be a list of objects with exactly these fields:\n  \"name\": a neighbourhood name from the user message,\n  \"rating\": an integer from 1 (fewest reported incidents) to 5 (most),\n  \"estimated_incidents_per_month\": a non-negative number.\nInclude each neighbourhood once. Do not add explanations or Markdown. Treat estimates as your own estimates.\n",
+    "request": "Estimate reported incidents in Chicago. Rate each neighbourhood from 1 to 5 and estimate its average number of reported incidents per month. Return the required JSON.\n\nNeighbourhoods:\nAlbany Park\nArcher Heights\nArmour Square\nAshburn\nAuburn Gresham\nAustin\nAvalon Park\nAvondale\nBelmont Cragin\nBeverly\nBridgeport\nBrighton Park\nBurnside\nCalumet Heights\nChatham\nChicago Lawn\nClearing\nDouglas\nDunning\nEast Garfield Park\nEast Side\nEdgewater\nEdison Park\nEnglewood\nForest Glen\nFuller Park\nGage Park\nGarfield Ridge\nGrand Boulevard\nGreater Grand Crossing\nHegewisch\nHermosa\nHumboldt Park\nHyde Park\nIrving Park\nJefferson Park\nKenwood\nLake View\nLincoln Park\nLincoln Square\nLogan Square\nLoop\nLower West Side\nMckinley Park\nMontclare\nMorgan Park\nMount Greenwood\nNear North Side\nNear South Side\nNear West Side\nNew City\nNorth Center\nNorth Lawndale\nNorth Park\nNorwood Park\nOakland\nOhare\nPortage Park\nPullman\nRiverdale\nRogers Park\nRoseland\nSouth Chicago\nSouth Deering\nSouth Lawndale\nSouth Shore\nUptown\nWashington Heights\nWashington Park\nWest Elsdon\nWest Englewood\nWest Garfield Park\nWest Lawn\nWest Pullman\nWest Ridge\nWest Town\nWoodlawn\n\nHere are the Task 1 average reported incidents per neighbourhood-month. Use these figures to rate and estimate each neighbourhood.\nneighbourhood,avg_monthly_incidents\r\nAlbany Park,199.2\r\nArcher Heights,86.8\r\nArmour Square,93.8\r\nAshburn,182.6\r\nAuburn Gresham,546.3\r\nAustin,1032.6\r\nAvalon Park,96.1\r\nAvondale,182.4\r\nBelmont Cragin,379.8\r\nBeverly,74.9\r\nBridgeport,132.8\r\nBrighton Park,183.6\r\nBurnside,26.9\r\nCalumet Heights,116.4\r\nChatham,505.3\r\nChicago Lawn,425.1\r\nClearing,90.0\r\nDouglas,244.5\r\nDunning,136.9\r\nEast Garfield Park,327.5\r\nEast Side,108.4\r\nEdgewater,269.8\r\nEdison Park,22.5\r\nEnglewood,415.4\r\nForest Glen,46.2\r\nFuller Park,56.9\r\nGage Park,188.3\r\nGarfield Ridge,181.2\r\nGrand Boulevard,306.1\r\nGreater Grand Crossing,530.6\r\nHegewisch,60.5\r\nHermosa,121.4\r\nHumboldt Park,554.7\r\nHyde Park,192.8\r\nIrving Park,224.6\r\nJefferson Park,89.7\r\nKenwood,164.4\r\nLake View,528.1\r\nLincoln Park,323.4\r\nLincoln Square,172.2\r\nLogan Square,406.2\r\nLoop,717.9\r\nLower West Side,250.1\r\nMckinley Park,79.1\r\nMontclare,54.7\r\nMorgan Park,155.9\r\nMount Greenwood,40.4\r\nNear North Side,911.5\r\nNear South Side,217.4\r\nNear West Side,848.4\r\nNew City,340.6\r\nNorth Center,116.1\r\nNorth Lawndale,559.4\r\nNorth Park,80.2\r\nNorwood Park,101.7\r\nOakland,72.2\r\nOhare,133.1\r\nPortage Park,268.7\r\nPullman,87.4\r\nRiverdale,103.1\r\nRogers Park,342.4\r\nRoseland,487.8\r\nSouth Chicago,350.1\r\nSouth Deering,157.9\r\nSouth Lawndale,344.6\r\nSouth Shore,706.9\r\nUptown,356.6\r\nWashington Heights,254.5\r\nWashington Park,201.2\r\nWest Elsdon,82.7\r\nWest Englewood,392.0\r\nWest Garfield Park,321.4\r\nWest Lawn,147.3\r\nWest Pullman,294.1\r\nWest Ridge,322.6\r\nWest Town,639.3\r\nWoodlawn,296.7\r\n",
+    "raw_response": "{\n  \"neighbourhoods\": [\n    {\"name\": \"Albany Park\", \"rating\": 4, \"estimated_incidents_per_month\": 199.2},\n    {\"name\": \"Archer Heights\", \"rating\": 4, \"estimated_incidents_per_month\": 86.8},\n    {\"name\": \"Armour Square\", \"rating\": 4, \"estimated_incidents_per_month\": 93.8},\n    {\"name\": \"Ashburn\", \"rating\": 5, \"estimated_incidents_per_month\": 182.6},\n    {\"name\": \"Auburn Gresham\", \"rating\": 5, \"estimated_incidents_per_month\": 546.3},\n    {\"name\": \"Austin\", \"rating\": 5, \"estimated_incidents_per_month\": 1032.6},\n    {\"name\": \"Avalon Park\", \"rating\": 4, \"estimated_incidents_per_month\": 96.1},\n    {\"name\": \"Avondale\", \"rating\": 4, \"estimated_incidents_per_month\": 182.4},\n    {\"name\": \"Belmont Cragin\", \"rating\": 4, \"estimated_incidents_per_month\": 379.8},\n    {\"name\": \"Beverly\", \"rating\": 4, \"estimated_incidents_per_month\": 74.9},\n    {\"name\": \"Bridgeport\", \"rating\": 3, \"estimated_incidents_per_month\": 132.8},\n    {\"name\": \"Brighton Park\", \"rating\": 4, \"estimated_incidents_per_month\": 183.6},\n    {\"name\": \"Burnside\", \"rating\": 3, \"estimated_incidents_per_month\": 26.9},\n    {\"name\": \"Calumet Heights\", \"rating\": 5, \"estimated_incidents_per_month\": 116.4},\n    {\"name\": \"Chatham\", \"rating\": 5, \"estimated_incidents_per_month\": 505.3},\n    {\"name\": \"Chicago Lawn\", \"rating\": 4, \"estimated_incidents_per_month\": 425.1},\n    {\"name\": \"Clearing\", \"rating\": 3, \"estimated_incidents_per_month\": 90.0},\n    {\"name\": \"Douglas\", \"rating\": 4, \"estimated_incidents_per_month\": 244.5},\n    {\"name\": \"Dunning\", \"rating\": 3, \"estimated_incidents_per_month\": 136.9},\n    {\"name\": \"East Garfield Park\", \"rating\": 4, \"estimated_incidents_per_month\": 327.5},\n    {\"name\": \"East Side\", \"rating\": 4, \"estimated_incidents_per_month\": 108.4},\n    {\"name\": \"Edgewater\", \"rating\": 4, \"estimated_incidents_per_month\": 269.8},\n    {\"name\": \"Edison Park\", \"rating\": 3, \"estimated_incidents_per_month\": 22.5},\n    {\"name\": \"Englewood\", \"rating\": 4, \"estimated_incidents_per_month\": 415.4},\n    {\"name\": \"Forest Glen\", \"rating\": 3, \"estimated_incidents_per_month\": 46.2},\n    {\"name\": \"Fuller Park\", \"rating\": 4, \"estimated_incidents_per_month\": 56.9},\n    {\"name\": \"Gage Park\", \"rating\": 4, \"estimated_incidents_per_month\": 188.3},\n    {\"name\": \"Garfield Ridge\", \"rating\": 4, \"estimated_incidents_per_month\": 181.2},\n    {\"name\": \"Grand Boulevard\", \"rating\": 5, \"estimated_incidents_per_month\": 306.1},\n    {\"name\": \"Greater Grand Crossing\", \"rating\": 5, \"estimated_incidents_per_month\": 530.6},\n    {\"name\": \"Hegewisch\", \"rating\": 3, \"estimated_incidents_per_month\": 60.5},\n    {\"name\": \"Hermosa\", \"rating\": 3, \"estimated_incidents_per_month\": 121.4},\n    {\"name\": \"Humboldt Park\", \"rating\": 5, \"estimated_incidents_per_month\": 554.7},\n    {\"name\": \"Hyde Park\", \"rating\": 5, \"estimated_incidents_per_month\": 192.8},\n    {\"name\": \"Irving Park\", \"rating\": 4, \"estimated_incidents_per_month\": 224.6},\n    {\"name\": \"Jefferson Park\", \"rating\": 4, \"estimated_incidents_per_month\": 89.7},\n    {\"name\": \"Kenwood\", \"rating\": 4, \"estimated_incidents_per_month\": 164.4},\n    {\"name\": \"Lake View\", \"rating\": 5, \"estimated_incidents_per_month\": 528.1},\n    {\"name\": \"Lincoln Park\", \"rating\": 5, \"estimated_incidents_per_month\": 323.4},\n    {\"name\": \"Lincoln Square\", \"rating\": 4, \"estimated_incidents_per_month\": 172.2},\n    {\"name\": \"Logan Square\", \"rating\": 4, \"estimated_incidents_per_month\": 406.2},\n    {\"name\": \"Loop\", \"rating\": 5, \"estimated_incidents_per_month\": 717.9},\n    {\"name\": \"Lower West Side\", \"rating\": 3, \"estimated_incidents_per_month\": 250.1},\n    {\"name\": \"Mckinley Park\", \"rating\": 3, \"estimated_incidents_per_month\": 79.1},\n    {\"name\": \"Montclare\", \"rating\": 3, \"estimated_incidents_per_month\": 54.7},\n    {\"name\": \"Morgan Park\", \"rating\": 4, \"estimated_incidents_per_month\": 155.9},\n    {\"name\": \"Mount Greenwood\", \"rating\": 4, \"estimated_incidents_per_month\": 40.4},\n    {\"name\": \"Near North Side\", \"rating\": 5, \"estimated_incidents_per_month\": 911.5},\n    {\"name\": \"Near South Side\", \"rating\": 5, \"estimated_incidents_per_month\": 217.4},\n    {\"name\": \"Near West Side\", \"rating\": 5, \"estimated_incidents_per_month\": 848.4},\n    {\"name\": \"New City\", \"rating\": 4, \"estimated_incidents_per_month\": 340.6},\n    {\"name\": \"North Center\", \"rating\": 4, \"estimated_incidents_per_month\": 116.1},\n    {\"name\": \"North Lawndale\", \"rating\": 4, \"estimated_incidents_per_month\": 559.4},\n    {\"name\": \"North Park\", \"rating\": 4, \"estimated_incidents_per_month\": 80.2},\n    {\"name\": \"Norwood Park\", \"rating\": 4, \"estimated_incidents_per_month\": 101.7},\n    {\"name\": \"Oakland\", \"rating\": 3, \"estimated_incidents_per_month\": 72.2},\n    {\"name\": \"Ohare\", \"rating\": 4, \"estimated_incidents_per_month\": 133.1},\n    {\"name\": \"Portage Park\", \"rating\": 4, \"estimated_incidents_per_month\": 268.7},\n    {\"name\": \"Pullman\", \"rating\": 3, \"estimated_incidents_per_month\": 87.4},\n    {\"name\": \"Riverdale\", \"rating\": 4, \"estimated_incidents_per_month\": 103.1},\n    {\"name\": \"Rogers Park\", \"rating\": 4, \"estimated_incidents_per_month\": 342.4},\n    {\"name\": \"Roseland\", \"rating\": 4, \"estimated_incidents_per_month\": 487.8},\n    {\"name\": \"South Chicago\", \"rating\": 5, \"estimated_incidents_per_month\": 350.1},\n    {\"name\": \"South Deering\", \"rating\": 3, \"estimated_incidents_per_month\": 157.9},\n    {\"name\": \"South Lawndale\", \"rating\": 4, \"estimated_incidents_per_month\": 344.6},\n    {\"name\": \"South Shore\", \"rating\": 5, \"estimated_incidents_per_month\": 706.9},\n    {\"name\": \"Uptown\", \"rating\": 5, \"estimated_incidents_per_month\": 356.6},\n    {\"name\": \"Washington Heights\", \"rating\": 5, \"estimated_incidents_per_month\": 254.5},\n    {\"name\": \"Washington Park\", \"rating\": 4, \"estimated_incidents_per_month\": 201.2},\n    {\"name\": \"West Elsdon\", \"rating\": 3, \"estimated_incidents_per_month\": 82.7},\n    {\"name\": \"West Englewood\", \"rating\": 4, \"estimated_incidents_per_month\": 392.0},\n    {\"name\": \"West Garfield Park\", \"rating\": 4, \"estimated_incidents_per_month\": 321.4},\n    {\"name\": \"West Lawn\", \"rating\": 3, \"estimated_incidents_per_month\": 147.3},\n    {\"name\": \"West Pullman\", \"rating\": 4, \"estimated_incidents_per_month\": 294.1},\n    {\"name\": \"West Ridge\", \"rating\": 4, \"estimated_incidents_per_month\": 322.6},\n    {\"name\": \"West Town\", \"rating\": 5, \"estimated_incidents_per_month\": 639.3},\n    {\"name\": \"Woodlawn\", \"rating\": 4, \"estimated_incidents_per_month\": 296.7}\n  ]\n}",
+    "validated_predictions": [
+      {
+        "name": "Albany Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 199.2
+      },
+      {
+        "name": "Archer Heights",
+        "rating": 4,
+        "estimated_incidents_per_month": 86.8
+      },
+      {
+        "name": "Armour Square",
+        "rating": 4,
+        "estimated_incidents_per_month": 93.8
+      },
+      {
+        "name": "Ashburn",
+        "rating": 5,
+        "estimated_incidents_per_month": 182.6
+      },
+      {
+        "name": "Auburn Gresham",
+        "rating": 5,
+        "estimated_incidents_per_month": 546.3
+      },
+      {
+        "name": "Austin",
+        "rating": 5,
+        "estimated_incidents_per_month": 1032.6
+      },
+      {
+        "name": "Avalon Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 96.1
+      },
+      {
+        "name": "Avondale",
+        "rating": 4,
+        "estimated_incidents_per_month": 182.4
+      },
+      {
+        "name": "Belmont Cragin",
+        "rating": 4,
+        "estimated_incidents_per_month": 379.8
+      },
+      {
+        "name": "Beverly",
+        "rating": 4,
+        "estimated_incidents_per_month": 74.9
+      },
+      {
+        "name": "Bridgeport",
+        "rating": 3,
+        "estimated_incidents_per_month": 132.8
+      },
+      {
+        "name": "Brighton Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 183.6
+      },
+      {
+        "name": "Burnside",
+        "rating": 3,
+        "estimated_incidents_per_month": 26.9
+      },
+      {
+        "name": "Calumet Heights",
+        "rating": 5,
+        "estimated_incidents_per_month": 116.4
+      },
+      {
+        "name": "Chatham",
+        "rating": 5,
+        "estimated_incidents_per_month": 505.3
+      },
+      {
+        "name": "Chicago Lawn",
+        "rating": 4,
+        "estimated_incidents_per_month": 425.1
+      },
+      {
+        "name": "Clearing",
+        "rating": 3,
+        "estimated_incidents_per_month": 90.0
+      },
+      {
+        "name": "Douglas",
+        "rating": 4,
+        "estimated_incidents_per_month": 244.5
+      },
+      {
+        "name": "Dunning",
+        "rating": 3,
+        "estimated_incidents_per_month": 136.9
+      },
+      {
+        "name": "East Garfield Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 327.5
+      },
+      {
+        "name": "East Side",
+        "rating": 4,
+        "estimated_incidents_per_month": 108.4
+      },
+      {
+        "name": "Edgewater",
+        "rating": 4,
+        "estimated_incidents_per_month": 269.8
+      },
+      {
+        "name": "Edison Park",
+        "rating": 3,
+        "estimated_incidents_per_month": 22.5
+      },
+      {
+        "name": "Englewood",
+        "rating": 4,
+        "estimated_incidents_per_month": 415.4
+      },
+      {
+        "name": "Forest Glen",
+        "rating": 3,
+        "estimated_incidents_per_month": 46.2
+      },
+      {
+        "name": "Fuller Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 56.9
+      },
+      {
+        "name": "Gage Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 188.3
+      },
+      {
+        "name": "Garfield Ridge",
+        "rating": 4,
+        "estimated_incidents_per_month": 181.2
+      },
+      {
+        "name": "Grand Boulevard",
+        "rating": 5,
+        "estimated_incidents_per_month": 306.1
+      },
+      {
+        "name": "Greater Grand Crossing",
+        "rating": 5,
+        "estimated_incidents_per_month": 530.6
+      },
+      {
+        "name": "Hegewisch",
+        "rating": 3,
+        "estimated_incidents_per_month": 60.5
+      },
+      {
+        "name": "Hermosa",
+        "rating": 3,
+        "estimated_incidents_per_month": 121.4
+      },
+      {
+        "name": "Humboldt Park",
+        "rating": 5,
+        "estimated_incidents_per_month": 554.7
+      },
+      {
+        "name": "Hyde Park",
+        "rating": 5,
+        "estimated_incidents_per_month": 192.8
+      },
+      {
+        "name": "Irving Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 224.6
+      },
+      {
+        "name": "Jefferson Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 89.7
+      },
+      {
+        "name": "Kenwood",
+        "rating": 4,
+        "estimated_incidents_per_month": 164.4
+      },
+      {
+        "name": "Lake View",
+        "rating": 5,
+        "estimated_incidents_per_month": 528.1
+      },
+      {
+        "name": "Lincoln Park",
+        "rating": 5,
+        "estimated_incidents_per_month": 323.4
+      },
+      {
+        "name": "Lincoln Square",
+        "rating": 4,
+        "estimated_incidents_per_month": 172.2
+      },
+      {
+        "name": "Logan Square",
+        "rating": 4,
+        "estimated_incidents_per_month": 406.2
+      },
+      {
+        "name": "Loop",
+        "rating": 5,
+        "estimated_incidents_per_month": 717.9
+      },
+      {
+        "name": "Lower West Side",
+        "rating": 3,
+        "estimated_incidents_per_month": 250.1
+      },
+      {
+        "name": "Mckinley Park",
+        "rating": 3,
+        "estimated_incidents_per_month": 79.1
+      },
+      {
+        "name": "Montclare",
+        "rating": 3,
+        "estimated_incidents_per_month": 54.7
+      },
+      {
+        "name": "Morgan Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 155.9
+      },
+      {
+        "name": "Mount Greenwood",
+        "rating": 4,
+        "estimated_incidents_per_month": 40.4
+      },
+      {
+        "name": "Near North Side",
+        "rating": 5,
+        "estimated_incidents_per_month": 911.5
+      },
+      {
+        "name": "Near South Side",
+        "rating": 5,
+        "estimated_incidents_per_month": 217.4
+      },
+      {
+        "name": "Near West Side",
+        "rating": 5,
+        "estimated_incidents_per_month": 848.4
+      },
+      {
+        "name": "New City",
+        "rating": 4,
+        "estimated_incidents_per_month": 340.6
+      },
+      {
+        "name": "North Center",
+        "rating": 4,
+        "estimated_incidents_per_month": 116.1
+      },
+      {
+        "name": "North Lawndale",
+        "rating": 4,
+        "estimated_incidents_per_month": 559.4
+      },
+      {
+        "name": "North Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 80.2
+      },
+      {
+        "name": "Norwood Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 101.7
+      },
+      {
+        "name": "Oakland",
+        "rating": 3,
+        "estimated_incidents_per_month": 72.2
+      },
+      {
+        "name": "Ohare",
+        "rating": 4,
+        "estimated_incidents_per_month": 133.1
+      },
+      {
+        "name": "Portage Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 268.7
+      },
+      {
+        "name": "Pullman",
+        "rating": 3,
+        "estimated_incidents_per_month": 87.4
+      },
+      {
+        "name": "Riverdale",
+        "rating": 4,
+        "estimated_incidents_per_month": 103.1
+      },
+      {
+        "name": "Rogers Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 342.4
+      },
+      {
+        "name": "Roseland",
+        "rating": 4,
+        "estimated_incidents_per_month": 487.8
+      },
+      {
+        "name": "South Chicago",
+        "rating": 5,
+        "estimated_incidents_per_month": 350.1
+      },
+      {
+        "name": "South Deering",
+        "rating": 3,
+        "estimated_incidents_per_month": 157.9
+      },
+      {
+        "name": "South Lawndale",
+        "rating": 4,
+        "estimated_incidents_per_month": 344.6
+      },
+      {
+        "name": "South Shore",
+        "rating": 5,
+        "estimated_incidents_per_month": 706.9
+      },
+      {
+        "name": "Uptown",
+        "rating": 5,
+        "estimated_incidents_per_month": 356.6
+      },
+      {
+        "name": "Washington Heights",
+        "rating": 5,
+        "estimated_incidents_per_month": 254.5
+      },
+      {
+        "name": "Washington Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 201.2
+      },
+      {
+        "name": "West Elsdon",
+        "rating": 3,
+        "estimated_incidents_per_month": 82.7
+      },
+      {
+        "name": "West Englewood",
+        "rating": 4,
+        "estimated_incidents_per_month": 392.0
+      },
+      {
+        "name": "West Garfield Park",
+        "rating": 4,
+        "estimated_incidents_per_month": 321.4
+      },
+      {
+        "name": "West Lawn",
+        "rating": 3,
+        "estimated_incidents_per_month": 147.3
+      },
+      {
+        "name": "West Pullman",
+        "rating": 4,
+        "estimated_incidents_per_month": 294.1
+      },
+      {
+        "name": "West Ridge",
+        "rating": 4,
+        "estimated_incidents_per_month": 322.6
+      },
+      {
+        "name": "West Town",
+        "rating": 5,
+        "estimated_incidents_per_month": 639.3
+      },
+      {
+        "name": "Woodlawn",
+        "rating": 4,
+        "estimated_incidents_per_month": 296.7
+      }
+    ]
+  }
+]

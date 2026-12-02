@@ -138,12 +138,12 @@ An LLM alone should not be trusted to rate Chicago community areas by reported i
 
 | Model | Setting | Spearman ρ | Top-5 overlap | Median % error | Skipped | Invented |
 |---|---|---|---|---|---|---|
-| gpt-oss-120b | without data | | | | | |
-| gpt-oss-120b | with data | | | | | |
-| [second model] | without data | | | | | |
-| [second model] | with data | | | | | |
+| openai/gpt-oss-120b | without data | 0.2883 | 1/5 | 85.10% | none | none |
+| openai/gpt-oss-120b | with data | 0.9627 | 5/5 | 0.01% | none | none |
+| Ollama/llama3.2:1b | without data | 0.1493 | 1/5 | 92.56% | Washington Park | none |
+| Ollama/llama3.2:1b | with data | 0.6647 | 5/5 | 0.01% | none | none |
 
-- Compare the four runs: whether supplying Task 1 averages improves rank correlation and estimate error, and whether either model omits or invents neighbourhoods. Use the measured values from `outputs/t3_comparison.csv`; do not fill this table until the model runs complete.
+Supplying Task 1 averages improved rank correlation and reduced percentage error for both models. Without the data, each model placed only one of the real top five in its own top five and had high median error; Ollama also skipped Washington Park. With the data, both models placed all five real top neighbourhoods in their top five and copied the supplied averages closely. This supports using Task 1 as the source of incident levels rather than relying on model memory. The near-zero with-data errors are expected because the values were provided to the models; they do not show independent predictive accuracy.
 
 ## 5.3 Task 4 — Hotel search
 
@@ -171,14 +171,14 @@ An LLM alone should not be trusted to rate Chicago community areas by reported i
 
 | Metric | Result |
 |---|---|
-| Field extraction accuracy (per field / all fields) | |
-| Answers passing the number check | |
-| Correct follow-up questions | |
-| Correct declines (out of scope) | |
-| Mean / median time per request | |
-| Mean API calls per request | |
+| Field extraction accuracy (per field / all fields) | 98.8% overall; intent 90%, each other field 100% |
+| Answers passing the number check | 7/10 (70%) |
+| Correct follow-up questions | 7/7 |
+| Correct declines (out of scope) | 3/3 |
+| Mean / median time per request | 0.42 / 0.02 seconds |
+| Mean API calls per request | 0.20 (cache-warmed rerun) |
 
-- Failure analysis: each failure category, example, likely cause, fix (or why not fixed).
+All 20 expected actions were correct (10 answers, 7 follow-ups, 3 declines). Two out-of-city requests were classified as `out_of_scope` rather than the requested `hotels` or `places` intent, but both were correctly declined. Three hotel summaries (cases 1, 14 and 18) failed the number check after its retries, so the assistant showed the result tables without an LLM summary. The 0.42-second mean and 0.20 API calls per request are from the second run after Groq, hotel-rate and Overpass responses had been cached; a cold run was slower.
 
 ## 5.7 Task 8 — Places to visit and best neighbourhoods
 

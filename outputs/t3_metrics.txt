@@ -1,0 +1,33 @@
+Task 3: Chicago neighbourhood incident estimates
+
+Real figures are the Task 1 mean incidents per neighbourhood-month. Spearman correlation compares LLM ratings with those averages; top-five overlap counts real top-five neighbourhoods also ranked in the model's top five. Percentage error is the median absolute error divided by the real average.
+
+openai/gpt-oss-120b (without_data):
+  Spearman rank correlation: 0.2883393830174023
+  Real top-five neighbourhoods also in model top five: 1 of 5
+  Median percentage error: 85.09888088302928
+  Skipped neighbourhoods: none
+  Invented neighbourhoods: none
+
+openai/gpt-oss-120b (with_data):
+  Spearman rank correlation: 0.9626965810055174
+  Real top-five neighbourhoods also in model top five: 5 of 5
+  Median percentage error: 0.01025115325474349
+  Skipped neighbourhoods: none
+  Invented neighbourhoods: none
+
+Ollama/llama3.2:1b (without_data):
+  Spearman rank correlation: 0.1493236406973307
+  Real top-five neighbourhoods also in model top five: 1 of 5
+  Median percentage error: 92.56122504597433
+  Skipped neighbourhoods: washington park
+  Invented neighbourhoods: none
+
+Ollama/llama3.2:1b (with_data):
+  Spearman rank correlation: 0.6647332014907754
+  Real top-five neighbourhoods also in model top five: 5 of 5
+  Median percentage error: 0.01025115325474349
+  Skipped neighbourhoods: none
+  Invented neighbourhoods: none
+
+Conclusion: Do not rely on an LLM alone for neighbourhood incident levels. Its estimates come from model memory and may be incomplete or inaccurate; use the Task 1 reported-incident data for factual levels, and use the LLM only to explain supplied figures.

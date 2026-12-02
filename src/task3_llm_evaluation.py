@@ -13,7 +13,7 @@ import requests
 from src.config import CACHE_DIR, CITY, GROQ_MODEL, INCIDENT_TABLE, OLLAMA_BASE_URL, OUTPUT_DIR
 from src.utils.llm import LLMError, chat
 
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:1b")
 OLLAMA_CACHE = CACHE_DIR / "ollama"
 OLLAMA_CACHE.mkdir(parents=True, exist_ok=True)
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
@@ -21,6 +21,7 @@ OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "openrouter/free")
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 OPENROUTER_CACHE = CACHE_DIR / "openrouter"
 OPENROUTER_CACHE.mkdir(parents=True, exist_ok=True)
+MAX_COMPLETION_TOKENS = 8192
 SYSTEM = """Return one JSON object with exactly one key, \"neighbourhoods\".
 Its value must be a list of objects with exactly these fields:
   \"name\": a neighbourhood name from the user message,
@@ -79,7 +80,7 @@ def ollama_chat(user: str) -> str:
     if wait > 0:
         time.sleep(wait)
     try:
-        response = requests.post(endpoint, json=body, timeout=180)
+        response = requests.post(endpoint, json=body, timeout=600)
         response.raise_for_status()
         payload = response.json()
         content = payload["choices"][0]["message"]["content"]
@@ -130,8 +131,18 @@ def openrouter_chat(user: str) -> str:
 def main_chat(user: str) -> tuple[str, str]:
     """Try required Groq first, then use OpenRouter's free router if Groq is unavailable."""
     try:
-        return GROQ_MODEL, chat(SYSTEM, user, json_mode=True)
+        return GROQ_MODEL, chat(SYSTEM, user, json_mode=True,
+                                max_completion_tokens=MAX_COMPLETION_TOKENS,
+                                reasoning_effort="low")
     except LLMError as groq_error:
+        # Some Groq JSON-mode responses fail provider-side validation; retry the same JSON prompt
+        # without response_format, then rely on parse_answer() for strict validation.
+        if "json_validate_failed" in str(groq_error):
+            try:
+                return GROQ_MODEL, chat(SYSTEM, user, max_completion_tokens=MAX_COMPLETION_TOKENS,
+                                        reasoning_effort="low")
+            except LLMError as retry_error:
+                groq_error = LLMError(f"Groq JSON-mode retry failed: {retry_error}")
         try:
             return f"OpenRouter/{OPENROUTER_MODEL}", openrouter_chat(user)
         except LLMError as fallback_error:
@@ -170,6 +181,13 @@ def parse_answer(raw: str) -> list[dict]:
     return predictions
 
 
+def correction_request(user: str, error: ValueError) -> str:
+    """Ask a provider to correct one invalid response while preserving the original input."""
+    return (f"{user}\n\nYour previous JSON response failed validation: {error}. Return the complete corrected JSON. "
+            "Every rating must be an unquoted JSON integer from 1 to 5. Every estimate must be a JSON number "
+            "that is zero or greater. Include each listed neighbourhood once and use exactly the required fields.")
+
+
 def compare(levels: pd.DataFrame, predictions: list[dict]) -> dict:
     """Compute Task 3's rank correlation, real top-five overlap, error, skipped, and invented names."""
     real = {row.neighbourhood.casefold(): row for row in levels.itertuples(index=False)}
@@ -178,7 +196,8 @@ def compare(levels: pd.DataFrame, predictions: list[dict]) -> dict:
     if matched:
         real_ranks = pd.Series([pair[0].avg_monthly_incidents for pair in matched])
         model_ranks = pd.Series([pair[1]["rating"] for pair in matched])
-        correlation = real_ranks.corr(model_ranks, method="spearman")
+        # Spearman is Pearson correlation over ranks; ranking first avoids pandas' optional SciPy dependency.
+        correlation = real_ranks.rank().corr(model_ranks.rank())
         errors = [abs(p["estimated_incidents_per_month"] - r.avg_monthly_incidents) /
                   r.avg_monthly_incidents * 100 for r, p in matched if r.avg_monthly_incidents > 0]
         median_error = float(pd.Series(errors).median()) if errors else float("nan")
@@ -205,19 +224,37 @@ def main() -> None:
     for condition, with_data in (("without_data", False), ("with_data", True)):
         user = request_text(levels, with_data)
         model_name, raw = main_chat(user)
-        predictions = parse_answer(raw)
+        retry_prompt = None
+        try:
+            predictions = parse_answer(raw)
+        except ValueError as error:
+            retry_prompt = correction_request(user, error)
+            model_name, raw = main_chat(retry_prompt)
+            predictions = parse_answer(raw)
         metrics = compare(levels, predictions)
-        answers.append({"model": model_name, "condition": condition, "system_prompt": SYSTEM, "request": user,
-                        "raw_response": raw, "validated_predictions": predictions})
+        answer = {"model": model_name, "condition": condition, "system_prompt": SYSTEM, "request": user,
+                  "raw_response": raw, "validated_predictions": predictions}
+        if retry_prompt:
+            answer["validation_retry_request"] = retry_prompt
+        answers.append(answer)
         comparisons.append({"model": model_name, "condition": condition, **metrics})
     for condition, with_data in (("without_data", False), ("with_data", True)):
         user = request_text(levels, with_data)
         raw = ollama_chat(user)
-        predictions = parse_answer(raw)
+        retry_prompt = None
+        try:
+            predictions = parse_answer(raw)
+        except ValueError as error:
+            retry_prompt = correction_request(user, error)
+            raw = ollama_chat(retry_prompt)
+            predictions = parse_answer(raw)
         metrics = compare(levels, predictions)
-        answers.append({"model": f"Ollama/{OLLAMA_MODEL}", "condition": condition,
-                        "system_prompt": SYSTEM, "request": user,
-                        "raw_response": raw, "validated_predictions": predictions})
+        answer = {"model": f"Ollama/{OLLAMA_MODEL}", "condition": condition,
+                  "system_prompt": SYSTEM, "request": user,
+                  "raw_response": raw, "validated_predictions": predictions}
+        if retry_prompt:
+            answer["validation_retry_request"] = retry_prompt
+        answers.append(answer)
         comparisons.append({"model": f"Ollama/{OLLAMA_MODEL}", "condition": condition, **metrics})
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
