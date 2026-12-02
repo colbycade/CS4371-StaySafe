@@ -1,0 +1,302 @@
+#!/usr/bin/env bash
+# SafeStay preflight: is the project ready for submission and the live demo?
+# The checks live in tools/preflight.py; this script is their gum interface (https://github.com/charmbracelet/gum).
+# Run `./preflight help`. Works with the bash 3.2 that ships with macOS.
+
+set -o pipefail
+cd "$(dirname "$0")" || exit 2
+
+for tool in gum uv; do
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    case $tool in
+      gum) echo "preflight needs gum: brew install gum (other systems: https://github.com/charmbracelet/gum#installation)" >&2 ;;
+      uv) echo "preflight needs uv: brew install uv (other systems: https://docs.astral.sh/uv/)" >&2 ;;
+    esac
+    exit 2
+  fi
+done
+
+ENGINE=(uv run --quiet python -m tools.preflight)
+ACCENT=212
+FRESH=""
+YES=0
+ERR_LOG=$(mktemp "${TMPDIR:-/tmp}/preflight.XXXXXX") || exit 2
+trap 'rm -f "$ERR_LOG"' EXIT
+
+usage() {
+  gum format <<'EOF'
+# SafeStay preflight
+
+Checks that the project is ready for the submission and the live demo.
+
+| Command | What it does |
+|---|---|
+| `./preflight` | menu |
+| `./preflight check` | every check below; exits 1 if one fails |
+| `./preflight env` | the environment variables the code reads: set? key valid (live test request)? |
+| `./preflight data` | input data and API caches |
+| `./preflight outputs` | every deliverable in outputs/: present, valid, up to date |
+| `./preflight demo` | packages, services, chat smoke test, every month with the network off |
+| `./preflight submission` | keys, README, report, transcripts, deliverables, cache size, ZIP |
+| `./preflight generate [T1 T2 …]` | rebuild missing, invalid or stale outputs, in dependency order |
+| `./preflight warm [MONTH …]` | fetch what the demo months are missing from the API caches |
+| `./preflight package [GROUP]` | build GroupNN-Chicago-GP2.zip |
+
+`--fresh` probes the services again (probes are reused for 10 minutes); `-y` or `--yes` answers yes to every question.
+EOF
+}
+
+interactive() { [[ -t 0 && -t 1 ]]; }
+
+# spin TITLE COMMAND...: run COMMAND behind a spinner; its stdout is printed, its stderr kept in $ERR_LOG.
+spin() {
+  local title=$1
+  shift
+  gum spin --spinner dot --spinner.foreground "$ACCENT" --title "$title" -- bash -c '"$@" 2>>"$0"' "$ERR_LOG" "$@"
+}
+
+say() { gum style --foreground "$1" "$2"; }
+
+crashed() {
+  say 1 "✖ $1 crashed (exit $2). The end of its error output:"
+  tail -n 20 "$ERR_LOG" >&2
+}
+
+confirm() {
+  ((YES)) && return 0
+  if ! interactive; then
+    say 1 "$1 Run it in a terminal, or pass --yes."
+    return 1
+  fi
+  gum confirm "$1"
+}
+
+# render CODE OUTPUT TITLE: show an engine report (exit 0, 3 or 4) or its crash; return 0, 3 or 4.
+render() {
+  case $1 in
+    0 | 3 | 4) printf '%s\n' "$2" | gum format ;;
+    *) crashed "$3" "$1"; return 4 ;;
+  esac
+  return "$1"
+}
+
+# section NAME TITLE [ARGS...]: run one report section; return 0 (passed), 3 (warnings) or 4 (failures).
+section() {
+  local name=$1 title=$2 out rc
+  shift 2
+  : >"$ERR_LOG"
+  out=$(spin "Checking: $title" "${ENGINE[@]}" "$name" "$@")
+  rc=$?
+  render "$rc" "$out" "$title"
+}
+
+icon() {
+  case $1 in
+    0) printf '🟢' ;;
+    3) printf '🟡' ;;
+    *) printf '🔴' ;;
+  esac
+}
+
+cmd_check() {
+  local spec name title rc failed=0 summary=""
+  for spec in "env|Environment variables and API keys" "data|Input data and API caches" \
+    "outputs|Deliverables in outputs/" "demo|Live demo" "submission|Submission"; do
+    name=${spec%%|*}
+    title=${spec#*|}
+    case $name in
+      env | demo) section "$name" "$title" $FRESH ;;
+      *) section "$name" "$title" ;;
+    esac
+    rc=$?
+    summary+="$(icon "$rc") $title"$'\n'
+    [[ $rc == 3 || $rc == 0 ]] || failed=1
+    echo
+  done
+  gum style --border rounded --border-foreground "$ACCENT" --padding "0 2" --bold "Preflight" "${summary%$'\n'}"
+  return "$failed"
+}
+
+# show_plan TSV: the generator plan (task, state, reason, command) as a table.
+show_plan() {
+  local task state reason command mark table
+  table=$'## Generate outputs\n\n| | Task | Status | Command |\n|---|---|---|---|\n'
+  while IFS=$'\t' read -r task state reason command; do
+    case $state in
+      rebuild) mark=🔴 ;;
+      ok) mark=🟢 ;;
+      *) mark=⚪ ;;
+    esac
+    [[ $command == - ]] || command="\`uv run $command\`"
+    table+="| $mark | $task | $state: $reason | $command |"$'\n'
+  done <<<"$1"
+  printf '%s' "$table" | gum format
+}
+
+cmd_generate() {
+  local plan rc task state reason command picked=() options=() selected="" steps=() step argv line
+  : >"$ERR_LOG"
+  plan=$(spin "Checking the outputs" "${ENGINE[@]}" plan)
+  rc=$?
+  ((rc == 0)) || { crashed "Planning" "$rc"; return 4; }
+  show_plan "$plan"
+
+  if (($#)); then
+    picked=("$@")
+  else
+    while IFS=$'\t' read -r task state reason command; do
+      case $state in
+        rebuild)
+          options+=("$task · $reason|$task")
+          selected+="${selected:+,}$task · $reason"
+          ((YES)) && picked+=("$task")
+          ;;
+        ok) options+=("$task · up to date|$task") ;;
+      esac
+    done <<<"$plan"
+    if ((!YES)); then
+      if ! interactive; then
+        say 1 "Choosing tasks needs a terminal: pass them (./preflight generate T2 T8) or --yes for the ones marked 🔴."
+        return 2
+      fi
+      line=$(gum choose --no-limit --header "Rebuild which tasks? (the ones to rebuild are ticked)" --label-delimiter "|" \
+        --selected "$selected" "${options[@]}") || return 1
+      while IFS= read -r task; do
+        [[ -n $task ]] && picked+=("$task")
+      done <<<"$line"
+    fi
+  fi
+  if ((${#picked[@]} == 0)); then
+    say 2 "Nothing to rebuild."
+    return 0
+  fi
+
+  plan=$(spin "Planning" "${ENGINE[@]}" plan --targets "${picked[@]}")
+  rc=$?
+  ((rc == 0)) || { crashed "Planning" "$rc"; return 4; }
+  while IFS=$'\t' read -r task state reason command; do
+    [[ $state == rebuild ]] && steps+=("$task"$'\t'"$command")
+  done <<<"$plan"
+  if ((${#steps[@]} == 0)); then
+    say 3 "None of those tasks can run yet (not implemented)."
+    return 1
+  fi
+  line=""
+  for step in "${steps[@]}"; do
+    line+="- **${step%%$'\t'*}**: \`uv run ${step#*$'\t'}\`"$'\n'
+  done
+  printf '%s' "$line" | gum format
+  confirm "Run these ${#steps[@]} steps? Some call live APIs (Groq, Xotelo, Overpass) for what is not cached." || return 1
+
+  for step in "${steps[@]}"; do
+    task=${step%%$'\t'*}
+    command=${step#*$'\t'}
+    say "$ACCENT" "▶ $task: uv run $command"
+    read -ra argv <<<"$command"
+    if ! uv run --quiet "${argv[@]}" </dev/null; then
+      say 1 "✖ $task failed; stopping, because later tasks may need its outputs."
+      return 4
+    fi
+    say 2 "✔ $task"
+  done
+  echo
+  section outputs "Deliverables in outputs/"
+}
+
+cmd_warm() {
+  local out rc
+  : >"$ERR_LOG"
+  out=$(spin "Checking the cache for each month" "${ENGINE[@]}" warm --dry-run "$@")
+  rc=$?
+  render "$rc" "$out" "warm"
+  rc=$?
+  ((rc == 3)) || return "$rc"
+  confirm "Fetch the missing responses now? This calls the live APIs (1 s apart)." || return 1
+  "${ENGINE[@]}" warm "$@"
+}
+
+cmd_package() {
+  local group=$1 out rc
+  if [[ -z $group ]]; then
+    if ! interactive; then
+      say 1 "Give the group number: ./preflight package 7"
+      return 2
+    fi
+    group=$(gum input --header "Group number (from the City Assignments sheet)" --placeholder "e.g. 7") || return 1
+  fi
+  if ! [[ $group =~ ^[0-9]{1,2}$ ]] || ((10#$group < 1)); then
+    say 1 "The group number must be 1 to 99, e.g. 7."
+    return 2
+  fi
+  : >"$ERR_LOG"
+  out=$(spin "Collecting the files" "${ENGINE[@]}" package --group "$group" --dry-run)
+  rc=$?
+  render "$rc" "$out" "package"
+  rc=$?
+  ((rc == 4)) && return 4
+  confirm "Write the ZIP?" || return 1
+  out=$(spin "Writing the ZIP" "${ENGINE[@]}" package --group "$group")
+  rc=$?
+  render "$rc" "$out" "package"
+}
+
+run_command() {
+  local command=$1
+  shift
+  case $command in
+    check) cmd_check ;;
+    env) section env "Environment variables and API keys" $FRESH ;;
+    data) section data "Input data and API caches" ;;
+    outputs) section outputs "Deliverables in outputs/" ;;
+    demo) section demo "Live demo" $FRESH ;;
+    submission) section submission "Submission" ;;
+    generate) cmd_generate "$@" ;;
+    warm) cmd_warm "$@" ;;
+    package) cmd_package "${1:-}" ;;
+    help | -h | --help) usage ;;
+    *)
+      say 1 "Unknown command: $command"
+      usage
+      return 2
+      ;;
+  esac
+}
+
+cmd_menu() {
+  local choice
+  gum style --border rounded --border-foreground "$ACCENT" --padding "0 2" --bold "SafeStay preflight" \
+    "$(gum style --faint "submission and live-demo checks")"
+  while choice=$(gum choose --header "What should I check?" --label-delimiter "|" \
+    "Everything|check" "Environment variables and API keys|env" "Input data and API caches|data" \
+    "Deliverables in outputs/|outputs" "Live demo|demo" "Submission|submission" \
+    "Generate missing outputs…|generate" "Warm the demo cache…|warm" "Build the submission ZIP…|package" \
+    "Help|help" "Quit|quit"); do
+    [[ $choice == quit ]] && return 0
+    run_command "$choice"
+    echo
+  done
+}
+
+args=()
+for arg in "$@"; do
+  case $arg in
+    --fresh) FRESH=--fresh ;;
+    -y | --yes) YES=1 ;;
+    *) args+=("$arg") ;;
+  esac
+done
+
+if ((${#args[@]} == 0)); then
+  if interactive; then
+    cmd_menu
+  else
+    cmd_check
+  fi
+else
+  run_command "${args[@]}"
+fi
+case $? in
+  0 | 3) exit 0 ;;
+  2) exit 2 ;;
+  *) exit 1 ;;
+esac

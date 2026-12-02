@@ -4,7 +4,8 @@ Run from the project root:  python -m src.task1_incidents
 
 Ingest: estimate where 31 Dec 2024 sits in the newest-first listing from the average time between
 the newest reports, search for its exact offset, then page with $offset/$limit until 1 Jan 2022.
-Every page is cached under data/cache/socrata/crimes/ with its retrieval time.
+Every page is cached under data/cache/socrata/crimes/ and every offset-search request under
+data/cache/socrata/probes/, each with its retrieval time.
 
 Outputs: outputs/neighbourhood_month.parquet (one row per neighbourhood, year and month) and
 outputs/t1_summary.txt (cleaning row counts, neighbourhoods, date range, category mapping).
@@ -12,6 +13,7 @@ outputs/t1_summary.txt (cleaning row counts, neighbourhoods, date range, categor
 
 import datetime as dt
 import gzip
+import hashlib
 import json
 import os
 import sys
@@ -41,6 +43,7 @@ BOUNDARIES_URL = "https://data.cityofchicago.org/resource/igwz-8jzy.geojson"
 RAW_INCIDENTS = RAW_DIR / "crimes_2022_2024.parquet"
 CLEAN_INCIDENTS = PROCESSED_DIR / "crimes_clean.parquet"
 PAGES_CACHE = CACHE_DIR / "socrata" / "crimes"
+PROBES_CACHE = CACHE_DIR / "socrata" / "probes"
 T1_SUMMARY = OUTPUT_DIR / "t1_summary.txt"
 CATEGORIES = ("persons", "property", "other")
 
@@ -74,14 +77,27 @@ def soda_get(url: str, params: dict):
     return resp.json(), dt.datetime.now(dt.timezone.utc).isoformat()
 
 
+def soda_cached(url: str, params: dict):
+    """soda_get, answered from PROBES_CACHE when this exact request was saved before. Returns (JSON, retrieved_at)."""
+    request = {"url": url, "params": params}
+    path = PROBES_CACHE / f"{hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()}.json"
+    if path.exists():
+        entry = json.loads(path.read_text())
+        return entry["payload"], entry["retrieved_at"]
+    payload, retrieved_at = soda_get(url, params)
+    PROBES_CACHE.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({**request, "payload": payload, "retrieved_at": retrieved_at}))
+    return payload, retrieved_at
+
+
 def date_at(offset: int) -> dt.datetime:
-    rows, _ = soda_get(SOCRATA_URL, {"$select": "date", "$order": ORDER, "$limit": 1, "$offset": offset})
+    rows, _ = soda_cached(SOCRATA_URL, {"$select": "date", "$order": ORDER, "$limit": 1, "$offset": offset})
     return dt.datetime.fromisoformat(rows[0]["date"])
 
 
 def find_first_offset() -> int:
     """Smallest offset (newest-first) whose report is dated before UPPER."""
-    sample, _ = soda_get(SOCRATA_URL, {"$select": "date", "$order": ORDER, "$limit": SAMPLE_SIZE})
+    sample, _ = soda_cached(SOCRATA_URL, {"$select": "date", "$order": ORDER, "$limit": SAMPLE_SIZE})
     newest = dt.datetime.fromisoformat(sample[0]["date"])
     oldest = dt.datetime.fromisoformat(sample[-1]["date"])
     delta = (newest - oldest) / len(sample)  # average time between reports

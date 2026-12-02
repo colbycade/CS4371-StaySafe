@@ -1,16 +1,26 @@
 # Reported incidents by neighbourhood in Chicago, July (2022-2024 average)
 
-- Austin records roughly 1,125 reported incidents in July, about 4.8 % of the city’s July total, with a fairly even split between person‑related and property‑related crimes.  
-- Near North Side sees around 1,090 reported incidents (≈4.7 % share), leaning heavily toward property offenses.  
-- Near West Side reports about 942 incidents (≈4.1 % share), with a strong property‑crime component.  
-- The Loop, a major hub for workers and visitors, has roughly 915 reported incidents (≈3.9 % share) and a high proportion of property crimes.  
-- South Shore logs about 776 incidents (≈3.3 % share).  
+- Austin ≈ 1,125 reported incidents (≈ 4.8 % city share), seasonal ratio ≈ 1.1 – about 38 % persons, 44 % property.  
+- Near North Side ≈ 1,090 incidents (≈ 4.7 % share), ratio ≈ 1.2 – 25 % persons, 68 % property.  
+- Near West Side ≈ 942 incidents (≈ 4.1 % share), ratio ≈ 1.1 – 28 % persons, 63 % property.  
+- Loop ≈ 915 incidents (≈ 3.9 % share), ratio ≈ 1.3 – 21 % persons, 73 % property.  
+- South Shore ≈ 776 incidents (≈ 3.3 % share), ratio ≈ 1.1 – 38 % persons, 51 % property.  
 
-Neighborhoods with the biggest seasonal rise in July include Oakland (≈98 incidents), Armour Square (≈120), the Loop (≈915), East Side (≈134) and Montclare (≈68).  
+Largest seasonal increase:  
+- Oakland ≈ 98 incidents, ratio ≈ 1.36 – 33 % persons, 52 % property.  
+- Armour Square ≈ 120 incidents, ratio ≈ 1.28 – 35 % persons, 59 % property.  
+- East Side ≈ 134 incidents, ratio ≈ 1.24 – 38 % persons, 43 % property.  
+- Montclare ≈ 68 incidents, ratio ≈ 1.24 – 25 % persons, 64 % property.  
+- Loop (see above).  
 
-The lowest July counts appear in quieter residential areas: Edison Park (≈23 incidents), Burnside (≈30), Mount Greenwood (≈41), Forest Glen (≈50) and Fuller Park (≈63).  
+Fewest reported incidents:  
+- Edison Park ≈ 23 incidents (≈ 0.1 % share), ratio ≈ 1.0 – 30 % persons, 57 % property.  
+- Burnside ≈ 30 incidents (≈ 0.1 % share), ratio ≈ 1.1 – 31 % persons, 52 % property.  
+- Mount Greenwood ≈ 41 incidents (≈ 0.2 % share), ratio ≈ 1.0 – 23 % persons, 64 % property.  
+- Forest Glen ≈ 50 incidents (≈ 0.2 % share), ratio ≈ 1.1 – 18 % persons, 70 % property.  
+- Fuller Park ≈ 63 incidents (≈ 0.3 % share), ratio ≈ 1.1 – 42 % persons, 44 % property.  
 
-Busy districts with many residents, workers or visitors naturally report more incidents.
+Busy neighborhoods with many residents, workers or visitors tend to report more incidents.
 
 Number check: passed. Every number above appears in the 15 rows sent to openai/gpt-oss-120b (`t2_outlook_july.csv`).
 
