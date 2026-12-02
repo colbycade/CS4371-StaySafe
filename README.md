@@ -12,7 +12,7 @@
 | 2 Monthly outlook | 18 | Julian | `src/task2_outlook.py` | ✅ Done | `t2_outlook_{january,july}.csv`, `t2_summary_{january,july}.md` |
 | 3 LLM crime levels vs data | 18 | Sobbing0551 | `src/task3_llm_evaluation.py` | 🟡 Implemented; results pending model calls | `t3_llm_answers.json`, `t3_comparison.csv`, `t3_metrics.txt` |
 | 4 Hotel search | 24 | Colby | `src/task4_hotels.py` | ✅ Done (56 hotels, Xotelo + cache fallback) | `t4_hotels.csv`, `t4_nearby.csv` (2 selected hotels, 37 alternatives within 2 km) |
-| 5 Assistant + web app | 20 | Everyone | `src/task5_assistant.py`, `app.py` | 🟡 Built; T4 wired in; waits on T8 | `t5_transcripts.md` (≥ 5 conversations) |
+| 5 Assistant + web app | 20 | Everyone | `src/task5_assistant.py`, `app.py` | ✅ Done (T2, T4, T6, T8 wired in) | `t5_transcripts.md` (5 conversations) |
 | 6 Best month | 8 | Connor | `src/task6_best_months.py` | ✅ Done (top 3: Sep, Jun, May) | `t6_best_months.csv` |
 | 7 Evaluation | 12 | Sobbing0551 | `src/task7_evaluation.py` | 🟡 20 hand-labelled requests prepared; measurements need Groq | `t7_test_cases.csv`, `t7_evaluation.csv` |
 | 8 Attractions + neighbourhoods | 22 | Nitrix | `src/task8_attractions.py` | 🟡 Code present; outputs/report details pending | `t8_attractions_<month>.csv`, `t8_neighbourhoods_<month>.csv`, `t8_summary_<month>.md` (≥ 2 months) |
@@ -30,7 +30,6 @@
 - [ ] T7: set `GROQ_API_KEY` and run `python -m src.task7_evaluation` to measure field accuracy, number checks, follow-up/decline accuracy, response time, and API calls.
 - [ ] T8: attraction and neighbourhood scoring rules (go in the report). Use `haversine_km` from
       `src/utils/geo.py` for hotels within 1 km.
-- [ ] T5: record `t5_transcripts.md`, incl. one missing-field and one out-of-scope conversation.
 - [ ] Final README (install, env vars, run each task and the app).
 - [ ] Submission ZIP `<GroupNumber>-Chicago-GP2.zip`: code, README, cache (if < 200 MB), all outputs, report PDF,
       `ai_transcripts/`. No keys, no full raw incident data.
@@ -64,6 +63,7 @@ python -m src.task2_outlook 1 7      # month numbers, default 1 7
 python -m src.task3_llm_evaluation  # Groq (OpenRouter fallback) + local Ollama
 python -m src.task7_evaluation       # prepares 20 requests; measures when Groq is configured
 python -m src.task6_best_months      # ranks the 12 months, prints the top 3
+python -m src.task5_assistant        # records the 5 scripted chats into outputs/t5_transcripts.md
 streamlit run app.py                 # http://localhost:8501
 ```
 
@@ -74,6 +74,10 @@ streamlit run app.py                 # http://localhost:8501
   `outputs/t4_hotels.csv` and nearby alternatives for two automatically selected hotels to
   `outputs/t4_nearby.csv`. Per-site offers are stored as JSON in the `site_prices` CSV column. Xotelo responses
   are cached under `data/cache/xotelo/`; a failed refresh falls back to the cache and sets `price_warning`.
+- T5 sends each scripted message through `respond()`, the function the Chat page calls, carrying the collected
+  details between messages; edit `CONVERSATIONS` in `src/task5_assistant.py` to change them. The answer step gets
+  the result tables without keys, coordinates and per-row retrieval times (Groq's free tier allows 8,000 tokens a
+  minute). When Xotelo fails and cached prices are used, the chat answer and the Plan page say so.
 - The app has two pages: **Chat** (T5 assistant) and **Plan your trip** (month picker with T6 best months
   starred, budget, map of T2 incidents + T4 hotels + T8 attractions, tables). Clicking a row in a Neighbourhoods
   table outlines that area in purple and zooms the map to it; clearing the row zooms back out. Parts whose task

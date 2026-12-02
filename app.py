@@ -346,6 +346,8 @@ def plan_page() -> None:
             sources.append(assistant.OSM_SOURCE)
         except assistant.TaskUnavailable as e:
             places_error = str(e)
+    if note := assistant.stale_price_note(*(t for t in (hotels, attractions, neighbourhoods) if t is not None)):
+        st.warning(note)
     most = set(lists.loc[lists["list"] == task2.MOST, "neighbourhood"])
     # A row picked in a Neighbourhoods table (area_table) focuses the map until another month is chosen.
     focus = st.session_state.get("map_focus")
