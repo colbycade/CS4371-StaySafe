@@ -66,7 +66,7 @@ streamlit run app.py                 # http://localhost:8501
 ```
 
 - T1 downloads into `data/raw/` unless already there and caches every Socrata page under
-  `data/cache/socrata/crimes/`.
+  `data/cache/socrata/crimes/` and every request of its offset search under `data/cache/socrata/probes/`.
 - T2 writes the 15-row list and the LLM summary per month; the summary is kept only if it passes the number check.
 - T4 (`python -m src.task4_hotels [month] [--max-price 200] [--refresh]`) writes all retrieved hotels to
   `outputs/t4_hotels.csv` and nearby alternatives for two automatically selected hotels to
@@ -76,6 +76,28 @@ streamlit run app.py                 # http://localhost:8501
   starred, budget, map of T2 incidents + T4 hotels + T8 attractions, tables). Clicking a row in a Neighbourhoods
   table outlines that area in purple and zooms the map to it; clearing the row zooms back out. Parts whose task
   module does not exist yet show "not available yet". `.streamlit/config.toml` sets `runOnSave`.
+
+## Preflight checks
+
+`./preflight` checks that the project is ready for the submission and the live demo. It needs
+[gum](https://github.com/charmbracelet/gum) (`brew install gum`) and uv; with no arguments it opens a menu.
+
+| Command | What it does |
+| --- | --- |
+| `./preflight check` | Every check below; exits 1 if one fails |
+| `./preflight env` | Environment variables the code actually reads (found by parsing `src/` and `app.py`): set or not, and a live test request per key. Lists `.env.example` drift. |
+| `./preflight data` | Reference data, raw/processed T1 data and the API caches |
+| `./preflight outputs` | Every deliverable in `outputs/`: present, valid (columns, row counts, cross-file consistency, the number check re-run on each summary) and up to date with the current code |
+| `./preflight demo` | Packages, port 8501, uncommitted code, live services, Appendix B's missing-field and out-of-scope requests through the chat page, and every month of the Plan page with the network blocked |
+| `./preflight submission` | Keys in committed files, git history, transcripts and the ZIP contents; README, report PDF, `ai_transcripts/`, deliverables, cache size |
+| `./preflight generate [T1 T2 …]` | Rebuilds missing, invalid or stale outputs by running the task modules in dependency order (rebuilding T1 rebuilds everything that reads its table) |
+| `./preflight warm [MONTH …]` | Fetches the hotel rates and LLM summaries the demo months are missing, through the tasks' own caching |
+| `./preflight package [GROUP]` | Builds `GroupNN-Chicago-GP2.zip`: committed files, `outputs/`, the API cache, report PDF, `ai_transcripts/`. Leaves out `.env`, `data/raw/`, `data/processed/` and `data/cache/socrata/` (the raw incident data), and refuses to write the ZIP if a key is found. |
+
+- Key and service probes are saved under `data/cache/preflight/` with their retrieval time and reused for 10
+  minutes; `--fresh` probes again. `-y`/`--yes` answers yes to every question.
+- The current month's reference stay starts tomorrow, so run `./preflight warm` again on the demo day.
+- The checks live in `tools/preflight.py` (`uv run python -m tools.preflight <section>` prints one section as Markdown).
 
 ## Layout
 
@@ -94,6 +116,7 @@ streamlit run app.py                 # http://localhost:8501
 | `data/processed/` | `crimes_clean.parquet` (gitignored) |
 | `outputs/` | Task deliverables |
 | `task1.py` | Early marimo exploration notebook; not part of the pipeline |
+| `preflight`, `tools/preflight.py` | Submission and demo checks (gum CLI and the Python checks behind it) |
 
 ## Interfaces T5 and the app call
 
