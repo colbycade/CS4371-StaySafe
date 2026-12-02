@@ -77,3 +77,7 @@ skills-lock.json
 
 # marimo
 __marimo__/
+
+# Report screenshots and local preview config
+screenshots/
+.claude/launch.json
