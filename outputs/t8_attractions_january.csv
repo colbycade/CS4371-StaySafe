@@ -1,0 +1,943 @@
+rank,name,kind,neighbourhood,score,has_wikipedia,wiki_tag,has_website,has_hours,avg_incidents,hotels_within_1km,cheapest_hotel,cheapest_hotel_price,price_source,retrieved_at,price_warning,lat,lon
+1,Field Museum,museum,Near South Side,95.1,True,wikipedia,True,True,189.0,4,Best Western Grant Park Hotel,119.0,cached,2026-12-02T01:32:39.049105+00:00,,41.8662111,-87.6168966
+2,Chicago Architecture Center,museum,Loop,89.4,True,wikipedia,True,True,639.3,32,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8880131,-87.6236228
+3,Millennium Park,park,Loop,89.4,True,wikipedia,True,True,639.3,22,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8826167,-87.6225177
+4,Pritzker Military Museum & Library,museum,Loop,89.4,True,wikipedia,True,True,639.3,22,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8806197,-87.6246632
+5,The Art Institute of Chicago,museum,Loop,89.4,True,wikipedia,True,True,639.3,19,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8795594,-87.6225683
+6,Maggie Daley Park,park,Loop,89.4,True,wikipedia,True,True,639.3,16,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8827196,-87.6176085
+7,Money Museum,museum,Loop,89.4,True,wikipedia,True,True,639.3,14,Cambria Hotel Chicago Loop - Theatre District,103.0,cached,2026-12-02T01:31:26.284099+00:00,,41.87833,-87.632568
+8,Grant Park,park,Loop,89.4,True,wikipedia,True,True,639.3,8,The Congress Plaza Hotel & Convention Center,105.0,cached,2026-12-02T01:28:48.199126+00:00,,41.8765883,-87.6183046
+9,Bronzeville Children's Museum,museum,Calumet Heights,88.3,True,wikipedia,True,True,118.0,0,,,,,,41.7257228,-87.5844938
+10,Balzekas Museum of Lithuanian Culture,museum,West Lawn,88.1,True,wikipedia,True,True,130.0,0,,,,,,41.7746301,-87.7229824
+11,Obama Presidential Center Museum,museum,Woodlawn,87.7,True,wikipedia,True,True,270.3,1,The Study at University of Chicago,229.0,cached,2026-12-02T01:32:29.971652+00:00,,41.7862624,-87.5858794
+12,Griffin Museum of Science and Industry,museum,Hyde Park,87.4,True,wikipedia,True,True,175.3,0,,,,,,41.7907605,-87.5829373
+13,DuSable Black History Museum and Education Center,museum,Washington Park,87.1,True,wikipedia,True,True,188.3,0,,,,,,41.7918722,-87.6072653
+14,National Museum of Mexican Art,museum,Lower West Side,86.8,True,wikipedia,True,True,208.3,0,,,,,,41.8561735,-87.6729928
+15,Chicago History Museum,museum,Lincoln Park,85.8,True,wikipedia,True,True,269.0,0,,,,,,41.9119908,-87.6315209
+16,Lincoln Park Zoo,zoo,Lincoln Park,85.8,True,wikipedia,True,True,269.0,0,,,,,,41.9203762,-87.6335049
+17,The Peggy Notebaert Nature Museum,museum,Lincoln Park,85.8,True,wikipedia,True,True,269.0,0,,,,,,41.9267866,-87.6351944
+18,Sherman (John) Park,park,New City,85.5,True,wikipedia,True,True,284.7,0,,,,,,41.7968762,-87.6573939
+19,Chinese American Museum of Chicago,museum,Armour Square,85.4,True,wikipedia,True,False,82.7,2,SpringHill Suites by Marriott Chicago Chinatown,128.0,cached,2026-12-02T01:31:35.200521+00:00,,41.8512035,-87.6335249
+20,Bloomingdale Trail Park,park,Logan Square,84.4,True,wikipedia,True,True,348.0,0,,,,,,41.9139596,-87.6940571
+21,David and Alfred Smart Museum of Art,museum,Hyde Park,83.9,True,wikipedia,True,False,175.3,2,Sophy-Hyde Park,202.0,cached,2026-12-02T01:32:07.703493+00:00,,41.7935122,-87.6001865
+22,Shedd Aquarium,aquarium,Near South Side,83.6,True,wikipedia,True,False,189.0,2,Best Western Grant Park Hotel,119.0,cached,2026-12-02T01:32:39.049105+00:00,,41.8676159,-87.6136792
+23,Ping Tom Memorial Park,park,Armour Square,83.4,True,wikipedia,True,False,82.7,1,SpringHill Suites by Marriott Chicago Chinatown,128.0,cached,2026-12-02T01:31:35.200521+00:00,,41.8574861,-87.6343804
+24,Edison Park,park,Edison Park,82.5,True,wikipedia,True,False,21.3,0,,,,,,42.0039899,-87.8174791
+25,Harold Washington Park,park,Kenwood,82.2,True,wikipedia,True,False,153.3,1,Sophy-Hyde Park,202.0,cached,2026-12-02T01:32:07.703493+00:00,,41.8026153,-87.5833185
+26,Sauganash Trail,park,Forest Glen,82.2,True,wikipedia,True,False,40.3,0,,,,,,41.9899796,-87.7378407
+27,McCormick Bridgehouse & Chicago River Museum,museum,Loop,81.9,True,wikipedia,True,False,639.3,33,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8884954,-87.6246857
+28,Buckingham Fountain,attraction,Loop,81.9,True,wikipedia,True,False,639.3,9,The Congress Plaza Hotel & Convention Center,105.0,cached,2026-12-02T01:28:48.199126+00:00,,41.8758019,-87.6189721
+29,William W. Powers State Recreation Area,park,Hegewisch,81.9,True,wikipedia,True,False,55.7,0,,,,,,41.6629746,-87.5322686
+30,Institute for the Study of Ancient Cultures Museum,museum,Hyde Park,81.9,True,wikipedia,True,False,175.3,1,The Study at University of Chicago,229.0,cached,2026-12-02T01:32:29.971652+00:00,,41.7892146,-87.5974892
+31,Midway Plaisance,park,Hyde Park,81.9,True,wikipedia,True,False,175.3,1,The Study at University of Chicago,229.0,cached,2026-12-02T01:32:29.971652+00:00,,41.7866976,-87.5963239
+32,McKinley Park,park,Mckinley Park,81.8,True,wikipedia,True,False,65.0,0,,,,,,41.8249048,-87.6796791
+33,Chicago Women's Park and Gardens,park,Near South Side,81.6,True,wikipedia,True,False,189.0,1,Hampton Inn Chicago McCormick Place,163.0,cached,2026-12-02T01:31:44.131560+00:00,,41.8571868,-87.6215118
+34,Glessner House Museum,museum,Near South Side,81.6,True,wikipedia,True,False,189.0,1,Hampton Inn Chicago McCormick Place,163.0,cached,2026-12-02T01:31:44.131560+00:00,,41.8577219,-87.6212227
+35,Jefferson Memorial Park,park,Jefferson Park,81.5,True,wikipedia,True,False,77.0,0,,,,,,41.9686493,-87.7636662
+36,Armour Square Park,park,Armour Square,81.4,True,wikipedia,True,False,82.7,0,,,,,,41.8336544,-87.6340047
+37,Calumet Park,park,East Side,81.4,True,wikipedia,True,False,83.7,0,,,,,,41.7155828,-87.5297006
+38,Intuit Art Museum,museum,West Town,81.4,True,wikipedia,True,True,524.7,0,,,,,,41.8953748,-87.6546037
+39,National Museum of Puerto Rican Arts & Culture,museum,West Town,81.4,True,wikipedia,True,True,524.7,0,,,,,,41.9023107,-87.703187
+40,Ukrainian Institute of Modern Art,museum,West Town,81.4,True,wikipedia,True,True,524.7,0,,,,,,41.8959798,-87.6851652
+41,Ukrainian National Museum,museum,West Town,81.4,True,wikipedia,True,True,524.7,0,,,,,,41.894607,-87.6840067
+42,Berger Park,park,Edgewater,80.6,True,wikipedia,True,False,251.0,1,Hampton Inn Chicago North-Loyola Station,127.0,cached,2026-12-02T01:32:20.837322+00:00,,41.9952878,-87.6549447
+43,Trumbull Park,park,South Deering,80.5,True,wikipedia,True,False,140.0,0,,,,,,41.7063323,-87.5644807
+44,Avondale Park,park,Avondale,80.3,True,wikipedia,True,False,152.7,0,,,,,,41.9415751,-87.7148385
+45,Welles Park,park,Lincoln Square,80.1,True,wikipedia,True,False,161.3,0,,,,,,41.9622584,-87.6862728
+46,Museum of Broadcast Communications,museum,Near West Side,80.1,True,wikipedia,True,False,745.3,7,Crowne Plaza Chicago West Loop by IHG,97.0,cached,2026-12-02T01:30:15.763885+00:00,,41.8846038,-87.6393207
+47,Field (Eugene) Park,park,Albany Park,79.9,True,wikipedia,True,False,172.7,0,,,,,,41.9747639,-87.7232853
+48,Washington (George) Park,park,Washington Park,79.6,True,wikipedia,True,False,188.3,0,,,,,,41.7939811,-87.6111047
+49,Gold Star Families Park,park,Near South Side,79.6,True,wikipedia,True,False,189.0,0,,,,,,41.8627035,-87.6141141
+50,Northerly Island,park,Near South Side,79.6,True,wikipedia,True,False,189.0,0,,,,,,41.8601992,-87.6091975
+51,Leather Archives and Museum,museum,Rogers Park,79.3,True,wikipedia,True,False,322.3,1,Hampton Inn Chicago North-Loyola Station,127.0,cached,2026-12-02T01:32:20.837322+00:00,,41.9986421,-87.6683357
+52,Independence Park,park,Irving Park,79.3,True,wikipedia,True,False,206.0,0,,,,,,41.9527681,-87.7238971
+53,Irish American Heritage Center,museum,Irving Park,79.3,True,wikipedia,True,False,206.0,0,,,,,,41.9653234,-87.7445686
+54,Park No. 474,park,Douglas,79.2,True,wikipedia,True,False,215.0,0,,,,,,41.8355094,-87.6275114
+55,National Veterans Art Museum,museum,Portage Park,78.8,True,wikipedia,True,False,236.3,0,,,,,,41.9543845,-87.7486367
+56,Portage Park,park,Portage Park,78.8,True,wikipedia,True,False,236.3,0,,,,,,41.955066,-87.7645945
+57,Stony Island Arts Bank,museum,South Shore,78.7,True,wikipedia,True,True,679.3,0,,,,,,41.77169,-87.586656
+58,Illinois Holocaust Museum Presents Experience360,museum,Near North Side,78.6,True,wikipedia,True,False,833.0,33,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8890241,-87.6285862
+59,Richard H. Driehaus Museum,museum,Near North Side,78.6,True,wikipedia,True,False,833.0,32,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8942846,-87.6265031
+60,Ogden Plaza,park,Near North Side,78.6,True,wikipedia,True,False,833.0,28,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.890282,-87.6199496
+61,River Esplanade,park,Near North Side,78.6,True,wikipedia,True,False,833.0,26,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8890719,-87.6185269
+62,Loyola University Museum of Art,museum,Near North Side,78.6,True,wikipedia,True,False,833.0,24,Fairfield by Marriott Inn & Suites Chicago Downtown/Magnificent Mile,104.0,cached,2026-12-02T01:31:10.333780+00:00,,41.8973289,-87.6250576
+63,Museum of Contemporary Art,museum,Near North Side,78.6,True,wikipedia,True,False,833.0,21,Fairfield by Marriott Inn & Suites Chicago Downtown/Magnificent Mile,104.0,cached,2026-12-02T01:31:10.333780+00:00,,41.8972189,-87.6212206
+64,Chicago Sports Museum,museum,Near North Side,78.6,True,wikipedia,True,False,833.0,20,Fairfield by Marriott Inn & Suites Chicago Downtown/Magnificent Mile,104.0,cached,2026-12-02T01:31:10.333780+00:00,,41.8980264,-87.6220778
+65,Washington Square,park,Near North Side,78.6,True,wikipedia,True,False,833.0,18,Fairfield by Marriott Inn & Suites Chicago Downtown/Magnificent Mile,104.0,cached,2026-12-02T01:31:10.333780+00:00,,41.8992626,-87.6305881
+66,Mariano Park,park,Near North Side,78.6,True,wikipedia,True,False,833.0,11,Warwick Allerton - Chicago,106.0,cached,2026-12-02T01:29:25.395773+00:00,,41.901922,-87.6281538
+67,Chicago Children's Museum,museum,Near North Side,78.6,True,wikipedia,True,False,833.0,5,Swissôtel Chicago,110.0,cached,2026-12-02T01:28:33.848032+00:00,,41.891472,-87.6092029
+68,Oz Park,park,Lincoln Park,78.3,True,wikipedia,True,False,269.0,0,,,,,,41.9206037,-87.6456648
+69,Jackson Park,park,Woodlawn,78.2,True,wikipedia,True,False,270.3,0,,,,,,41.7833587,-87.5764609
+70,International Museum of Surgical Science,museum,Near North Side,78.1,True,wikipedia,True,True,833.0,1,"Thompson Chicago, by Hyatt",206.0,cached,2026-12-02T01:30:43.293599+00:00,,41.9102188,-87.6267398
+71,Garfield Park,park,East Garfield Park,78.1,True,wikipedia,True,False,279.3,0,,,,,,41.8813141,-87.7160067
+72,Cornell Square Park,park,New City,78.0,True,wikipedia,True,False,284.7,0,,,,,,41.8021751,-87.6708937
+73,Davis Square Park,park,New City,78.0,True,wikipedia,True,False,284.7,0,,,,,,41.8131245,-87.6675236
+74,Indian Boundary Park,park,West Ridge,77.5,True,wikipedia,True,False,312.3,0,,,,,,42.0094793,-87.6932432
+75,Riis Park,park,Belmont Cragin,77.0,True,wikipedia,True,False,342.3,0,,,,,,41.9255928,-87.7818434
+76,Marquette Park,park,Chicago Lawn,76.7,True,wikipedia,True,False,358.7,0,,,,,,41.7680333,-87.7029016
+77,Chess Studio,museum,Near South Side,76.1,True,wikipedia,False,False,189.0,2,SpringHill Suites by Marriott Chicago Chinatown,128.0,cached,2026-12-02T01:31:35.200521+00:00,,41.8536137,-87.6242192
+78,Palmer Park,park,Roseland,75.4,True,wikipedia,True,False,437.0,0,,,,,,41.6908586,-87.6157858
+79,Grand Crossing Park,park,Greater Grand Crossing,74.9,True,wikipedia,True,False,467.3,0,,,,,,41.7549776,-87.6004228
+80,Fuller Park,park,Fuller Park,74.6,True,wikipedia,False,False,47.0,0,,,,,,41.8114197,-87.6346635
+81,Douglass (Anna and Frederick) Park,park,North Lawndale,74.5,True,wikipedia,True,False,485.7,0,,,,,,41.8609632,-87.6993812
+82,Chicago Riverwalk,park,Loop,74.4,True,wikipedia,False,False,639.3,33,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8872333,-87.6258246
+83,Begin Route 66,attraction,Loop,74.4,True,wikipedia,False,False,639.3,21,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8796145,-87.6246298
+84,Henry B. Clarke House,museum,Near South Side,74.1,True,wikipedia,False,False,189.0,1,Hampton Inn Chicago McCormick Place,163.0,cached,2026-12-02T01:31:44.131560+00:00,,41.8570672,-87.6218774
+85,Humboldt (Alexander Von) Park,park,West Town,73.9,True,wikipedia,True,False,524.7,0,,,,,,41.9042451,-87.7019325
+86,Polish Museum of America,museum,West Town,73.9,True,wikipedia,True,False,524.7,0,,,,,,41.8996737,-87.66105
+87,Pulaski Park,park,West Town,73.9,True,wikipedia,True,False,524.7,0,,,,,,41.9061202,-87.663305
+88,Wicker Park,park,West Town,73.9,True,wikipedia,True,False,524.7,0,,,,,,41.9080017,-87.6761743
+89,Schiller Woods Magic Water Pump,attraction,Ohare,73.1,True,wikipedia,False,False,130.3,0,,,,,,41.9521189,-87.8439799
+90,Navy Pier,attraction,Near North Side,72.6,True,wikipedia,True,False,833.0,2,The Wade,115.0,cached,2026-12-02T01:31:53.652276+00:00,,41.8917312,-87.6041467
+91,Seward Park,park,Near North Side,72.6,True,wikipedia,True,False,833.0,2,The Chicago Hotel Collection River North,107.0,cached,2026-12-02T01:32:34.440621+00:00,,41.902452,-87.6387978
+92,U-505 Submarine,attraction,Hyde Park,72.4,True,wikipedia,False,False,175.3,0,,,,,,41.7918808,-87.5812474
+93,Dunbar Park,park,Douglas,71.7,True,wikipedia,False,False,215.0,0,,,,,,41.8402261,-87.6202766
+94,Chopin Park,park,Portage Park,71.3,True,wikipedia,False,False,236.3,0,,,,,,41.9431827,-87.7629734
+95,South Shore Cultural Center,park,South Shore,71.2,True,wikipedia,True,False,679.3,0,,,,,,41.7698051,-87.5629577
+96,Polk Bros Park,park,Near North Side,71.1,True,wikipedia,False,False,833.0,9,Fairfield by Marriott Inn & Suites Chicago Downtown/Magnificent Mile,104.0,cached,2026-12-02T01:31:10.333780+00:00,,41.8913122,-87.6116581
+97,Charnley-Pesky House Museum,museum,Near North Side,71.1,True,wikipedia,False,False,833.0,5,Millennium Hotel Knickerbocker Chicago,120.0,cached,2026-12-02T01:30:34.223705+00:00,,41.9076645,-87.627534
+98,Milton Lee Olive Park,park,Near North Side,71.1,True,wikipedia,False,False,833.0,5,Fairfield by Marriott Inn & Suites Chicago Downtown/Magnificent Mile,104.0,cached,2026-12-02T01:31:10.333780+00:00,,41.8944583,-87.6106976
+99,Swedish American Museum,museum,Edgewater,71.1,True,wikipedia,False,False,251.0,0,,,,,,41.9766738,-87.668062
+100,Biograph Theatre,attraction,Lincoln Park,70.8,True,wikipedia,False,False,269.0,0,,,,,,41.9265205,-87.6498015
+101,Waller Apartments,attraction,East Garfield Park,70.6,True,wikipedia,False,False,279.3,0,,,,,,41.8856307,-87.6983895
+102,Shedd Park,park,South Lawndale,70.1,True,wikipedia,False,False,305.0,0,,,,,,41.8502235,-87.7167808
+103,Jane Addams Park,park,Near West Side,70.1,True,wikipedia,True,False,745.3,0,,,,,,41.8624552,-87.6627126
+104,National Public Housing Museum,museum,Near West Side,70.1,True,wikipedia,True,False,745.3,0,,,,,,41.869699,-87.6597812
+105,Union Park,park,Near West Side,70.1,True,wikipedia,True,False,745.3,0,,,,,,41.8838595,-87.665184
+106,Byline Bank Aragon Ballroom,attraction,Uptown,70.0,True,wikipedia,False,False,310.3,0,,,,,,41.9694311,-87.6580259
+107,Dinah Washington Park,park,South Chicago,69.8,True,wikipedia,False,False,324.3,0,,,,,,41.7454405,-87.5767268
+108,Illinois Centennial Monument,attraction,Logan Square,69.4,True,wikipedia,False,False,348.0,0,,,,,,41.9283908,-87.7073273
+109,Kosciuszko Park,park,Logan Square,69.4,True,wikipedia,False,False,348.0,0,,,,,,41.9309212,-87.7245091
+110,Hamilton Park,park,Englewood,68.9,True,wikipedia,False,False,375.0,0,,,,,,41.7616921,-87.6370261
+111,Austin Town Hall Park,park,Austin,67.5,True,wikipedia,True,False,897.0,0,,,,,,41.8885148,-87.7657918
+112,National Hellenic Museum,museum,Near West Side,66.6,True,wikipedia,False,False,745.3,2,Crowne Plaza Chicago West Loop by IHG,97.0,cached,2026-12-02T01:30:15.763885+00:00,,41.8770017,-87.6468455
+113,Columbus Park,park,Austin,60.0,True,wikipedia,False,False,897.0,0,,,,,,41.8744167,-87.769558
+114,American Writers Museum,museum,Loop,59.4,True,wikidata,True,False,639.3,30,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8855608,-87.6249909
+115,SkyDeck Chicago Willis Tower,attraction,Loop,59.4,True,wikidata,True,False,639.3,10,Crowne Plaza Chicago West Loop by IHG,97.0,cached,2026-12-02T01:30:15.763885+00:00,,41.8785046,-87.6358868
+116,The Museum of Contemporary Photography,museum,Loop,59.4,True,wikidata,True,False,639.3,10,The Congress Plaza Hotel & Convention Center,105.0,cached,2026-12-02T01:28:48.199126+00:00,,41.8742073,-87.6245139
+117,The Renaissance Society,museum,Hyde Park,59.4,True,wikidata,True,False,175.3,1,The Study at University of Chicago,229.0,cached,2026-12-02T01:32:29.971652+00:00,,41.789142,-87.60102
+118,A. Philip Randolph Pullman Porter Museum,museum,Pullman,59.1,True,wikidata,True,False,75.7,0,,,,,,41.7053741,-87.6030693
+119,John Wilson Park,park,Bridgeport,58.1,True,wikidata,True,True,130.7,0,,,,,,41.831965,-87.6546362
+120,McGuane Park,park,Bridgeport,58.1,True,wikidata,True,True,130.7,0,,,,,,41.8406459,-87.6480024
+121,Stephen A. Douglas Monument Park,park,Douglas,56.7,True,wikidata,True,True,215.0,0,,,,,,41.8315642,-87.6082173
+122,Supera Park,park,Lincoln Park,55.8,True,wikidata,True,True,269.0,0,,,,,,41.9280112,-87.6588864
+123,Pottawattomie Park,park,Rogers Park,54.8,True,wikidata,True,True,322.3,0,,,,,,42.0157903,-87.6776136
+124,Churchill Field Park,park,Logan Square,54.4,True,wikidata,True,True,348.0,0,,,,,,41.9144618,-87.6769432
+125,Senior Citizens Memorial Park,park,Logan Square,54.4,True,wikidata,True,True,348.0,0,,,,,,41.9230397,-87.6855954
+126,Bixler Park,park,Hyde Park,53.9,True,wikidata,True,False,175.3,2,Sophy-Hyde Park,202.0,cached,2026-12-02T01:32:07.703493+00:00,,41.7924135,-87.5931939
+127,Brooks Park,park,Edison Park,52.5,True,wikidata,True,False,21.3,0,,,,,,42.0099008,-87.8088223
+128,Monument Park,park,Edison Park,52.5,True,wikidata,True,False,21.3,0,,,,,,42.0018326,-87.8179857
+129,Olympia Park,park,Edison Park,52.5,True,wikidata,True,False,21.3,0,,,,,,41.9989894,-87.816039
+130,Lorraine Dixon Park,park,Burnside,52.5,True,wikidata,True,False,22.3,0,,,,,,41.7321049,-87.60198
+131,Kenwood Community Park,park,Kenwood,52.2,True,wikidata,True,False,153.3,1,Sophy-Hyde Park,202.0,cached,2026-12-02T01:32:07.703493+00:00,,41.8051377,-87.5929309
+132,McKiernan Park,park,Mount Greenwood,52.2,True,wikidata,True,False,38.3,0,,,,,,41.6983524,-87.7029241
+133,Mount Greenwood Park,park,Mount Greenwood,52.2,True,wikidata,True,False,38.3,0,,,,,,41.6876864,-87.7152909
+134,Ashmore Park,park,Forest Glen,52.2,True,wikidata,True,False,40.3,0,,,,,,41.9686796,-87.7480905
+135,DeJulio Playlot Park,park,Forest Glen,52.2,True,wikidata,True,False,40.3,0,,,,,,41.9908096,-87.7537324
+136,Edgebrook Park,park,Forest Glen,52.2,True,wikidata,True,False,40.3,0,,,,,,42.0004862,-87.7612538
+137,Forest Glen Park,park,Forest Glen,52.2,True,wikidata,True,False,40.3,0,,,,,,41.9774973,-87.754576
+138,Jeffery Green Park,park,Forest Glen,52.2,True,wikidata,True,False,40.3,0,,,,,,41.9999482,-87.7663495
+139,Mary Berkmeier Quinn Park of Trees,park,Forest Glen,52.2,True,wikidata,True,False,40.3,0,,,,,,41.9954317,-87.7705286
+140,Wildwood Park,park,Forest Glen,52.2,True,wikidata,True,False,40.3,0,,,,,,42.0073239,-87.7802488
+141,Bell Park,park,Montclare,52.1,True,wikidata,True,False,45.0,0,,,,,,41.9354287,-87.7962223
+142,Rutherford Sayre Park,park,Montclare,52.1,True,wikidata,True,False,45.0,0,,,,,,41.9206379,-87.7978825
+143,Dearborn Park,park,Loop,51.9,True,wikidata,True,False,639.3,8,The Congress Plaza Hotel & Convention Center,105.0,cached,2026-12-02T01:28:48.199126+00:00,,41.8709602,-87.6290882
+144,Roosevelt Park,park,Loop,51.9,True,wikidata,True,False,639.3,6,The Congress Plaza Hotel & Convention Center,105.0,cached,2026-12-02T01:28:48.199126+00:00,,41.868083,-87.6298914
+145,Mann Park,park,Hegewisch,51.9,True,wikidata,True,False,55.7,0,,,,,,41.657333,-87.5507647
+146,Butternut Playlot Park,park,Hyde Park,51.9,True,wikidata,True,False,175.3,1,Sophy-Hyde Park,202.0,cached,2026-12-02T01:32:07.703493+00:00,,41.7986599,-87.5970535
+147,Cornell Park,park,Hyde Park,51.9,True,wikidata,True,False,175.3,1,Sophy-Hyde Park,202.0,cached,2026-12-02T01:32:07.703493+00:00,,41.7960183,-87.5850359
+148,Nichols Park,park,Hyde Park,51.9,True,wikidata,True,False,175.3,1,Sophy-Hyde Park,202.0,cached,2026-12-02T01:32:07.703493+00:00,,41.7973209,-87.5937925
+149,Spruce Park,park,Hyde Park,51.9,True,wikidata,True,False,175.3,1,Sophy-Hyde Park,202.0,cached,2026-12-02T01:32:07.703493+00:00,,41.798563,-87.5900273
+150,Sycamore Park,park,Hyde Park,51.9,True,wikidata,True,False,175.3,1,Sophy-Hyde Park,202.0,cached,2026-12-02T01:32:07.703493+00:00,,41.801767,-87.5993399
+151,Ellis Park,park,Oakland,51.8,True,wikidata,True,False,63.0,0,,,,,,41.8292065,-87.6107197
+152,Brynford Park,park,North Park,51.8,True,wikidata,True,False,64.7,0,,,,,,41.9840013,-87.7288157
+153,Kiwanis Park,park,North Park,51.8,True,wikidata,True,False,64.7,0,,,,,,41.9732751,-87.7117841
+154,Legion Park,park,North Park,51.8,True,wikidata,True,False,64.7,0,,,,,,41.9830724,-87.7069092
+155,Hoyne Park,park,Mckinley Park,51.8,True,wikidata,True,False,65.0,0,,,,,,41.8314871,-87.6783602
+156,Kucinski-Murphy Park,park,Mckinley Park,51.8,True,wikidata,True,False,65.0,0,,,,,,41.8329851,-87.6666393
+157,Barnard Park,park,Beverly,51.7,True,wikidata,True,False,66.0,0,,,,,,41.7033917,-87.6701507
+158,Beverly Park,park,Beverly,51.7,True,wikidata,True,False,66.0,0,,,,,,41.7082056,-87.6844229
+159,Cosme Park,park,Beverly,51.7,True,wikidata,True,False,66.0,0,,,,,,41.7273256,-87.6680494
+160,Graver Park,park,Beverly,51.7,True,wikidata,True,False,66.0,0,,,,,,41.7077741,-87.6604522
+161,Hurley Park,park,Beverly,51.7,True,wikidata,True,False,66.0,0,,,,,,41.7117446,-87.6697599
+162,Munroe Park,park,Beverly,51.7,True,wikidata,True,False,66.0,0,,,,,,41.701763,-87.686653
+163,Ridge Park,park,Beverly,51.7,True,wikidata,True,False,66.0,0,,,,,,41.7166369,-87.6681742
+164,Pasteur Park,park,West Elsdon,51.7,True,wikidata,True,False,69.3,0,,,,,,41.7876617,-87.7316053
+165,Strohacker Park,park,West Elsdon,51.7,True,wikidata,True,False,69.3,0,,,,,,41.794052,-87.7323832
+166,Lawler Park,park,Clearing,51.6,True,wikidata,True,False,71.0,0,,,,,,41.776723,-87.7510422
+167,Minuteman Park,park,Clearing,51.6,True,wikidata,True,False,71.0,0,,,,,,41.7850394,-87.7644839
+168,Valley Forge Park,park,Clearing,51.6,True,wikidata,True,False,71.0,0,,,,,,41.7842726,-87.7977162
+169,Arcade Park,park,Pullman,51.6,True,wikidata,True,False,75.7,0,,,,,,41.6914596,-87.6088316
+170,Gately Park,park,Pullman,51.6,True,wikidata,True,False,75.7,0,,,,,,41.708965,-87.6040605
+171,Pullman Park,park,Pullman,51.6,True,wikidata,True,False,75.7,0,,,,,,41.6922797,-87.609583
+172,Austin-Foster Park,park,Jefferson Park,51.5,True,wikidata,True,False,77.0,0,,,,,,41.9765828,-87.7788791
+173,Roberts Square Park,park,Jefferson Park,51.5,True,wikidata,True,False,77.0,0,,,,,,41.9720178,-87.7589038
+174,Indian Road Park,park,Norwood Park,51.5,True,wikidata,True,False,81.0,0,,,,,,41.9933677,-87.7784659
+175,Mulberry Point Park,park,Norwood Park,51.5,True,wikidata,True,False,81.0,0,,,,,,41.9881555,-87.8026818
+176,Myrtle Grove,park,Norwood Park,51.5,True,wikidata,True,False,81.0,0,,,,,,41.9928111,-87.8047966
+177,Norwood Circle Park,park,Norwood Park,51.5,True,wikidata,True,False,81.0,0,,,,,,41.9891477,-87.8048347
+178,Oriole Park,park,Norwood Park,51.5,True,wikidata,True,False,81.0,0,,,,,,41.9795101,-87.8155929
+179,Pleasant Point Park,park,Norwood Park,51.5,True,wikidata,True,False,81.0,0,,,,,,41.9981723,-87.7978014
+180,Rosedale Park,park,Norwood Park,51.5,True,wikidata,True,False,81.0,0,,,,,,41.9890603,-87.7857977
+181,Pietrowski Park,park,East Side,51.4,True,wikidata,True,False,83.7,0,,,,,,41.7198608,-87.5380514
+182,Rowan Park,park,East Side,51.4,True,wikidata,True,False,83.7,0,,,,,,41.6857918,-87.5382534
+183,Wolfe Park,park,East Side,51.4,True,wikidata,True,False,83.7,0,,,,,,41.6982359,-87.5431708
+184,Western Park,park,West Town,51.4,True,wikidata,True,True,524.7,0,,,,,,41.8980055,-87.6865674
+185,Fellger Park,park,North Center,51.3,True,wikidata,True,False,91.7,0,,,,,,41.9398292,-87.6789321
+186,Filbert Park,park,North Center,51.3,True,wikidata,True,False,91.7,0,,,,,,41.9535164,-87.6750462
+187,Hamlin Park,park,North Center,51.3,True,wikidata,True,False,91.7,0,,,,,,41.9368422,-87.6795028
+188,Revere Park,park,North Center,51.3,True,wikidata,True,False,91.7,0,,,,,,41.9530521,-87.6920731
+189,Carver Park,park,Riverdale,51.3,True,wikidata,True,False,92.7,0,,,,,,41.6539946,-87.598765
+190,Golden Gate Park,park,Riverdale,51.3,True,wikidata,True,False,92.7,0,,,,,,41.657918,-87.6115303
+191,Avalon Park,park,Avalon Park,51.2,True,wikidata,True,False,95.7,0,,,,,,41.7422666,-87.5953353
+192,Hermosa Park,park,Hermosa,50.9,True,wikidata,True,False,112.0,0,,,,,,41.9220691,-87.740154
+193,Kelvyn Park,park,Hermosa,50.9,True,wikidata,True,False,112.0,0,,,,,,41.9296222,-87.7379608
+194,Dougherty Park,park,Calumet Heights,50.8,True,wikidata,True,False,118.0,0,,,,,,41.7251574,-87.5626204
+195,Jesse Owens Park,park,Calumet Heights,50.8,True,wikidata,True,False,118.0,0,,,,,,41.7352488,-87.574461
+196,Hiawatha Park,park,Dunning,50.8,True,wikidata,True,False,120.7,0,,,,,,41.944035,-87.8265283
+197,Merrimac Park,park,Dunning,50.8,True,wikidata,True,False,120.7,0,,,,,,41.952008,-87.785263
+198,Shabbona Park,park,Dunning,50.8,True,wikidata,True,False,120.7,0,,,,,,41.9426478,-87.8001645
+199,Park Number 528,park,West Lawn,50.6,True,wikidata,True,False,130.0,0,,,,,,41.7773302,-87.7361399
+200,West Lawn Park,park,West Lawn,50.6,True,wikidata,True,False,130.0,0,,,,,,41.7731344,-87.7286935
+201,Bosley Park,park,Bridgeport,50.6,True,wikidata,True,False,130.7,0,,,,,,41.839031,-87.6536806
+202,Donovan Park,park,Bridgeport,50.6,True,wikidata,True,False,130.7,0,,,,,,41.8281131,-87.6484621
+203,Josephine Bradley Park,park,South Deering,50.5,True,wikidata,True,False,140.0,0,,,,,,41.7181023,-87.5637479
+204,Luella Park,park,South Deering,50.5,True,wikidata,True,False,140.0,0,,,,,,41.712737,-87.5675959
+205,Merrill Park,park,South Deering,50.5,True,wikidata,True,False,140.0,0,,,,,,41.7195833,-87.572231
+206,Veterans Memorial Park,park,South Deering,50.5,True,wikidata,True,False,140.0,0,,,,,,41.7181799,-87.5558502
+207,Ada Park,park,Morgan Park,50.4,True,wikidata,True,False,141.3,0,,,,,,41.6884615,-87.6544138
+208,Blackwelder Park,park,Morgan Park,50.4,True,wikidata,True,False,141.3,0,,,,,,41.6833539,-87.6708266
+209,Bohn Park,park,Morgan Park,50.4,True,wikidata,True,False,141.3,0,,,,,,41.6926572,-87.6711545
+210,Crescent Park,park,Morgan Park,50.4,True,wikidata,True,False,141.3,0,,,,,,41.6972806,-87.6775813
+211,Kennedy Park,park,Morgan Park,50.4,True,wikidata,True,False,141.3,0,,,,,,41.6872127,-87.6834788
+212,Lamb Park,park,Morgan Park,50.4,True,wikidata,True,False,141.3,0,,,,,,41.6963624,-87.6574819
+213,Prospect Gardens Park,park,Morgan Park,50.4,True,wikidata,True,False,141.3,0,,,,,,41.6940381,-87.6688183
+214,Algonquin Park,park,Avondale,50.3,True,wikidata,True,False,152.7,0,,,,,,41.9352017,-87.6949125
+215,Brands Park,park,Avondale,50.3,True,wikidata,True,False,152.7,0,,,,,,41.941183,-87.6997906
+216,Elston Park,park,Avondale,50.3,True,wikidata,True,False,152.7,0,,,,,,41.9444317,-87.7061991
+217,Grape Park,park,Avondale,50.3,True,wikidata,True,False,152.7,0,,,,,,41.9335279,-87.699252
+218,Parkview Park,park,Avondale,50.3,True,wikidata,True,False,152.7,0,,,,,,41.940583,-87.7232047
+219,Sacramento Park,park,Avondale,50.3,True,wikidata,True,False,152.7,0,,,,,,41.9458009,-87.7032456
+220,Jessie 'Ma' Houston Park,park,Kenwood,50.2,True,wikidata,True,False,153.3,0,,,,,,41.8036147,-87.6053306
+221,Bogan Park,park,Ashburn,50.1,True,wikidata,True,False,161.0,0,,,,,,41.7468094,-87.7205614
+222,Dooley Park,park,Ashburn,50.1,True,wikidata,True,False,161.0,0,,,,,,41.7538141,-87.7078591
+223,Durkin Park,park,Ashburn,50.1,True,wikidata,True,False,161.0,0,,,,,,41.7393327,-87.7276471
+224,Hayes Park,park,Ashburn,50.1,True,wikidata,True,False,161.0,0,,,,,,41.7406232,-87.6968698
+225,Lee Park,park,Ashburn,50.1,True,wikidata,True,False,161.0,0,,,,,,41.735267,-87.714466
+226,Rainey Park,park,Ashburn,50.1,True,wikidata,True,False,161.0,0,,,,,,41.7503451,-87.7286495
+227,Scottsdale Park,park,Ashburn,50.1,True,wikidata,True,False,161.0,0,,,,,,41.741627,-87.7356805
+228,Gross Park,park,Lincoln Square,50.1,True,wikidata,True,False,161.3,0,,,,,,41.9691051,-87.6966734
+229,Jacob Park,park,Lincoln Square,50.1,True,wikidata,True,False,161.3,0,,,,,,41.966561,-87.6981105
+230,River Park,park,Lincoln Square,50.1,True,wikidata,True,False,161.3,0,,,,,,41.9739508,-87.7037264
+231,Sunken Gardens Park,park,Lincoln Square,50.1,True,wikidata,True,False,161.3,0,,,,,,41.9633281,-87.695059
+232,Vogle Park,park,Lincoln Square,50.1,True,wikidata,True,False,161.3,0,,,,,,41.9690018,-87.6818754
+233,Winnemac Park,park,Lincoln Square,50.1,True,wikidata,True,False,161.3,0,,,,,,41.9741627,-87.6817463
+234,Normandy Park,park,Garfield Ridge,49.9,True,wikidata,True,False,171.7,0,,,,,,41.7983659,-87.7886993
+235,Stars & Stripes Park,park,Garfield Ridge,49.9,True,wikidata,True,False,171.7,0,,,,,,41.7991449,-87.7976521
+236,Vittum Park,park,Garfield Ridge,49.9,True,wikidata,True,False,171.7,0,,,,,,41.8029919,-87.7485389
+237,Wentworth Park,park,Garfield Ridge,49.9,True,wikidata,True,False,171.7,0,,,,,,41.7883878,-87.7804402
+238,Senka Park,park,Gage Park,49.9,True,wikidata,True,False,172.0,0,,,,,,41.7915284,-87.7120314
+239,Buffalo Park,park,Albany Park,49.9,True,wikidata,True,False,172.7,0,,,,,,41.9633096,-87.6982483
+240,Gompers Park,park,Albany Park,49.9,True,wikidata,True,False,172.7,0,,,,,,41.975261,-87.7332078
+241,Jensen Park,park,Albany Park,49.9,True,wikidata,True,False,172.7,0,,,,,,41.9655713,-87.7210899
+242,North Mayfair Park,park,Albany Park,49.9,True,wikidata,True,False,172.7,0,,,,,,41.9732715,-87.7421848
+243,Ronan (George) Park,park,Albany Park,49.9,True,wikidata,True,False,172.7,0,,,,,,41.970348,-87.7027409
+244,Spikings Farm Park,park,Albany Park,49.9,True,wikidata,True,False,172.7,0,,,,,,41.9667982,-87.7283387
+245,Jane Addams Hull-House Museum,museum,Near West Side,49.6,True,wikidata,True,False,745.3,1,Holiday Inn & Suites Chicago-downtown By IHG,138.0,cached,2026-12-02T01:30:38.882860+00:00,,41.8716506,-87.647398
+246,Goldberg (Louis) Park,park,Rogers Park,49.3,True,wikidata,True,False,322.3,1,Hampton Inn Chicago North-Loyola Station,127.0,cached,2026-12-02T01:32:20.837322+00:00,,42.0106684,-87.6656931
+247,Hartigan Beach Park,park,Rogers Park,49.3,True,wikidata,True,False,322.3,1,Hampton Inn Chicago North-Loyola Station,127.0,cached,2026-12-02T01:32:20.837322+00:00,,42.002605,-87.6572391
+248,Lazarus Park,park,Rogers Park,49.3,True,wikidata,True,False,322.3,1,Hampton Inn Chicago North-Loyola Station,127.0,cached,2026-12-02T01:32:20.837322+00:00,,42.0042206,-87.6632005
+249,Loyola Park,park,Rogers Park,49.3,True,wikidata,True,False,322.3,1,Hampton Inn Chicago North-Loyola Station,127.0,cached,2026-12-02T01:32:20.837322+00:00,,42.0094858,-87.6593338
+250,Schreiber Park,park,Rogers Park,49.3,True,wikidata,True,False,322.3,1,Hampton Inn Chicago North-Loyola Station,127.0,cached,2026-12-02T01:32:20.837322+00:00,,41.9992216,-87.6698667
+251,Athletic Field Park,park,Irving Park,49.3,True,wikidata,True,False,206.0,0,,,,,,41.9474437,-87.7170268
+252,Gertrud Kolmar Park,park,Irving Park,49.3,True,wikidata,True,False,206.0,0,,,,,,41.9566431,-87.7414784
+253,Horner Park,park,Irving Park,49.3,True,wikidata,True,False,206.0,0,,,,,,41.9576545,-87.6964701
+254,Kilbourn Park,park,Irving Park,49.3,True,wikidata,True,False,206.0,0,,,,,,41.944387,-87.7384778
+255,Mayfair Park,park,Irving Park,49.3,True,wikidata,True,False,206.0,0,,,,,,41.9631584,-87.7419894
+256,Harrison Park,park,Lower West Side,49.3,True,wikidata,True,False,208.3,0,,,,,,41.8567858,-87.673507
+257,Brainerd Park,park,Washington Heights,48.9,True,wikidata,True,False,232.7,0,,,,,,41.7277159,-87.6543172
+258,Euclid Park,park,Washington Heights,48.9,True,wikidata,True,False,232.7,0,,,,,,41.7165482,-87.6376408
+259,Fernwood Parkway Park,park,Washington Heights,48.9,True,wikidata,True,False,232.7,0,,,,,,41.7142827,-87.6335737
+260,Jackie Robinson Park,park,Washington Heights,48.9,True,wikidata,True,False,232.7,0,,,,,,41.7007523,-87.6478121
+261,Oakdale Park,park,Washington Heights,48.9,True,wikidata,True,False,232.7,0,,,,,,41.7203085,-87.64867
+262,Robichaux Park,park,Washington Heights,48.9,True,wikidata,True,False,232.7,0,,,,,,41.7265779,-87.6343257
+263,Wallace Park,park,Washington Heights,48.9,True,wikidata,True,False,232.7,0,,,,,,41.7265414,-87.6388424
+264,Dickinson Park,park,Portage Park,48.8,True,wikidata,True,False,236.3,0,,,,,,41.9557714,-87.7518216
+265,Dunham Park,park,Portage Park,48.8,True,wikidata,True,False,236.3,0,,,,,,41.9658236,-87.7843754
+266,Seneca Park,park,Near North Side,48.6,True,wikidata,True,False,833.0,22,Fairfield by Marriott Inn & Suites Chicago Downtown/Magnificent Mile,104.0,cached,2026-12-02T01:31:10.333780+00:00,,41.8972013,-87.6223428
+267,Lake Shore Park,park,Near North Side,48.6,True,wikidata,True,False,833.0,19,Fairfield by Marriott Inn & Suites Chicago Downtown/Magnificent Mile,104.0,cached,2026-12-02T01:31:10.333780+00:00,,41.8972399,-87.6195125
+268,Goudy Square Park,park,Near North Side,48.6,True,wikidata,True,False,833.0,5,Millennium Hotel Knickerbocker Chicago,120.0,cached,2026-12-02T01:30:34.223705+00:00,,41.90558,-87.6268534
+269,Andersonville Park,park,Edgewater,48.6,True,wikidata,True,False,251.0,0,,,,,,41.9771393,-87.6692716
+270,Bromann Park,park,Edgewater,48.6,True,wikidata,True,False,251.0,0,,,,,,41.9801648,-87.6603956
+271,Lane Beach Park,park,Edgewater,48.6,True,wikidata,True,False,251.0,0,,,,,,41.9898496,-87.654735
+272,Mellin Park,park,Edgewater,48.6,True,wikidata,True,False,251.0,0,,,,,,41.9832234,-87.669469
+273,Senn Park,park,Edgewater,48.6,True,wikidata,True,False,251.0,0,,,,,,41.9895225,-87.6686348
+274,Adams Park,park,Lincoln Park,48.3,True,wikidata,True,False,269.0,0,,,,,,41.9168105,-87.6550816
+275,Clybourn Park,park,Lincoln Park,48.3,True,wikidata,True,False,269.0,0,,,,,,41.9132199,-87.6523116
+276,Jonquil Park,park,Lincoln Park,48.3,True,wikidata,True,False,269.0,0,,,,,,41.9285407,-87.6547006
+277,Park West Park,park,Lincoln Park,48.3,True,wikidata,True,False,269.0,0,,,,,,41.9288486,-87.6480861
+278,Schaefer Park,park,Lincoln Park,48.3,True,wikidata,True,False,269.0,0,,,,,,41.925736,-87.6690804
+279,Wrightwood Park,park,Lincoln Park,48.3,True,wikidata,True,False,269.0,0,,,,,,41.9282347,-87.6670247
+280,Altgeld Park,park,East Garfield Park,48.1,True,wikidata,True,False,279.3,0,,,,,,41.8743842,-87.6926113
+281,Gladys Park,park,East Garfield Park,48.1,True,wikidata,True,False,279.3,0,,,,,,41.8760149,-87.7087739
+282,Horan Park,park,East Garfield Park,48.1,True,wikidata,True,False,279.3,0,,,,,,41.875436,-87.7035232
+283,Back of the Yards Park,park,New City,48.0,True,wikidata,True,False,284.7,0,,,,,,41.8043781,-87.6582353
+284,Lowe Park,park,New City,48.0,True,wikidata,True,False,284.7,0,,,,,,41.7989412,-87.6410207
+285,Micek Park,park,New City,48.0,True,wikidata,True,False,284.7,0,,,,,,41.7972963,-87.6780305
+286,Taylor-Lauridsen Park,park,New City,48.0,True,wikidata,True,False,284.7,0,,,,,,41.8182819,-87.6430912
+287,Wagner Park,park,New City,48.0,True,wikidata,True,False,284.7,0,,,,,,41.8017842,-87.6497988
+288,Edward H. White Park,park,West Pullman,47.8,True,wikidata,True,False,294.3,0,,,,,,41.673215,-87.649923
+289,Kensington Park,park,West Pullman,47.8,True,wikidata,True,False,294.3,0,,,,,,41.6795032,-87.6151259
+290,Morgan Field Park,park,West Pullman,47.8,True,wikidata,True,False,294.3,0,,,,,,41.6819275,-87.6475218
+291,West Pullman Park,park,West Pullman,47.8,True,wikidata,True,False,294.3,0,,,,,,41.6697309,-87.6317016
+292,Washtenaw Park,park,South Lawndale,47.6,True,wikidata,True,False,305.0,0,,,,,,41.8458524,-87.6921818
+293,Skinner Park,park,Near West Side,47.6,True,wikidata,True,True,745.3,0,,,,,,41.8796169,-87.6617247
+294,Mason Park,park,West Garfield Park,47.6,True,wikidata,True,False,310.0,0,,,,,,41.8839867,-87.7285153
+295,Tilton Park,park,West Garfield Park,47.6,True,wikidata,True,False,310.0,0,,,,,,41.8855669,-87.7351344
+296,Broncho Billy Playlot Park,park,Uptown,47.5,True,wikidata,True,False,310.3,0,,,,,,41.9627768,-87.6605964
+297,Buttercup Park,park,Uptown,47.5,True,wikidata,True,False,310.3,0,,,,,,41.9720485,-87.6544823
+298,Gooseberry Park,park,Uptown,47.5,True,wikidata,True,False,310.3,0,,,,,,41.966729,-87.6630023
+299,Hickory Park,park,Uptown,47.5,True,wikidata,True,False,310.3,0,,,,,,41.970173,-87.6580455
+300,Chippewa Park,park,West Ridge,47.5,True,wikidata,True,False,312.3,0,,,,,,42.0040179,-87.7051973
+301,Emmerson Park,park,West Ridge,47.5,True,wikidata,True,False,312.3,0,,,,,,41.9945778,-87.6769744
+302,Green Briar Park,park,West Ridge,47.5,True,wikidata,True,False,312.3,0,,,,,,41.9913632,-87.6963868
+303,Lerner Park,park,West Ridge,47.5,True,wikidata,True,False,312.3,0,,,,,,42.0074543,-87.7057286
+304,Lunt Park,park,West Ridge,47.5,True,wikidata,True,False,312.3,0,,,,,,42.0083984,-87.6875235
+305,Mather Park,park,West Ridge,47.5,True,wikidata,True,False,312.3,0,,,,,,41.9894622,-87.7012052
+306,Rogers Park,park,West Ridge,47.5,True,wikidata,True,False,312.3,0,,,,,,42.0140946,-87.6949368
+307,Warren Park,park,West Ridge,47.5,True,wikidata,True,False,312.3,0,,,,,,42.0025866,-87.6850919
+308,Dubkin Park,park,Rogers Park,47.3,True,wikidata,True,False,322.3,0,,,,,,42.0173639,-87.6707047
+309,Fargo Beach Park,park,Rogers Park,47.3,True,wikidata,True,False,322.3,0,,,,,,42.0170758,-87.6632454
+310,Howard Beach Park,park,Rogers Park,47.3,True,wikidata,True,False,322.3,0,,,,,,42.0188781,-87.6639589
+311,Juneway Terrace Beach Park,park,Rogers Park,47.3,True,wikidata,True,False,322.3,0,,,,,,42.0224357,-87.6652347
+312,Langdon Park,park,Rogers Park,47.3,True,wikidata,True,False,322.3,0,,,,,,42.0019152,-87.6748154
+313,Leone Beach Park,park,Rogers Park,47.3,True,wikidata,True,False,322.3,0,,,,,,42.0131132,-87.6624488
+314,Marion Mahony Griffin Beach Park,park,Rogers Park,47.3,True,wikidata,True,False,322.3,0,,,,,,42.0158873,-87.6627137
+315,Matanky Park,park,Rogers Park,47.3,True,wikidata,True,False,322.3,0,,,,,,42.0074064,-87.6807807
+316,Paschen Park,park,Rogers Park,47.3,True,wikidata,True,False,322.3,0,,,,,,42.0092183,-87.6796662
+317,Rogers Beach Park,park,Rogers Park,47.3,True,wikidata,True,False,322.3,0,,,,,,42.021281,-87.664588
+318,Touhy Park,park,Rogers Park,47.3,True,wikidata,True,False,322.3,0,,,,,,42.0148901,-87.673737
+319,Bessemer (Henry) Park,park,South Chicago,47.3,True,wikidata,True,False,324.3,0,,,,,,41.7318565,-87.557749
+320,Russell Square Park,park,South Chicago,47.3,True,wikidata,True,False,324.3,0,,,,,,41.7433671,-87.5490985
+321,Aiello Park,park,Belmont Cragin,47.0,True,wikidata,True,False,342.3,0,,,,,,41.9190598,-87.7764272
+322,Blackhawk Park,park,Belmont Cragin,47.0,True,wikidata,True,False,342.3,0,,,,,,41.9230233,-87.7524081
+323,Cragin Park,park,Belmont Cragin,47.0,True,wikidata,True,False,342.3,0,,,,,,41.9282161,-87.7578215
+324,Erhler Park,park,Logan Square,46.9,True,wikidata,True,False,348.0,0,,,,,,41.9163333,-87.6837183
+325,Haas Park,park,Logan Square,46.9,True,wikidata,True,False,348.0,0,,,,,,41.9251629,-87.6959759
+326,Holstein Park,park,Logan Square,46.9,True,wikidata,True,False,348.0,0,,,,,,41.9216572,-87.6850993
+327,Lucy Flower Park,park,Logan Square,46.9,True,wikidata,True,False,348.0,0,,,,,,41.9150811,-87.691931
+328,Maple Park,park,Logan Square,46.9,True,wikidata,True,False,348.0,0,,,,,,41.9187752,-87.7099211
+329,Monticello Park,park,Logan Square,46.9,True,wikidata,True,False,348.0,0,,,,,,41.9142073,-87.7182451
+330,Mozart Park,park,Logan Square,46.9,True,wikidata,True,False,348.0,0,,,,,,41.918136,-87.7238109
+331,Unity Park,park,Logan Square,46.9,True,wikidata,True,False,348.0,0,,,,,,41.9299561,-87.7125946
+332,Montgomery Park,park,Chicago Lawn,46.7,True,wikidata,True,False,358.7,0,,,,,,41.7734887,-87.6892577
+333,Oakley Park,park,Chicago Lawn,46.7,True,wikidata,True,False,358.7,0,,,,,,41.7763674,-87.6806462
+334,Tarkington Park,park,Chicago Lawn,46.7,True,wikidata,True,False,358.7,0,,,,,,41.7650123,-87.7069044
+335,Hermitage Park,park,West Englewood,46.7,True,wikidata,True,False,360.7,0,,,,,,41.7872155,-87.6680526
+336,Lindblom Park,park,West Englewood,46.7,True,wikidata,True,False,360.7,0,,,,,,41.7843323,-87.675022
+337,Murray Park,park,West Englewood,46.7,True,wikidata,True,False,360.7,0,,,,,,41.7603266,-87.6679492
+338,Ogden Park,park,West Englewood,46.7,True,wikidata,True,False,360.7,0,,,,,,41.7750354,-87.656829
+339,Lily Gardens Park,park,Englewood,46.4,True,wikidata,True,False,375.0,0,,,,,,41.763453,-87.6397707
+340,Moran Park,park,Englewood,46.4,True,wikidata,True,False,375.0,0,,,,,,41.7896276,-87.6544063
+341,Sherwood Park,park,Englewood,46.4,True,wikidata,True,False,375.0,0,,,,,,41.7900706,-87.6341003
+342,Evergreen Park,park,Lake View,46.0,True,wikidata,True,False,400.0,0,,,,,,41.9397677,-87.6456817
+343,Gill Park,park,Lake View,46.0,True,wikidata,True,False,400.0,0,,,,,,41.9521924,-87.6504129
+344,Juniper Park,park,Lake View,46.0,True,wikidata,True,False,400.0,0,,,,,,41.9486261,-87.6668261
+345,Sheil Park,park,Lake View,46.0,True,wikidata,True,False,400.0,0,,,,,,41.9456725,-87.6636137
+346,Weisman Park,park,Lake View,46.0,True,wikidata,True,False,400.0,0,,,,,,41.9351493,-87.6518398
+347,Wieboldt Park,park,Lake View,46.0,True,wikidata,True,False,400.0,0,,,,,,41.9366426,-87.6729267
+348,Abbott Park,park,Roseland,45.4,True,wikidata,True,False,437.0,0,,,,,,41.71902,-87.6220942
+349,Block Park,park,Roseland,45.4,True,wikidata,True,False,437.0,0,,,,,,41.706145,-87.6324238
+350,Fernwood Park,park,Roseland,45.4,True,wikidata,True,False,437.0,0,,,,,,41.7039843,-87.6391023
+351,Wendell Smith Park,park,Roseland,45.4,True,wikidata,True,False,437.0,0,,,,,,41.7139621,-87.6320549
+352,Adams Park,park,Greater Grand Crossing,44.9,True,wikidata,True,False,467.3,0,,,,,,41.7572237,-87.5986853
+353,Auburn Park,park,Greater Grand Crossing,44.9,True,wikidata,True,False,467.3,0,,,,,,41.7525842,-87.6365925
+354,Hoard Park,park,Greater Grand Crossing,44.9,True,wikidata,True,False,467.3,0,,,,,,41.7637194,-87.5984866
+355,Memorial Park,park,Greater Grand Crossing,44.9,True,wikidata,True,False,467.3,0,,,,,,41.7611062,-87.6293625
+356,Meyering Park,park,Greater Grand Crossing,44.9,True,wikidata,True,False,467.3,0,,,,,,41.7645114,-87.6160419
+357,Augusta Park,park,Humboldt Park,44.8,True,wikidata,True,False,469.0,0,,,,,,41.8985507,-87.737826
+358,Beilfuss Park,park,Humboldt Park,44.8,True,wikidata,True,False,469.0,0,,,,,,41.912442,-87.723305
+359,Frederick Harding Park,park,Humboldt Park,44.8,True,wikidata,True,False,469.0,0,,,,,,41.9024263,-87.7247665
+360,Grand Park,park,Humboldt Park,44.8,True,wikidata,True,False,469.0,0,,,,,,41.9012745,-87.7149481
+361,Greenebaum Park,park,Humboldt Park,44.8,True,wikidata,True,False,469.0,0,,,,,,41.9124911,-87.7339566
+362,Kells Park,park,Humboldt Park,44.8,True,wikidata,True,False,469.0,0,,,,,,41.8950557,-87.7071551
+363,Keystone Park,park,Humboldt Park,44.8,True,wikidata,True,False,469.0,0,,,,,,41.9115187,-87.7272524
+364,Linden Park,park,Humboldt Park,44.8,True,wikidata,True,False,469.0,0,,,,,,41.9019603,-87.7259215
+365,Ohio and Harding Park,park,Humboldt Park,44.8,True,wikidata,True,False,469.0,0,,,,,,41.8920213,-87.7244147
+366,Orr Park,park,Humboldt Park,44.8,True,wikidata,True,False,469.0,0,,,,,,41.8943321,-87.7279155
+367,Park No. 414,park,Humboldt Park,44.8,True,wikidata,True,False,469.0,0,,,,,,41.9028164,-87.7341125
+368,Simons Park,park,Humboldt Park,44.8,True,wikidata,True,False,469.0,0,,,,,,41.9113958,-87.71541
+369,Nat King Cole Park,park,Chatham,44.8,True,wikidata,True,False,472.3,0,,,,,,41.7392367,-87.6154197
+370,Sidney Brown Memorial Park,park,Chatham,44.8,True,wikidata,True,False,472.3,0,,,,,,41.7387942,-87.6082588
+371,Tuley Park,park,Chatham,44.8,True,wikidata,True,False,472.3,0,,,,,,41.7301346,-87.6119168
+372,Madison Park,park,Kenwood,44.7,True,wikidata,False,False,153.3,1,Sophy-Hyde Park,202.0,cached,2026-12-02T01:32:07.703493+00:00,,41.8030744,-87.594307
+373,O'Malley Quadrangle,park,Mount Greenwood,44.7,True,wikidata,False,False,38.3,0,,,,,,41.7075021,-87.7131305
+374,Franklin Park,park,North Lawndale,44.5,True,wikidata,True,False,485.7,0,,,,,,41.8614743,-87.7323776
+375,Museum of Illusions,museum,Loop,44.4,False,none,True,True,639.3,24,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8830605,-87.626843
+376,Butler Field,park,Loop,44.4,True,wikidata,False,False,639.3,15,Hampton Inn Chicago Downtown/N Loop/Michigan Ave,101.0,cached,2026-12-02T01:31:01.327226+00:00,,41.8796294,-87.6191004
+377,Chicago Board of Trade Building Museum,museum,Loop,44.4,False,none,True,True,639.3,14,Cambria Hotel Chicago Loop - Theatre District,103.0,cached,2026-12-02T01:31:26.284099+00:00,,41.8779887,-87.6320684
+378,Vanderpoel Art Museum,museum,Beverly,44.2,False,none,True,True,66.0,0,,,,,,41.7187453,-87.6678158
+379,Dawes Park,park,Auburn Gresham,44.2,True,wikidata,True,False,505.3,0,,,,,,41.7463639,-87.6754787
+380,"Dr. Martin Luther King, Jr. Park",park,Auburn Gresham,44.2,True,wikidata,True,False,505.3,0,,,,,,41.7551019,-87.6551114
+381,Foster Park,park,Auburn Gresham,44.2,True,wikidata,True,False,505.3,0,,,,,,41.7412946,-87.6599842
+382,Marshfield Park,park,Auburn Gresham,44.2,True,wikidata,True,False,505.3,0,,,,,,41.7354592,-87.6648832
+383,O'Hallaren Park,park,Auburn Gresham,44.2,True,wikidata,True,False,505.3,0,,,,,,41.7420845,-87.6693087
+384,Bickerdike Square Park,park,West Town,43.9,True,wikidata,True,False,524.7,0,,,,,,41.8922949,-87.6647373
+385,Commercial Club Park,park,West Town,43.9,True,wikidata,True,False,524.7,0,,,,,,41.8966339,-87.673643
+386,Dean Playground,park,West Town,43.9,True,wikidata,True,False,524.7,0,,,,,,41.906912,-87.6708736
+387,Eckhart Park,park,West Town,43.9,True,wikidata,True,False,524.7,0,,,,,,41.897099,-87.6611927
+388,Maplewood Park,park,West Town,43.9,True,wikidata,True,False,524.7,0,,,,,,41.9114406,-87.6912726
+389,Park 399,park,West Town,43.9,True,wikidata,True,False,524.7,0,,,,,,41.9072896,-87.6887235
+390,Smith Park,park,West Town,43.9,True,wikidata,True,False,524.7,0,,,,,,41.8926594,-87.6904468
+391,Superior Park,park,West Town,43.9,True,wikidata,True,False,524.7,0,,,,,,41.8946904,-87.6797536
+392,Walsh Park,park,West Town,43.9,True,wikidata,True,False,524.7,0,,,,,,41.9136844,-87.6684522
+393,Chicago Maritime Museum,museum,Bridgeport,43.1,False,none,True,True,130.7,0,,,,,,41.8315361,-87.6566736
+394,Nelson Park,park,Avondale,42.8,True,wikidata,False,False,152.7,0,,,,,,41.9371213,-87.7020511
+395,Stehman School Playground,park,Avondale,42.8,True,wikidata,False,False,152.7,0,,,,,,41.9342764,-87.7084937
+396,Edward Kelly Park,park,Brighton Park,42.6,True,wikidata,False,False,159.3,0,,,,,,41.8186266,-87.6928449
+397,Centennial Wheel,attraction,Near North Side,42.6,True,wikidata,False,False,833.0,2,The Wade,115.0,cached,2026-12-02T01:31:53.652276+00:00,,41.8917017,-87.607475
+398,Durso Park,park,Near North Side,42.6,True,wikidata,True,False,833.0,2,The Chicago Hotel Collection River North,107.0,cached,2026-12-02T01:32:34.440621+00:00,,41.898232,-87.6396142
+399,Fire Museum of Greater Chicago,museum,Gage Park,42.4,False,none,True,True,172.0,0,,,,,,41.7987005,-87.6845337
+400,Ravenswood Manor Park,park,Albany Park,42.4,True,wikidata,False,False,172.7,0,,,,,,41.9656483,-87.700596
+401,Drexel Square,park,Hyde Park,42.4,True,wikidata,False,False,175.3,0,,,,,,41.801992,-87.605081
+402,Groveland Park,park,Douglas,41.7,True,wikidata,False,False,215.0,0,,,,,,41.8336575,-87.6102408
+403,Lake Meadows Park,park,Douglas,41.7,True,wikidata,False,False,215.0,0,,,,,,41.8375342,-87.6118958
+404,Hodes Park,park,South Shore,41.2,True,wikidata,True,False,679.3,0,,,,,,41.7621266,-87.5854526
+405,Rainbow Beach Park,park,South Shore,41.2,True,wikidata,True,False,679.3,0,,,,,,41.7567829,-87.5494417
+406,Rosenblum Park,park,South Shore,41.2,True,wikidata,True,False,679.3,0,,,,,,41.7579394,-87.5791412
+407,Woodhull Park,park,South Shore,41.2,True,wikidata,True,False,679.3,0,,,,,,41.7618484,-87.5842986
+408,Museum of Ice Cream,attraction,Near North Side,41.1,False,none,True,True,833.0,30,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8903401,-87.6228616
+409,Flyover,attraction,Near North Side,41.1,False,none,True,True,833.0,5,Swissôtel Chicago,110.0,cached,2026-12-02T01:28:33.848032+00:00,,41.8919035,-87.6090681
+410,Kiwanis Field,park,West Pullman,40.3,True,wikidata,False,False,294.3,0,,,,,,41.6674806,-87.6236931
+411,Arrigo (Victor) Park,park,Near West Side,40.1,True,wikidata,True,False,745.3,0,,,,,,41.8716954,-87.659877
+412,Claremont Park,park,Near West Side,40.1,True,wikidata,True,False,745.3,0,,,,,,41.8732573,-87.6854139
+413,Park No. 489,park,Near West Side,40.1,True,wikidata,True,False,745.3,0,,,,,,41.878941,-87.6872059
+414,Sheridan Park,park,Near West Side,40.1,True,wikidata,True,False,745.3,0,,,,,,41.8708385,-87.6548101
+415,Touhy-Herbert Park,park,Near West Side,40.1,True,wikidata,True,False,745.3,0,,,,,,41.8793431,-87.6793645
+416,Korczak Park,park,West Ridge,40.0,True,wikidata,False,False,312.3,0,,,,,,41.9939349,-87.6888948
+417,Eckersall Park,park,South Chicago,39.8,True,wikidata,False,False,324.3,0,,,,,,41.7457274,-87.5649296
+418,Busy Beaver Button Museum,museum,Logan Square,39.4,False,none,True,True,348.0,0,,,,,,41.9171899,-87.7122707
+419,Logan Square,park,Logan Square,39.4,True,wikidata,False,False,348.0,0,,,,,,41.9284397,-87.7067713
+420,Palmer Square Park,park,Logan Square,39.4,True,wikidata,False,False,348.0,0,,,,,,41.9210891,-87.7046305
+421,South Asia Institute,gallery,Near South Side,38.6,False,none,True,True,189.0,2,SpringHill Suites by Marriott Chicago Chinatown,128.0,cached,2026-12-02T01:31:35.200521+00:00,,41.8558929,-87.623635
+422,Stanton Park,park,Near North Side,38.6,True,wikidata,True,False,833.0,0,,,,,,41.9057057,-87.6453911
+423,Clark Park,park,Austin,37.5,True,wikidata,True,False,897.0,0,,,,,,41.8764248,-87.741096
+424,Cottonwood Park,park,Austin,37.5,True,wikidata,True,False,897.0,0,,,,,,41.8834217,-87.7525462
+425,De George Park,park,Austin,37.5,True,wikidata,True,False,897.0,0,,,,,,41.9111453,-87.7494943
+426,Galewood Park,park,Austin,37.5,True,wikidata,True,False,897.0,0,,,,,,41.9123298,-87.7686637
+427,Henry Austin Park,park,Austin,37.5,True,wikidata,True,False,897.0,0,,,,,,41.8877164,-87.7712849
+428,Hubbard Park,park,Austin,37.5,True,wikidata,True,False,897.0,0,,,,,,41.8889066,-87.7500625
+429,LaFollette Park,park,Austin,37.5,True,wikidata,True,False,897.0,0,,,,,,41.9049946,-87.753389
+430,Levin Park,park,Austin,37.5,True,wikidata,True,False,897.0,0,,,,,,41.8882977,-87.7618564
+431,Maragaret Davis Park,park,Austin,37.5,True,wikidata,True,False,897.0,0,,,,,,41.9019206,-87.7621818
+432,Moore Park,park,Austin,37.5,True,wikidata,True,False,897.0,0,,,,,,41.8780577,-87.7524021
+433,Ohio Park,park,Austin,37.5,True,wikidata,True,False,897.0,0,,,,,,41.891661,-87.7443627
+434,Rutherford Sayre Park,park,Austin,37.5,True,wikidata,True,False,897.0,0,,,,,,41.9198028,-87.7969696
+435,Sweet Clover Park,park,Austin,37.5,True,wikidata,True,False,897.0,0,,,,,,41.8928568,-87.7546473
+436,Garfield Square,park,Humboldt Park,37.3,True,wikidata,False,False,469.0,0,,,,,,41.8897892,-87.716846
+437,Kedvale Park,park,Humboldt Park,37.3,True,wikidata,False,False,469.0,0,,,,,,41.9067018,-87.7300863
+438,Sacramento Square,park,Humboldt Park,37.3,True,wikidata,False,False,469.0,0,,,,,,41.8907907,-87.7021655
+439,Independence Square,park,North Lawndale,37.0,True,wikidata,False,False,485.7,0,,,,,,41.8625744,-87.7196395
+440,City Mini Golf,attraction,Loop,36.9,False,none,False,True,639.3,16,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8821791,-87.619914
+441,Color Factory,museum,Loop,36.9,False,none,True,False,639.3,10,Crowne Plaza Chicago West Loop by IHG,97.0,cached,2026-12-02T01:30:15.763885+00:00,,41.8783753,-87.6358062
+442,North Park Village Nature Center,museum,North Park,36.8,False,none,True,False,64.7,0,,,,,,41.9879654,-87.7243931
+443,Historic Pullman Foundation Exhibit Hall,museum,Pullman,36.6,False,none,True,False,75.7,0,,,,,,41.6913457,-87.6096951
+444,Norwood Park Historical Society,museum,Norwood Park,36.5,False,none,True,False,81.0,0,,,,,,41.9835968,-87.7959941
+445,Wood Park,park,North Center,36.3,False,none,True,True,91.7,0,,,,,,41.9347184,-87.6833302
+446,Walt Disney Birthplace House,museum,Hermosa,35.9,False,none,True,False,112.0,0,,,,,,41.9206229,-87.733074
+447,Heritage Museum of Asian Art,museum,Bridgeport,35.6,False,none,True,False,130.7,0,,,,,,41.8305279,-87.6512007
+448,Palmisano (Henry) Park,park,Bridgeport,35.6,False,none,True,True,130.7,0,,,,,,41.8429431,-87.6490567
+449,Ford Calumet Environmental Center (FCEC),museum,South Deering,35.5,False,none,True,False,140.0,0,,,,,,41.6855199,-87.5732467
+450,Daniel Webster Park,park,Near South Side,35.1,False,none,True,False,189.0,4,Best Western Grant Park Hotel,119.0,cached,2026-12-02T01:32:39.049105+00:00,,41.8644502,-87.6217803
+451,Mary Richardson Jones Park,park,Near South Side,35.1,False,none,True,False,189.0,4,Best Western Grant Park Hotel,119.0,cached,2026-12-02T01:32:39.049105+00:00,,41.8660853,-87.6289604
+452,National Cambodian Heritage Museum,museum,Lincoln Square,35.1,False,none,True,False,161.3,0,,,,,,41.9683467,-87.6999538
+453,Japanese Garden,attraction,Hyde Park,34.9,False,none,True,False,175.3,0,,,,,,41.7863805,-87.58275
+454,Doane Observatory,attraction,Near South Side,34.6,False,none,True,False,189.0,0,,,,,,41.8663733,-87.6059114
+455,Ruschman,gallery,Irving Park,34.3,False,none,True,True,206.0,0,,,,,,41.9561052,-87.7229748
+456,Children's Museum of Art and Social Justice,museum,Lower West Side,34.3,False,none,True,False,208.3,0,,,,,,41.8550932,-87.6463776
+457,Dvorak Park,park,Lower West Side,34.3,False,none,True,True,208.3,0,,,,,,41.8539004,-87.6539301
+458,Mana Contemporary,gallery,Lower West Side,34.3,False,none,True,True,208.3,0,,,,,,41.8507188,-87.658207
+459,Odyssey Chicago River,attraction,Near North Side,33.6,False,none,True,False,833.0,29,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8889774,-87.6216288
+460,360 Chicago,viewpoint,Near North Side,33.6,False,none,True,False,833.0,20,Fairfield by Marriott Inn & Suites Chicago Downtown/Magnificent Mile,104.0,cached,2026-12-02T01:31:10.333780+00:00,,41.8989798,-87.6231763
+461,Carl Hammer Gallery,gallery,Near North Side,33.6,False,none,True,True,833.0,15,Warwick Allerton - Chicago,106.0,cached,2026-12-02T01:29:25.395773+00:00,,41.8959859,-87.6344572
+462,Zolla/Libermann Gallery,gallery,Near North Side,33.6,False,none,True,True,833.0,10,The Chicago Hotel Collection River North,107.0,cached,2026-12-02T01:32:34.440621+00:00,,41.8946075,-87.6365944
+463,The Butterfly House,attraction,Near North Side,33.6,False,none,True,False,833.0,6,Fairfield by Marriott Inn & Suites Chicago Downtown/Magnificent Mile,104.0,cached,2026-12-02T01:31:10.333780+00:00,,41.892395,-87.6106469
+464,Edgewater Historical Society,museum,Edgewater,33.6,False,none,False,True,251.0,0,,,,,,41.9796801,-87.6700187
+465,Chinatown Gate,attraction,Armour Square,32.9,False,none,False,False,82.7,2,SpringHill Suites by Marriott Chicago Chinatown,128.0,cached,2026-12-02T01:31:35.200521+00:00,,41.852604,-87.6320183
+466,Dr. Sun Yat Sen Museum,museum,Armour Square,32.9,False,none,False,False,82.7,2,SpringHill Suites by Marriott Chicago Chinatown,128.0,cached,2026-12-02T01:31:35.200521+00:00,,41.8515309,-87.6318577
+467,Campbell Park,park,Near West Side,32.6,True,wikidata,False,False,745.3,0,,,,,,41.8725818,-87.6825384
+468,Garibaldi Park,park,Near West Side,32.6,True,wikidata,False,False,745.3,0,,,,,,41.8723391,-87.6653046
+469,The Haitian American Museum of Chicago,museum,Uptown,32.5,False,none,True,False,310.3,0,,,,,,41.9620679,-87.6662477
+470,Graveface Chicago / Terror Vision,museum,Logan Square,31.9,False,none,True,False,348.0,0,,,,,,41.9146751,-87.6838536
+471,Pier Park Mini-Golf,attraction,Near North Side,31.6,False,none,True,False,833.0,4,The Wade,115.0,cached,2026-12-02T01:31:53.652276+00:00,,41.8916833,-87.6080807
+472,Wave Swinger,attraction,Near North Side,31.6,False,none,True,False,833.0,4,The Wade,115.0,cached,2026-12-02T01:31:53.652276+00:00,,41.8916962,-87.6078904
+473,Coliseum Park,park,Near South Side,31.1,False,none,True,False,189.0,2,Best Western Grant Park Hotel,119.0,cached,2026-12-02T01:32:39.049105+00:00,,41.8621503,-87.6261809
+474,Cotton Tail Park,park,Near South Side,31.1,False,none,True,False,189.0,2,Best Western Grant Park Hotel,119.0,cached,2026-12-02T01:32:39.049105+00:00,,41.8624838,-87.628876
+475,Park No. 540,park,Near South Side,31.1,False,none,True,False,189.0,2,SpringHill Suites by Marriott Chicago Chinatown,128.0,cached,2026-12-02T01:31:35.200521+00:00,,41.848346,-87.6290026
+476,The Park at NTA,park,Near South Side,31.1,False,none,True,False,189.0,2,SpringHill Suites by Marriott Chicago Chinatown,128.0,cached,2026-12-02T01:31:35.200521+00:00,,41.8523816,-87.6287707
+477,Sun Yat-Sen Park,park,Armour Square,30.9,False,none,True,False,82.7,1,SpringHill Suites by Marriott Chicago Chinatown,128.0,cached,2026-12-02T01:31:35.200521+00:00,,41.848042,-87.6341665
+478,Grandparents Park,park,Ohare,30.1,False,none,True,False,130.3,1,Marriott Chicago O’hare,135.0,cached,2026-12-02T01:32:12.701157+00:00,,41.9787893,-87.8385969
+479,Burnside Park,park,Burnside,30.0,False,none,True,False,22.3,0,,,,,,41.7244258,-87.5983495
+480,Eagle Park,park,Forest Glen,29.7,False,none,True,False,40.3,0,,,,,,41.9971008,-87.7569314
+481,Sauganash Park,park,Forest Glen,29.7,False,none,True,False,40.3,0,,,,,,41.9882044,-87.7372771
+482,Carousel,attraction,Near North Side,29.6,False,none,True,False,833.0,3,The Wade,115.0,cached,2026-12-02T01:31:53.652276+00:00,,41.8914188,-87.6078872
+483,Drop Tower,attraction,Near North Side,29.6,False,none,True,False,833.0,3,The Wade,115.0,cached,2026-12-02T01:31:53.652276+00:00,,41.8918644,-87.6078707
+484,Light Tower,attraction,Near North Side,29.6,False,none,True,False,833.0,3,The Wade,115.0,cached,2026-12-02T01:31:53.652276+00:00,,41.8919789,-87.6078558
+485,Expo 72,gallery,Loop,29.4,False,none,False,True,639.3,27,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8846303,-87.6253558
+486,Lakeshore East Park,park,Loop,29.4,False,none,True,False,639.3,23,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8860271,-87.6177034
+487,Weather Bell,attraction,Loop,29.4,False,none,False,False,639.3,18,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8806113,-87.6307011
+488,Pritzker Park,park,Loop,29.4,False,none,True,False,639.3,15,Cambria Hotel Chicago Loop - Theatre District,103.0,cached,2026-12-02T01:31:26.284099+00:00,,41.8774174,-87.6282403
+489,Paris Metro Entryway (Metra),attraction,Loop,29.4,False,none,False,False,639.3,12,Cambria Hotel Chicago Loop - Theatre District,103.0,cached,2026-12-02T01:31:26.284099+00:00,,41.8769791,-87.6239462
+490,Southbank Park,park,Loop,29.4,False,none,False,True,639.3,11,The Congress Plaza Hotel & Convention Center,105.0,cached,2026-12-02T01:28:48.199126+00:00,,41.8734692,-87.6346549
+491,The Ledge,attraction,Loop,29.4,False,none,False,False,639.3,10,Crowne Plaza Chicago West Loop by IHG,97.0,cached,2026-12-02T01:30:15.763885+00:00,,41.8788896,-87.636323
+492,Married... w/ Children View,attraction,Loop,29.4,False,none,False,False,639.3,8,The Congress Plaza Hotel & Convention Center,105.0,cached,2026-12-02T01:28:48.199126+00:00,,41.8751434,-87.6185132
+493,Marlene Wesolek Park,park,Hegewisch,29.4,False,none,True,False,55.7,0,,,,,,41.6515871,-87.5371114
+494,Elm Park,park,Hyde Park,29.4,False,none,True,False,175.3,1,Sophy-Hyde Park,202.0,cached,2026-12-02T01:32:07.703493+00:00,,41.8004122,-87.5962702
+495,Florence Stout Park,park,Hyde Park,29.4,False,none,True,False,175.3,1,Sophy-Hyde Park,202.0,cached,2026-12-02T01:32:07.703493+00:00,,41.7966782,-87.6002896
+496,Hyde Park Historical Society Museum,museum,Hyde Park,29.4,False,none,False,False,175.3,1,Sophy-Hyde Park,202.0,cached,2026-12-02T01:32:07.703493+00:00,,41.7942738,-87.5875619
+497,Obama Kissing Rock,attraction,Hyde Park,29.4,False,none,False,False,175.3,1,Sophy-Hyde Park,202.0,cached,2026-12-02T01:32:07.703493+00:00,,41.7996231,-87.5916871
+498,Chamberlain Triangle Park,park,Oakland,29.3,False,none,True,False,63.0,0,,,,,,41.8171524,-87.5991937
+499,Holly Park,park,Oakland,29.3,False,none,True,False,63.0,0,,,,,,41.8204895,-87.6033929
+500,"Williams-Davis (Hattie Kay, Izora) Park",park,Oakland,29.3,False,none,True,False,63.0,0,,,,,,41.8203953,-87.5995788
+501,Bernard Stone Park,park,North Park,29.3,False,none,True,False,64.7,0,,,,,,41.9944673,-87.7103938
+502,Hollywood Park,park,North Park,29.3,False,none,True,False,64.7,0,,,,,,41.9893921,-87.7116588
+503,North Park Village Nature Center Park,park,North Park,29.3,False,none,True,False,64.7,0,,,,,,41.9865791,-87.7236496
+504,Peterson (Pehr Samuel) Park,park,North Park,29.3,False,none,True,False,64.7,0,,,,,,41.9880652,-87.7236431
+505,Mulberry Park,park,Mckinley Park,29.3,False,none,True,False,65.0,0,,,,,,41.8362498,-87.6666544
+506,Patrick King-Anthony Lockhart Park,park,Beverly,29.2,False,none,True,False,66.0,0,,,,,,41.7002626,-87.6810356
+507,Ridge Historical Society,museum,Beverly,29.2,False,none,False,False,66.0,0,,,,,,41.7002983,-87.6721123
+508,Park No. 468,park,West Elsdon,29.2,False,none,True,False,69.3,0,,,,,,41.7919773,-87.7374876
+509,Hale Park,park,Clearing,29.1,False,none,True,False,71.0,0,,,,,,41.7797505,-87.7788778
+510,Archer Park,park,Archer Heights,29.1,False,none,True,False,72.0,0,,,,,,41.8040807,-87.7347578
+511,Irma C. Ruiz Park,park,Archer Heights,29.1,False,none,True,False,72.0,0,,,,,,41.8114225,-87.719079
+512,Kujawa Park,park,Archer Heights,29.1,False,none,True,False,72.0,0,,,,,,41.8141828,-87.7278331
+513,Beluga,attraction,Near South Side,29.1,False,none,False,False,189.0,1,Best Western Grant Park Hotel,119.0,cached,2026-12-02T01:32:39.049105+00:00,,41.8673317,-87.6130031
+514,Dolphin,attraction,Near South Side,29.1,False,none,False,False,189.0,1,Best Western Grant Park Hotel,119.0,cached,2026-12-02T01:32:39.049105+00:00,,41.867919,-87.6130245
+515,Fred Anderson Park,park,Near South Side,29.1,False,none,True,False,189.0,1,Hampton Inn Chicago McCormick Place,163.0,cached,2026-12-02T01:31:44.131560+00:00,,41.8594844,-87.6251616
+516,Margaret Hie Ding Lin Park,park,Near South Side,29.1,False,none,True,False,189.0,1,Hampton Inn Chicago McCormick Place,163.0,cached,2026-12-02T01:31:44.131560+00:00,,41.8580455,-87.6267824
+517,Penguins,attraction,Near South Side,29.1,False,none,False,False,189.0,1,Best Western Grant Park Hotel,119.0,cached,2026-12-02T01:32:39.049105+00:00,,41.8675992,-87.6132033
+518,Prairie District Park,park,Near South Side,29.1,False,none,True,False,189.0,1,Hampton Inn Chicago McCormick Place,163.0,cached,2026-12-02T01:31:44.131560+00:00,,41.8545987,-87.6202573
+519,Rice Amplitheater & Abbott Oceanarium,aquarium,Near South Side,29.1,False,none,False,False,189.0,1,Best Western Grant Park Hotel,119.0,cached,2026-12-02T01:32:39.049105+00:00,,41.8676175,-87.6130862
+520,Sea Lion,attraction,Near South Side,29.1,False,none,False,False,189.0,1,Best Western Grant Park Hotel,119.0,cached,2026-12-02T01:32:39.049105+00:00,,41.8674176,-87.6132257
+521,Sea Otter,attraction,Near South Side,29.1,False,none,False,False,189.0,1,Best Western Grant Park Hotel,119.0,cached,2026-12-02T01:32:39.049105+00:00,,41.8678633,-87.6132034
+522,Langley Park,park,Pullman,29.1,False,none,True,False,75.7,0,,,,,,41.6898374,-87.6056564
+523,Park No. 573,park,Pullman,29.1,False,none,True,False,75.7,0,,,,,,41.6865908,-87.6059059
+524,Park No. 588,park,Pullman,29.1,False,none,True,False,75.7,0,,,,,,41.7043472,-87.6042972
+525,Ed Paschke Art Center,gallery,Jefferson Park,29.0,False,none,True,False,77.0,0,,,,,,41.9685131,-87.7621518
+526,Gladstone Park,park,Jefferson Park,29.0,False,none,True,False,77.0,0,,,,,,41.9791533,-87.7727286
+527,Centennial Park,park,Norwood Park,29.0,False,none,True,False,81.0,0,,,,,,41.9917363,-87.7988788
+528,Norwood Park,park,Norwood Park,29.0,False,none,True,False,81.0,0,,,,,,41.9869326,-87.792779
+529,Summerdale Park,park,Norwood Park,29.0,False,none,True,False,81.0,0,,,,,,41.9777228,-87.8090715
+530,Wentworth Gardens Park,park,Armour Square,28.9,False,none,True,False,82.7,0,,,,,,41.825473,-87.6321312
+531,Beniac Greenway Park,park,East Side,28.9,False,none,True,False,83.7,0,,,,,,41.6991712,-87.5293336
+532,Francis Vernon Krause Park,park,East Side,28.9,False,none,True,False,83.7,0,,,,,,41.7029022,-87.5368379
+533,A very Serious Gallery,gallery,West Town,28.9,False,none,True,True,524.7,0,,,,,,41.8939321,-87.6515368
+534,ARC Gallery,gallery,West Town,28.9,False,none,True,True,524.7,0,,,,,,41.8959329,-87.6648065
+535,Andrew Rafacz,gallery,West Town,28.9,False,none,True,True,524.7,0,,,,,,41.8958365,-87.6719039
+536,Chicago Truborn,gallery,West Town,28.9,False,none,True,True,524.7,0,,,,,,41.8956138,-87.6715187
+537,El Schomburg,gallery,West Town,28.9,False,none,True,True,524.7,0,,,,,,41.9031441,-87.6910829
+538,Patron Gallery,gallery,West Town,28.9,False,none,True,True,524.7,0,,,,,,41.8962527,-87.6679627
+539,Roots & Culture Contemporary Art Center,gallery,West Town,28.9,False,none,True,True,524.7,0,,,,,,41.9005796,-87.6623699
+540,Richard Clark Park,park,North Center,28.8,False,none,True,False,91.7,0,,,,,,41.9430966,-87.6939277
+541,Riverbank Neighbors Park,park,North Center,28.8,False,none,True,False,91.7,0,,,,,,41.9590852,-87.6939438
+542,Daniel Hale Williams Park,park,Douglas,28.7,False,none,True,False,215.0,1,SpringHill Suites by Marriott Chicago Chinatown,128.0,cached,2026-12-02T01:31:35.200521+00:00,,41.843052,-87.6283351
+543,Ken-Well Park,park,Hermosa,28.4,False,none,True,False,112.0,0,,,,,,41.9347949,-87.7332722
+544,Park No. 580,park,Dunning,28.3,False,none,True,False,120.7,0,,,,,,41.9568393,-87.7960856
+545,"Michael Madigan, Sr. Park",park,West Lawn,28.1,False,none,True,False,130.0,0,,,,,,41.76991,-87.7389027
+546,Chicago Skyline,viewpoint,Bridgeport,28.1,False,none,False,False,130.7,0,,,,,,41.8427775,-87.647911
+547,Jacolik Park,park,Bridgeport,28.1,False,none,True,False,130.7,0,,,,,,41.8438,-87.6610984
+548,McKeon Park,park,Bridgeport,28.1,False,none,True,False,130.7,0,,,,,,41.8292701,-87.641549
+549,Park No. 571,park,Bridgeport,28.1,False,none,True,False,130.7,0,,,,,,41.8436588,-87.6628935
+550,Sintic Park,park,Bridgeport,28.1,False,none,True,False,130.7,0,,,,,,41.8425211,-87.6411913
+551,Stearns Quarry,viewpoint,Bridgeport,28.1,False,none,False,False,130.7,0,,,,,,41.8436921,-87.6498254
+552,D'Elia Park,park,Edgewater,28.1,False,none,True,False,251.0,1,Hampton Inn Chicago North-Loyola Station,127.0,cached,2026-12-02T01:32:20.837322+00:00,,41.9975513,-87.6633667
+553,Big Marsh Park,park,South Deering,28.0,False,none,True,False,140.0,0,,,,,,41.690108,-87.5704069
+554,Park No. 583,park,South Deering,28.0,False,none,True,False,140.0,0,,,,,,41.7113049,-87.5526742
+555,Pine Park,park,South Deering,28.0,False,none,True,False,140.0,0,,,,,,41.7223211,-87.5655768
+556,Almond Park,park,Morgan Park,27.9,False,none,True,False,141.3,0,,,,,,41.6844756,-87.6765006
+557,Morgan Park Sports Center Park,park,Morgan Park,27.9,False,none,True,False,141.3,0,,,,,,41.6841424,-87.6804014
+558,Prairie Park,park,Morgan Park,27.9,False,none,True,False,141.3,0,,,,,,41.6806828,-87.6780921
+559,Gwendolyn Brooks Park,park,Kenwood,27.7,False,none,True,False,153.3,0,,,,,,41.8120578,-87.6001918
+560,Kennicott Park,park,Kenwood,27.7,False,none,True,False,153.3,0,,,,,,41.8139606,-87.5975628
+561,Vivian Gordon Harsh Park,park,Kenwood,27.7,False,none,True,False,153.3,0,,,,,,41.8139106,-87.595504
+562,Beehive Park,park,Woodlawn,27.7,False,none,True,False,270.3,1,The Study at University of Chicago,229.0,cached,2026-12-02T01:32:29.971652+00:00,,41.7826011,-87.5916761
+563,Huckleberry Park,park,Woodlawn,27.7,False,none,True,False,270.3,1,The Study at University of Chicago,229.0,cached,2026-12-02T01:32:29.971652+00:00,,41.7822069,-87.595134
+564,Mamie Till-Mobley Park,park,Woodlawn,27.7,False,none,True,False,270.3,1,The Study at University of Chicago,229.0,cached,2026-12-02T01:32:29.971652+00:00,,41.7781638,-87.6007537
+565,Moccasin Ranch Park,park,Woodlawn,27.7,False,none,True,False,270.3,1,The Study at University of Chicago,229.0,cached,2026-12-02T01:32:29.971652+00:00,,41.7773326,-87.5950294
+566,Park No. 326,park,Woodlawn,27.7,False,none,True,False,270.3,1,The Study at University of Chicago,229.0,cached,2026-12-02T01:32:29.971652+00:00,,41.7777356,-87.5934599
+567,Prairie Wolf Park,park,Woodlawn,27.7,False,none,True,False,270.3,1,The Study at University of Chicago,229.0,cached,2026-12-02T01:32:29.971652+00:00,,41.780013,-87.6031914
+568,Brighton Park,park,Brighton Park,27.6,False,none,True,False,159.3,0,,,,,,41.8295083,-87.6981325
+569,Brighton Park Community Campus (Park No. 596),park,Brighton Park,27.6,False,none,True,False,159.3,0,,,,,,41.8056641,-87.6869343
+570,The Green at 320,park,Near West Side,27.6,False,none,True,False,745.3,6,Crowne Plaza Chicago West Loop by IHG,97.0,cached,2026-12-02T01:30:15.763885+00:00,,41.8772598,-87.6405213
+571,Heritage Green Park,park,Near West Side,27.6,False,none,True,False,745.3,5,Crowne Plaza Chicago West Loop by IHG,97.0,cached,2026-12-02T01:30:15.763885+00:00,,41.879634,-87.643519
+572,Pier Park,theme_park,Near North Side,27.6,False,none,True,False,833.0,2,The Wade,115.0,cached,2026-12-02T01:31:53.652276+00:00,,41.891616,-87.6072418
+573,Tea Cups,attraction,Near North Side,27.6,False,none,True,False,833.0,2,The Wade,115.0,cached,2026-12-02T01:31:53.652276+00:00,,41.8915731,-87.6078265
+574,LeClaire-Hearst Park,park,Garfield Ridge,27.4,False,none,True,False,171.7,0,,,,,,41.8134882,-87.7508413
+575,Gage Park,park,Gage Park,27.4,False,none,True,False,172.0,0,,,,,,41.7936208,-87.6849488
+576,Little Venice Park,park,Gage Park,27.4,False,none,True,False,172.0,0,,,,,,41.8016099,-87.6814535
+577,Park No. 593,park,Albany Park,27.4,False,none,True,False,172.7,0,,,,,,41.9638097,-87.7319741
+578,Bessie Coleman Park,park,Hyde Park,27.4,False,none,True,False,175.3,0,,,,,,41.796439,-87.6035145
+579,African American Firefighters Museum,museum,Washington Park,27.1,False,none,False,False,188.3,0,,,,,,41.7966895,-87.6237368
+580,Lorraine Hansberry Park,park,Washington Park,27.1,False,none,True,False,188.3,0,,,,,,41.7919216,-87.6203205
+581,The Arts Lawn,park,Washington Park,27.1,False,none,True,False,188.3,0,,,,,,41.7941701,-87.6174116
+582,Mary Bartelme Park,park,Near West Side,27.1,False,none,True,True,745.3,1,Crowne Plaza Chicago West Loop by IHG,97.0,cached,2026-12-02T01:30:15.763885+00:00,,41.8798044,-87.6502158
+583,WNDR Museum,museum,Near West Side,27.1,False,none,True,False,745.3,1,Crowne Plaza Chicago West Loop by IHG,97.0,cached,2026-12-02T01:30:15.763885+00:00,,41.880525,-87.6559982
+584,Helen Doria Beach Park,park,Rogers Park,26.8,False,none,True,False,322.3,1,Hampton Inn Chicago North-Loyola Station,127.0,cached,2026-12-02T01:32:20.837322+00:00,,42.0049658,-87.6573227
+585,North Shore Beach Park,park,Rogers Park,26.8,False,none,True,False,322.3,1,Hampton Inn Chicago North-Loyola Station,127.0,cached,2026-12-02T01:32:20.837322+00:00,,42.003673,-87.657211
+586,California Park,park,Irving Park,26.8,False,none,True,False,206.0,0,,,,,,41.9517594,-87.6964707
+587,Baraga Park,park,Lower West Side,26.8,False,none,True,False,208.3,0,,,,,,41.8472528,-87.6810642
+588,Barrett Park,park,Lower West Side,26.8,False,none,True,False,208.3,0,,,,,,41.8524376,-87.6766565
+589,Canal Origins Park,park,Lower West Side,26.8,False,none,True,False,208.3,0,,,,,,41.8429971,-87.6651744
+590,Canalport Riverwalk Park,park,Lower West Side,26.8,False,none,True,False,208.3,0,,,,,,41.8426525,-87.6687283
+591,Chicago Art Department,gallery,Lower West Side,26.8,False,none,True,False,208.3,0,,,,,,41.8559404,-87.6467837
+592,Guadalupe Reyes Park,park,Lower West Side,26.8,False,none,True,False,208.3,0,,,,,,41.8565022,-87.6476647
+593,Jefferson Playlot Park,park,Lower West Side,26.8,False,none,True,False,208.3,0,,,,,,41.8591307,-87.6421192
+594,Richard J. Daley Park,park,Lower West Side,26.8,False,none,True,False,208.3,0,,,,,,41.8368603,-87.6862123
+595,Louis Anderson Park,park,Douglas,26.7,False,none,True,False,215.0,0,,,,,,41.8260263,-87.6201597
+596,Stateway Park,park,Douglas,26.7,False,none,True,False,215.0,0,,,,,,41.8264031,-87.62728
+597,Frank Wilson Park,park,Portage Park,26.3,False,none,True,False,236.3,0,,,,,,41.9644064,-87.7595615
+598,Grace Zwiefka Thuis Park,park,Portage Park,26.3,False,none,True,False,236.3,0,,,,,,41.9677137,-87.7520291
+599,Lucy Parsons Park,park,Portage Park,26.3,False,none,True,False,236.3,0,,,,,,41.9391467,-87.7445899
+600,Wendella Tours - Dock 3,attraction,Near North Side,26.1,False,none,False,False,833.0,33,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8891219,-87.6256125
+601,Wendella Tours - Dock 4,attraction,Near North Side,26.1,False,none,False,False,833.0,32,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8889311,-87.6259394
+602,Wendella Tours - Michigan Avenue,attraction,Near North Side,26.1,False,none,False,False,833.0,32,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8892215,-87.6246397
+603,Shoreline Sightseeing,attraction,Near North Side,26.1,False,none,False,False,833.0,29,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8891445,-87.6225172
+604,Connors Park,park,Near North Side,26.1,False,none,True,False,833.0,21,Fairfield by Marriott Inn & Suites Chicago Downtown/Magnificent Mile,104.0,cached,2026-12-02T01:31:10.333780+00:00,,41.8987481,-87.6266819
+605,Broadway Armory Park,park,Edgewater,26.1,False,none,True,False,251.0,0,,,,,,41.9893309,-87.6596375
+606,Cedar Playlot Park,park,Edgewater,26.1,False,none,True,False,251.0,0,,,,,,41.9786891,-87.6574791
+607,Cochran Playlot Park,park,Edgewater,26.1,False,none,True,False,251.0,0,,,,,,41.983382,-87.6616784
+608,Edgewater Prairie Park,park,Edgewater,26.1,False,none,True,False,251.0,0,,,,,,41.9938063,-87.6548114
+609,Interfaith Park,park,Edgewater,26.1,False,none,True,False,251.0,0,,,,,,41.9898153,-87.6557964
+610,AT&T Endangered Species Carousel,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9214927,-87.6323957
+611,Aardvark,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9234314,-87.6341953
+612,African Painted Dog,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9224842,-87.6339268
+613,African Penguin,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9232246,-87.6334023
+614,Alcott Park,park,Lincoln Park,25.8,False,none,False,True,269.0,0,,,,,,41.9301158,-87.6455933
+615,American Beaver,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9209022,-87.6350031
+616,Baby Eastern Black Rhinoceros,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9230321,-87.6343074
+617,Bactrian Camel,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9187472,-87.6323183
+618,Bauler Park,park,Lincoln Park,25.8,False,none,True,False,269.0,0,,,,,,41.9162318,-87.6417823
+619,Black Bear,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9206455,-87.6351602
+620,Chacoan Peccary,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9189646,-87.6320664
+621,Chicken,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9172444,-87.6339636
+622,Chilean Flamingo,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9201301,-87.6336391
+623,Chimpanzee,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9199731,-87.6321681
+624,Clover Park,park,Lincoln Park,25.8,False,none,True,False,269.0,0,,,,,,41.9221325,-87.6635745
+625,Cow,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9175678,-87.6334071
+626,Diana Monkey,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9228315,-87.6339071
+627,Dwarf Crocodile,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9229477,-87.6339882
+628,Eastern Black Rhinoceros,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9237225,-87.6343738
+629,Eugenie Triangle,park,Lincoln Park,25.8,False,none,True,False,269.0,0,,,,,,41.9132579,-87.6330827
+630,Farm-in-the-Zoo,zoo,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.917271,-87.633631
+631,"Giraffe, Plains Zebra",attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9234417,-87.6338645
+632,Goat,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9176703,-87.6338134
+633,Grevy's Zebra,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9196084,-87.6324104
+634,Japanese Macaque,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9222331,-87.6343438
+635,Klipspringer,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9232763,-87.6340967
+636,Lincoln Park Passerelle Viewpoint,viewpoint,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9153431,-87.6275402
+637,Meerkat,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9233825,-87.6341888
+638,Mid-North Park,park,Lincoln Park,25.8,False,none,True,False,269.0,0,,,,,,41.9235941,-87.6390717
+639,Muscovy Duck,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9194202,-87.6328167
+640,Ostrich,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9191951,-87.6327148
+641,Park No. 535,park,Lincoln Park,25.8,False,none,True,False,269.0,0,,,,,,41.9160304,-87.648786
+642,Patagonian Cavy,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9190307,-87.632587
+643,Pig,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9171894,-87.6332596
+644,Polar Bears,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9239559,-87.6335974
+645,Pony,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9167617,-87.6332505
+646,Pritzker Family Children's Zoo,zoo,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9210569,-87.6351427
+647,Privet Park,park,Lincoln Park,25.8,False,none,True,False,269.0,0,,,,,,41.915086,-87.6535322
+648,Père David's Deer,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9196467,-87.6330263
+649,Rabbit,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9175218,-87.6339704
+650,Red Kangaroo,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9188071,-87.6325602
+651,Red River Hog,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9226891,-87.6337633
+652,Red Wolf,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9213824,-87.6352652
+653,River Otter,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9213285,-87.634963
+654,Seal,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9215049,-87.6343962
+655,Trebes Park,park,Lincoln Park,25.8,False,none,True,False,269.0,0,,,,,,41.9220525,-87.6577406
+656,Trumpeter Swan,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.9208034,-87.6338593
+657,Western Lowland Gorilla,attraction,Lincoln Park,25.8,False,none,False,False,269.0,0,,,,,,41.920249,-87.6324234
+658,gallery 1871,gallery,Lincoln Park,25.8,False,none,True,False,269.0,0,,,,,,41.9152208,-87.6553058
+659,Arnita Young Boswell Park,park,Woodlawn,25.7,False,none,True,False,270.3,0,,,,,,41.7737116,-87.5988327
+660,Flying Squirrel Park,park,Woodlawn,25.7,False,none,True,False,270.3,0,,,,,,41.7748431,-87.5964169
+661,Armstrong Park,park,Grand Boulevard,25.6,False,none,True,False,277.3,0,,,,,,41.8140371,-87.610319
+662,Aspen Park,park,Grand Boulevard,25.6,False,none,True,False,277.3,0,,,,,,41.8171433,-87.6241877
+663,Birch Park,park,Grand Boulevard,25.6,False,none,True,False,277.3,0,,,,,,41.8127923,-87.6152607
+664,Gallery Guichard,gallery,Grand Boulevard,25.6,False,none,True,False,277.3,0,,,,,,41.8095479,-87.6148147
+665,Honeysuckle Park,park,Grand Boulevard,25.6,False,none,True,False,277.3,0,,,,,,41.8101522,-87.6098743
+666,Jackson Playlot Park,park,Grand Boulevard,25.6,False,none,True,False,277.3,0,,,,,,41.8159024,-87.6209155
+667,Mandrake Park,park,Grand Boulevard,25.6,False,none,True,False,277.3,0,,,,,,41.82374,-87.6068389
+668,Metcalfe Park,park,Grand Boulevard,25.6,False,none,True,False,277.3,0,,,,,,41.8178393,-87.6272856
+669,Park No. 590,park,Grand Boulevard,25.6,False,none,True,False,277.3,0,,,,,,41.8225427,-87.6220491
+670,Park No. 592,park,Grand Boulevard,25.6,False,none,True,False,277.3,0,,,,,,41.8186902,-87.6133345
+671,Pendleton (Hadiya) Park,park,Grand Boulevard,25.6,False,none,True,False,277.3,0,,,,,,41.8153858,-87.6183286
+672,Poplar Park,park,Grand Boulevard,25.6,False,none,True,False,277.3,0,,,,,,41.820632,-87.6203357
+673,Robert Taylor Park,park,Grand Boulevard,25.6,False,none,True,False,277.3,0,,,,,,41.8078658,-87.6273391
+674,South Side Sanctuary,park,Grand Boulevard,25.6,False,none,True,False,277.3,0,,,,,,41.8091727,-87.6172283
+675,Sumac Park,park,Grand Boulevard,25.6,False,none,True,False,277.3,0,,,,,,41.8183118,-87.6098249
+676,345 Gallery,gallery,East Garfield Park,25.6,False,none,True,False,279.3,0,,,,,,41.8877965,-87.706096
+677,Julius Caesar Chicago,gallery,East Garfield Park,25.6,False,none,True,False,279.3,0,,,,,,41.8872905,-87.7093796
+678,Magnolia Park,park,East Garfield Park,25.6,False,none,True,False,279.3,0,,,,,,41.8730391,-87.7070587
+679,Nancy Jefferson Park,park,East Garfield Park,25.6,False,none,True,False,279.3,0,,,,,,41.8861328,-87.7042933
+680,Park No. 422,park,East Garfield Park,25.6,False,none,True,False,279.3,0,,,,,,41.8748541,-87.7072236
+681,Saint Louis Park,park,East Garfield Park,25.6,False,none,True,False,279.3,0,,,,,,41.8877409,-87.7133824
+682,McInerney Park,park,New City,25.5,False,none,True,False,284.7,0,,,,,,41.8129481,-87.644908
+683,Packingtown Park,park,New City,25.5,False,none,True,False,284.7,0,,,,,,41.8051497,-87.6628027
+684,Park No. 421,park,New City,25.5,False,none,True,False,284.7,0,,,,,,41.7973921,-87.6456237
+685,Cooper Park,park,West Pullman,25.3,False,none,True,False,294.3,0,,,,,,41.6803649,-87.6553867
+686,Park No. 584,park,West Pullman,25.3,False,none,True,False,294.3,0,,,,,,41.6782447,-87.6268852
+687,Gallager,attraction,South Lawndale,25.1,False,none,False,False,305.0,0,,,,,,41.85296,-87.7097748
+688,Homan Park,park,South Lawndale,25.1,False,none,True,False,305.0,0,,,,,,41.8522537,-87.7104491
+689,Job Corps Riverbank,park,South Lawndale,25.1,False,none,True,False,305.0,0,,,,,,41.8311018,-87.7094366
+690,La Villita Park,park,South Lawndale,25.1,False,none,True,False,305.0,0,,,,,,41.8400427,-87.7015755
+691,Limas Park,park,South Lawndale,25.1,False,none,True,False,305.0,0,,,,,,41.8475044,-87.7115778
+692,Little Village Arch,attraction,South Lawndale,25.1,False,none,False,False,305.0,0,,,,,,41.8445498,-87.7033179
+693,Miami Park,park,South Lawndale,25.1,False,none,True,False,305.0,0,,,,,,41.840935,-87.7113856
+694,Piotrowski Park,park,South Lawndale,25.1,False,none,True,False,305.0,0,,,,,,41.8349727,-87.7307603
+695,Corbett vs. Dempsey,gallery,Near West Side,25.1,False,none,True,True,745.3,0,,,,,,41.8868372,-87.6815231
+696,Park Number 574,park,Near West Side,25.1,False,none,True,True,745.3,0,,,,,,41.8782532,-87.6905708
+697,Park No. 500,park,West Garfield Park,25.1,False,none,True,False,310.0,0,,,,,,41.8712227,-87.7229513
+698,Violet Playlot Park,park,West Garfield Park,25.1,False,none,True,False,310.0,0,,,,,,41.8693033,-87.7289091
+699,Aster Park,park,Uptown,25.0,False,none,True,False,310.3,0,,,,,,41.966616,-87.6558151
+700,Buena Circle Park,park,Uptown,25.0,False,none,True,False,310.3,0,,,,,,41.95841,-87.6564571
+701,Carmen Park,park,Uptown,25.0,False,none,True,False,310.3,0,,,,,,41.9749118,-87.6609447
+702,Challenger Park,park,Uptown,25.0,False,none,True,False,310.3,0,,,,,,41.9598261,-87.6570802
+703,Chase Park,park,Uptown,25.0,False,none,True,False,310.3,0,,,,,,41.9677344,-87.6682483
+704,Clarendon Park,park,Uptown,25.0,False,none,True,False,310.3,0,,,,,,41.9633118,-87.6484436
+705,Margate Park,park,Uptown,25.0,False,none,True,False,310.3,0,,,,,,41.9728207,-87.6503412
+706,Montrose Moonrise Observation Point,viewpoint,Uptown,25.0,False,none,False,False,310.3,0,,,,,,41.959505,-87.6391257
+707,North Boundary Park,park,West Ridge,25.0,False,none,True,False,312.3,0,,,,,,42.0138806,-87.7087179
+708,Harold Washington Memorial Park,park,Rogers Park,24.8,False,none,True,False,322.3,0,,,,,,42.0214938,-87.6734039
+709,Triangle Park,park,Rogers Park,24.8,False,none,True,False,322.3,0,,,,,,42.0224465,-87.675103
+710,Willye B. White Park,park,Rogers Park,24.8,False,none,True,False,322.3,0,,,,,,42.0200069,-87.6710049
+711,Clara D. Schafer Park,park,South Chicago,24.8,False,none,True,False,324.3,0,,,,,,41.7319558,-87.5415822
+712,Park No. 566 (USX),park,South Chicago,24.8,False,none,True,False,324.3,0,,,,,,41.7465422,-87.5372564
+713,Steelworkers Park,park,South Chicago,24.8,False,none,True,False,324.3,0,,,,,,41.7372908,-87.5300773
+714,Park No. 552,park,Belmont Cragin,24.5,False,none,True,False,342.3,0,,,,,,41.9385343,-87.7496081
+715,Central Observatory,viewpoint,Logan Square,24.4,False,none,False,False,348.0,0,,,,,,41.9137516,-87.7114252
+716,Dont Fret Park,park,Logan Square,24.4,False,none,True,False,348.0,0,,,,,,41.9142857,-87.6829674
+717,Julia de Burgos Park,park,Logan Square,24.4,False,none,True,False,348.0,0,,,,,,41.9140043,-87.7045101
+718,Neighbors Garden Park,park,Logan Square,24.4,False,none,True,False,348.0,0,,,,,,41.9276461,-87.7020495
+719,Park No. 512,park,Logan Square,24.4,False,none,True,False,348.0,0,,,,,,41.9144703,-87.668451
+720,Park No. 579 - Ridgeway Trailhead,park,Logan Square,24.4,False,none,True,False,348.0,0,,,,,,41.9138105,-87.7198137
+721,St.Louis Overlook,viewpoint,Logan Square,24.4,False,none,False,False,348.0,0,,,,,,41.9139209,-87.7134304
+722,Park No. 585,park,Chicago Lawn,24.2,False,none,True,False,358.7,0,,,,,,41.7830119,-87.6993419
+723,Francis Drexel Park,park,West Englewood,24.2,False,none,True,False,360.7,0,,,,,,41.7673967,-87.6732407
+724,Park No. 437,park,West Englewood,24.2,False,none,True,False,360.7,0,,,,,,41.7906517,-87.6592935
+725,Wolcott Park,park,West Englewood,24.2,False,none,True,False,360.7,0,,,,,,41.7742038,-87.6710211
+726,Carpenter Park,park,Englewood,23.9,False,none,True,False,375.0,0,,,,,,41.7816853,-87.6505759
+727,Emerald Park,park,Englewood,23.9,False,none,True,False,375.0,0,,,,,,41.7923253,-87.6442392
+728,Leland Giants Park,park,Englewood,23.9,False,none,True,False,375.0,0,,,,,,41.7570281,-87.6411266
+729,Luna Park,park,Englewood,23.9,False,none,True,False,375.0,0,,,,,,41.7926353,-87.6466759
+730,Ryan Harris Memorial Park,park,Englewood,23.9,False,none,True,False,375.0,0,,,,,,41.7707428,-87.6399655
+731,Mark Twain Park,park,Near South Side,23.6,False,none,False,False,189.0,2,Best Western Grant Park Hotel,119.0,cached,2026-12-02T01:32:39.049105+00:00,,41.8607867,-87.6210011
+732,Wild Mile,park,Near North Side,23.6,False,none,True,True,833.0,0,,,,,,41.9067959,-87.6518851
+733,Chi Che Wang Park,park,Lake View,23.5,False,none,True,False,400.0,0,,,,,,41.933104,-87.672927
+734,Gallagher Way,park,Lake View,23.5,False,none,True,False,400.0,0,,,,,,41.9481612,-87.6569678
+735,Helen Zatterburg Park,park,Lake View,23.5,False,none,True,False,400.0,0,,,,,,41.9592843,-87.6727901
+736,Kenmore Park,park,Lake View,23.5,False,none,True,False,400.0,0,,,,,,41.93932,-87.6549692
+737,Klein Park,park,Lake View,23.5,False,none,True,False,400.0,0,,,,,,41.9463862,-87.6735081
+738,Margaret Donahue Park,park,Lake View,23.5,False,none,True,False,400.0,0,,,,,,41.9419039,-87.6601998
+739,Martin Park,park,Lake View,23.5,False,none,True,False,400.0,0,,,,,,41.9392158,-87.6526714
+740,Merryman Park,park,Lake View,23.5,False,none,True,False,400.0,0,,,,,,41.9499975,-87.6705034
+741,South Lakeview Park,park,Lake View,23.5,False,none,True,False,400.0,0,,,,,,41.9336809,-87.6617142
+742,Warner Garden Park,park,Lake View,23.5,False,none,True,False,400.0,0,,,,,,41.9573312,-87.6662089
+743,26th Street Park,park,Armour Square,23.4,False,none,False,False,82.7,1,SpringHill Suites by Marriott Chicago Chinatown,128.0,cached,2026-12-02T01:31:35.200521+00:00,,41.8452516,-87.6348954
+744,POP! Heights Park,park,Roseland,22.9,False,none,True,False,437.0,0,,,,,,41.6894322,-87.6419223
+745,Park 587,park,Roseland,22.9,False,none,True,False,437.0,0,,,,,,41.7223282,-87.6070927
+746,Al Capone's House,attraction,Greater Grand Crossing,22.4,False,none,False,False,467.3,0,,,,,,41.762502,-87.6187848
+747,Dobson Park,park,Greater Grand Crossing,22.4,False,none,True,False,467.3,0,,,,,,41.7578201,-87.5989804
+748,Lyle Park,park,Greater Grand Crossing,22.4,False,none,True,False,467.3,0,,,,,,41.7534379,-87.6396383
+749,Periwinkle Park,park,Greater Grand Crossing,22.4,False,none,True,False,467.3,0,,,,,,41.7747823,-87.6279714
+750,Railroad Junction Park,park,Greater Grand Crossing,22.4,False,none,True,False,467.3,0,,,,,,41.7611519,-87.6045637
+751,Adds Donna,gallery,Humboldt Park,22.3,False,none,True,False,469.0,0,,,,,,41.9103467,-87.7089028
+752,Central Playlot Park,park,Humboldt Park,22.3,False,none,True,False,469.0,0,,,,,,41.8943991,-87.7159193
+753,Chicago Center for Green Technology,museum,Humboldt Park,22.3,False,none,False,False,469.0,0,,,,,,41.8896579,-87.7008645
+754,Park No. 432,park,Humboldt Park,22.3,False,none,True,False,469.0,0,,,,,,41.8961876,-87.710778
+755,Park No. 514,park,Humboldt Park,22.3,False,none,True,False,469.0,0,,,,,,41.9073044,-87.7183035
+756,Snapping Turtle Park,park,Humboldt Park,22.3,False,none,True,False,469.0,0,,,,,,41.8914733,-87.7043187
+757,Park No. 419,park,Chatham,22.3,False,none,True,False,472.3,0,,,,,,41.7490267,-87.6224651
+758,West Chatham Park,park,Chatham,22.3,False,none,True,False,472.3,0,,,,,,41.7446271,-87.631646
+759,Jesse White Park,park,Near North Side,22.1,False,none,True,False,833.0,3,The Chicago Hotel Collection River North,107.0,cached,2026-12-02T01:32:34.440621+00:00,,41.8969879,-87.6392994
+760,Eden Place Nature Center,park,Fuller Park,22.1,False,none,False,False,47.0,0,,,,,,41.8145711,-87.6355543
+761,Malus Park,park,Fuller Park,22.1,False,none,False,False,47.0,0,,,,,,41.7954316,-87.6345621
+762,Princeton Village Park,park,Fuller Park,22.1,False,none,False,False,47.0,0,,,,,,41.8184282,-87.635486
+763,Boler Park,park,North Lawndale,22.0,False,none,True,False,485.7,0,,,,,,41.8699081,-87.7173081
+764,Castle Car Wash,attraction,North Lawndale,22.0,False,none,False,False,485.7,0,,,,,,41.8523211,-87.7200512
+765,Christiana Park,park,North Lawndale,22.0,False,none,True,False,485.7,0,,,,,,41.8598322,-87.7087782
+766,Crawford Park,park,North Lawndale,22.0,False,none,True,False,485.7,0,,,,,,41.8600815,-87.7277939
+767,Ginkgo Park,park,North Lawndale,22.0,False,none,True,False,485.7,0,,,,,,41.860984,-87.7119558
+768,Homan Square Park,park,North Lawndale,22.0,False,none,True,False,485.7,0,,,,,,41.8694109,-87.7137574
+769,Hornbeam Park,park,North Lawndale,22.0,False,none,True,False,485.7,0,,,,,,41.8618727,-87.7205165
+770,Keeler Park,park,North Lawndale,22.0,False,none,True,False,485.7,0,,,,,,41.8648245,-87.7296652
+771,London Park,park,North Lawndale,22.0,False,none,True,False,485.7,0,,,,,,41.8573861,-87.7117563
+772,Millard Park,park,North Lawndale,22.0,False,none,True,False,485.7,0,,,,,,41.8635625,-87.7162118
+773,Ninebark Park,park,North Lawndale,22.0,False,none,True,False,485.7,0,,,,,,41.8610596,-87.7234559
+774,Park No. 519,park,North Lawndale,22.0,False,none,True,False,485.7,0,,,,,,41.8539443,-87.7127057
+775,Park No. 534,park,North Lawndale,22.0,False,none,True,False,485.7,0,,,,,,41.8638163,-87.7129506
+776,The Marina,park,Loop,21.9,False,none,False,False,639.3,33,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.88717,-87.6287931
+777,The Cove,park,Loop,21.9,False,none,False,False,639.3,31,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8871584,-87.6302977
+778,The River Theater,park,Loop,21.9,False,none,False,False,639.3,28,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8871431,-87.6317535
+779,Aqua Lifestyle Garden,park,Loop,21.9,False,none,False,False,639.3,27,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8863251,-87.6199027
+780,The Water Plaza,park,Loop,21.9,False,none,False,False,639.3,25,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8871446,-87.6332473
+781,Riverwalk East,park,Loop,21.9,False,none,False,False,639.3,24,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8880259,-87.6173665
+782,Iarca,gallery,Loop,21.9,False,none,False,False,639.3,22,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8801592,-87.6246747
+783,North Garden,park,Loop,21.9,False,none,False,False,639.3,22,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8804103,-87.6238196
+784,The Jetty,park,Loop,21.9,False,none,False,False,639.3,22,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8871419,-87.634822
+785,Alsdorf Gallaries,gallery,Loop,21.9,False,none,False,False,639.3,19,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8795829,-87.6226844
+786,"Arts of the Greek, Roman, Byzantine Worlds",gallery,Loop,21.9,False,none,False,False,639.3,19,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8795961,-87.6218547
+787,Contemporary,gallery,Loop,21.9,False,none,False,False,639.3,19,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8804799,-87.6217021
+788,Film and Media,gallery,Loop,21.9,False,none,False,False,639.3,19,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.879959,-87.6220275
+789,Special Exibitions,gallery,Loop,21.9,False,none,False,False,639.3,19,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8801143,-87.6223172
+790,The Boardwalk - Confluence,park,Loop,21.9,False,none,False,False,639.3,19,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.886481,-87.636478
+791,Arts of the Americas,gallery,Loop,21.9,False,none,False,False,639.3,18,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8789192,-87.6221416
+792,Sculpture Court,gallery,Loop,21.9,False,none,False,False,639.3,18,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8791104,-87.6221463
+793,"Blue Cross Blue Shield of Illinois ""Great Lawn""",park,Loop,21.9,False,none,False,False,639.3,17,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8826502,-87.6191357
+794,South Garden,park,Loop,21.9,False,none,False,False,639.3,17,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8787256,-87.6236145
+795,Northern Trust open space,park,Loop,21.9,False,none,False,False,639.3,16,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8809777,-87.6335563
+796,Cascade Park,park,Loop,21.9,False,none,False,False,639.3,14,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8860889,-87.6150265
+797,Peanut Park,park,Loop,21.9,False,none,False,False,639.3,12,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8834342,-87.6158979
+798,D'Angelo Park,park,Loop,21.9,False,none,False,False,639.3,11,The Congress Plaza Hotel & Convention Center,105.0,cached,2026-12-02T01:28:48.199126+00:00,,41.8754929,-87.6349408
+799,North President's Court,park,Loop,21.9,False,none,False,False,639.3,11,The Congress Plaza Hotel & Convention Center,105.0,cached,2026-12-02T01:28:48.199126+00:00,,41.8771274,-87.6215971
+800,Printers Row Park,park,Loop,21.9,False,none,False,False,639.3,11,The Congress Plaza Hotel & Convention Center,105.0,cached,2026-12-02T01:28:48.199126+00:00,,41.8733632,-87.6294302
+801,Ferd Kramer Memorial Garden,park,Loop,21.9,False,none,False,False,639.3,10,The Congress Plaza Hotel & Convention Center,105.0,cached,2026-12-02T01:28:48.199126+00:00,,41.8719972,-87.6296074
+802,The Willis Terrace,park,Loop,21.9,False,none,False,False,639.3,10,Crowne Plaza Chicago West Loop by IHG,97.0,cached,2026-12-02T01:30:15.763885+00:00,,41.8785083,-87.6359917
+803,South President's Court,park,Loop,21.9,False,none,False,False,639.3,9,The Congress Plaza Hotel & Convention Center,105.0,cached,2026-12-02T01:28:48.199126+00:00,,41.8744084,-87.6215343
+804,Polk Street Pier,park,Loop,21.9,False,none,False,False,639.3,8,The Congress Plaza Hotel & Convention Center,105.0,cached,2026-12-02T01:28:48.199126+00:00,,41.8720826,-87.6349282
+805,River Road Park,park,Loop,21.9,False,none,False,False,639.3,8,The Congress Plaza Hotel & Convention Center,105.0,cached,2026-12-02T01:28:48.199126+00:00,,41.8714425,-87.634119
+806,Glass Curtain Gallery,gallery,Loop,21.9,False,none,False,False,639.3,6,The Congress Plaza Hotel & Convention Center,105.0,cached,2026-12-02T01:28:48.199126+00:00,,41.8689142,-87.6261147
+807,Ann Dunham Water Terrace,park,Hyde Park,21.9,False,none,False,False,175.3,1,The Study at University of Chicago,229.0,cached,2026-12-02T01:32:29.971652+00:00,,41.7860422,-87.5852101
+808,Woman's Garden,park,Hyde Park,21.9,False,none,False,False,175.3,1,The Study at University of Chicago,229.0,cached,2026-12-02T01:32:29.971652+00:00,,41.7870392,-87.5857424
+809,Bronzewood Gathering,park,Oakland,21.8,False,none,False,False,63.0,0,,,,,,41.8235403,-87.6003947
+810,Sankofa For The Earth,park,Oakland,21.8,False,none,False,False,63.0,0,,,,,,41.8179832,-87.5964609
+811,Assyrian Memorial Park,park,North Park,21.8,False,none,False,False,64.7,0,,,,,,41.980312,-87.7339357
+812,Mahalia Jackson Park,park,Auburn Gresham,21.7,False,none,True,False,505.3,0,,,,,,41.7418957,-87.639086
+813,Park No. 382,park,Auburn Gresham,21.7,False,none,True,False,505.3,0,,,,,,41.7465932,-87.6444045
+814,Renaissance Park,park,Auburn Gresham,21.7,False,none,True,False,505.3,0,,,,,,41.7507256,-87.6560496
+815,The Grove,park,Auburn Gresham,21.7,False,none,True,False,505.3,0,,,,,,41.7406881,-87.6482601
+816,Nottingham Park,park,Clearing,21.6,False,none,False,False,71.0,0,,,,,,41.7770618,-87.7990848
+817,UBAM Park,park,Clearing,21.6,False,none,False,False,71.0,0,,,,,,41.7796544,-87.7621468
+818,Curie Park,park,Archer Heights,21.6,False,none,False,False,72.0,0,,,,,,41.8031225,-87.7194465
+819,Battle of Fort Dearborn Park,park,Near South Side,21.6,False,none,False,False,189.0,1,Hampton Inn Chicago McCormick Place,163.0,cached,2026-12-02T01:31:44.131560+00:00,,41.857805,-87.6192568
+820,McCormick Square,park,Near South Side,21.6,False,none,False,False,189.0,1,Hampton Inn Chicago McCormick Place,163.0,cached,2026-12-02T01:31:44.131560+00:00,,41.8513027,-87.6184485
+821,Fulton River Park,park,Near West Side,21.6,False,none,True,False,745.3,2,Crowne Plaza Chicago West Loop by IHG,97.0,cached,2026-12-02T01:30:15.763885+00:00,,41.8887478,-87.6436008
+822,Jane Byrne Interchange and BSB,viewpoint,Near West Side,21.6,False,none,False,False,745.3,2,Crowne Plaza Chicago West Loop by IHG,97.0,cached,2026-12-02T01:30:15.763885+00:00,,41.8739039,-87.6509272
+823,East Side Memorial,park,East Side,21.4,False,none,False,False,83.7,0,,,,,,41.7132958,-87.5355513
+824,Fulton Street Collective,gallery,West Town,21.4,False,none,True,False,524.7,0,,,,,,41.8889734,-87.672837
+825,Goose Island Overlook,park,West Town,21.4,False,none,True,False,524.7,0,,,,,,41.9020976,-87.6569344
+826,Honoré Park,park,West Town,21.4,False,none,True,False,524.7,0,,,,,,41.8983935,-87.6737964
+827,Marianne Ibrahim Gallery,gallery,West Town,21.4,False,none,True,False,524.7,0,,,,,,41.8900345,-87.669421
+828,McCormick Gallery,gallery,West Town,21.4,False,none,True,False,524.7,0,,,,,,41.8905372,-87.6838145
+829,Park No. 529,park,West Town,21.4,False,none,True,False,524.7,0,,,,,,41.912424,-87.6818759
+830,Park No. 536,park,West Town,21.4,False,none,True,False,524.7,0,,,,,,41.9074088,-87.6623975
+831,Point Blank,gallery,West Town,21.4,False,none,True,False,524.7,0,,,,,,41.8959014,-87.666475
+832,Rhona Hoffman Gallery,gallery,West Town,21.4,False,none,True,False,524.7,0,,,,,,41.8958971,-87.6702858
+833,SECRIST / BEACH,gallery,West Town,21.4,False,none,True,False,524.7,0,,,,,,41.8896198,-87.6722325
+834,Snowberry Park,park,West Town,21.4,False,none,True,False,524.7,0,,,,,,41.8938838,-87.6742166
+835,Vertical Gallery,gallery,West Town,21.4,False,none,True,False,524.7,0,,,,,,41.8962012,-87.6774213
+836,Western Exhibitions,gallery,West Town,21.4,False,none,True,False,524.7,0,,,,,,41.8958968,-87.670213
+837,Young Chicago Authors,gallery,West Town,21.4,False,none,True,False,524.7,0,,,,,,41.9030806,-87.66633
+838,butterfly garden,park,North Center,21.3,False,none,False,False,91.7,0,,,,,,41.9495238,-87.6861035
+839,Bridgeport Village Circle Park,park,Bridgeport,20.6,False,none,False,False,130.7,0,,,,,,41.833295,-87.6584572
+840,Humbert Park,park,Bridgeport,20.6,False,none,False,False,130.7,0,,,,,,41.8383398,-87.6429983
+841,Big Marsh Bike Park,park,South Deering,20.5,False,none,False,False,140.0,0,,,,,,41.6863912,-87.5724714
+842,Fireman's Park,park,Avondale,20.3,False,none,False,False,152.7,0,,,,,,41.9323191,-87.7120611
+843,Night Club,gallery,Avondale,20.3,False,none,False,False,152.7,0,,,,,,41.941733,-87.7271053
+844,Entry Grove,park,Woodlawn,20.2,False,none,False,False,270.3,1,The Study at University of Chicago,229.0,cached,2026-12-02T01:32:29.971652+00:00,,41.7857224,-87.5862487
+845,Great Lawn,park,Woodlawn,20.2,False,none,False,False,270.3,1,The Study at University of Chicago,229.0,cached,2026-12-02T01:32:29.971652+00:00,,41.7837821,-87.5850322
+846,Wadsworth Campus Park,park,Woodlawn,20.2,False,none,False,False,270.3,1,The Study at University of Chicago,229.0,cached,2026-12-02T01:32:29.971652+00:00,,41.7778201,-87.5979483
+847,Wetland Walk,park,Woodlawn,20.2,False,none,False,False,270.3,1,The Study at University of Chicago,229.0,cached,2026-12-02T01:32:29.971652+00:00,,41.7840973,-87.5848679
+848,Bowmanville GreenSpace Park,park,Lincoln Square,20.1,False,none,False,False,161.3,0,,,,,,41.9792657,-87.6854449
+849,Giddings Plaza,park,Lincoln Square,20.1,False,none,False,False,161.3,0,,,,,,41.9676429,-87.6875572
+850,Waters School Garden,park,Lincoln Square,20.1,False,none,False,False,161.3,0,,,,,,41.9634904,-87.6918042
+851,Park at 150 N Riverside,park,Near West Side,20.1,False,none,False,False,745.3,9,Crowne Plaza Chicago West Loop by IHG,97.0,cached,2026-12-02T01:30:15.763885+00:00,,41.8850869,-87.6386523
+852,Riverpoint,park,Near West Side,20.1,False,none,False,False,745.3,8,Crowne Plaza Chicago West Loop by IHG,97.0,cached,2026-12-02T01:30:15.763885+00:00,,41.8865026,-87.6390407
+853,Montgomery Ward Park,park,Near North Side,20.1,False,none,True,False,833.0,2,The Chicago Hotel Collection River North,107.0,cached,2026-12-02T01:32:34.440621+00:00,,41.893769,-87.6425221
+854,The Wave Wall,attraction,Near North Side,20.1,False,none,False,False,833.0,2,The Wade,115.0,cached,2026-12-02T01:31:53.652276+00:00,,41.8912454,-87.6075786
+855,Music Court,park,Hyde Park,19.9,False,none,False,False,175.3,0,,,,,,41.7878274,-87.58108
+856,Color Club,gallery,Irving Park,19.3,False,none,False,False,206.0,0,,,,,,41.9560508,-87.7229503
+857,Pilsen Art House,gallery,Lower West Side,19.3,False,none,False,False,208.3,0,,,,,,41.8560624,-87.6708003
+858,Prospectus Art Gallery,gallery,Lower West Side,19.3,False,none,False,False,208.3,0,,,,,,41.8580724,-87.6569435
+859,Throop Park,park,Lower West Side,19.3,False,none,False,False,208.3,0,,,,,,41.8573964,-87.6585073
+860,Farr Field,park,Douglas,19.2,False,none,False,False,215.0,0,,,,,,41.834347,-87.62446
+861,Six Corner's Parklet,park,Portage Park,18.8,False,none,False,False,236.3,0,,,,,,41.9531075,-87.7499215
+862,Arthur Ashe Beach Park,park,South Shore,18.7,False,none,True,False,679.3,0,,,,,,41.7624494,-87.5578269
+863,Chestnut Park,park,South Shore,18.7,False,none,True,False,679.3,0,,,,,,41.7676179,-87.5890669
+864,Don Nash Playground,park,South Shore,18.7,False,none,True,False,679.3,0,,,,,,41.7658182,-87.5803604
+865,Essex Park,park,South Shore,18.7,False,none,True,False,679.3,0,,,,,,41.7551085,-87.5899912
+866,Hasan Park,park,South Shore,18.7,False,none,True,False,679.3,0,,,,,,41.7703954,-87.5678447
+867,Michelle Obama's Childhood Home,attraction,South Shore,18.7,False,none,False,False,679.3,0,,,,,,41.7595916,-87.577683
+868,Jane M. Byrne Plaza,park,Near North Side,18.6,False,none,False,False,833.0,24,Fairfield by Marriott Inn & Suites Chicago Downtown/Magnificent Mile,104.0,cached,2026-12-02T01:31:10.333780+00:00,,41.8971705,-87.624553
+869,Chicago + State Park,park,Near North Side,18.6,False,none,False,False,833.0,23,Fairfield by Marriott Inn & Suites Chicago Downtown/Magnificent Mile,104.0,cached,2026-12-02T01:31:10.333780+00:00,,41.8969547,-87.6279235
+870,Ogilvie Pertl Gallery,gallery,Near North Side,18.6,False,none,False,False,833.0,23,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8909373,-87.6164093
+871,theMart River Park,park,Near North Side,18.6,False,none,False,False,833.0,22,River Hotel Chicago,88.0,cached,2026-12-02T01:29:38.808149+00:00,,41.8879111,-87.635154
+872,Perimeter Gallery,gallery,Near North Side,18.6,False,none,False,False,833.0,15,Warwick Allerton - Chicago,106.0,cached,2026-12-02T01:29:25.395773+00:00,,41.8958663,-87.6349157
+873,Wolf Point Riverwalk,park,Near North Side,18.6,False,none,False,False,833.0,14,Cambria Hotel Chicago Loop - Theatre District,103.0,cached,2026-12-02T01:31:26.284099+00:00,,41.8875451,-87.6374671
+874,Jane Addams Memorial Park,park,Near North Side,18.6,False,none,False,False,833.0,13,Fairfield by Marriott Inn & Suites Chicago Downtown/Magnificent Mile,104.0,cached,2026-12-02T01:31:10.333780+00:00,,41.8925581,-87.6126302
+875,Lakefront Park,park,Near North Side,18.6,False,none,False,False,833.0,13,Fairfield by Marriott Inn & Suites Chicago Downtown/Magnificent Mile,104.0,cached,2026-12-02T01:31:10.333780+00:00,,41.901392,-87.6218663
+876,Gruen Gallery,gallery,Near North Side,18.6,False,none,False,False,833.0,12,Warwick Allerton - Chicago,106.0,cached,2026-12-02T01:29:25.395773+00:00,,41.8958631,-87.6351366
+877,Ivory Gate Gallery,gallery,Near North Side,18.6,False,none,False,False,833.0,11,Warwick Allerton - Chicago,106.0,cached,2026-12-02T01:29:25.395773+00:00,,41.9025711,-87.6266011
+878,Edgewater Historic Park,park,Edgewater,18.6,False,none,False,False,251.0,0,,,,,,41.9819094,-87.6569038
+879,Park No. 599,park,Edgewater,18.6,False,none,False,False,251.0,0,,,,,,41.9855184,-87.6709015
+880,Armitage/Larrabee Plaza,park,Lincoln Park,18.3,False,none,False,False,269.0,0,,,,,,41.9176251,-87.6439697
+881,Dad's Park,park,Lincoln Park,18.3,False,none,False,False,269.0,0,,,,,,41.9228402,-87.6389303
+882,DePaul University Quad,park,Lincoln Park,18.3,False,none,False,False,269.0,0,,,,,,41.9247999,-87.656368
+883,Hudson Chess Park,park,Lincoln Park,18.3,False,none,False,False,269.0,0,,,,,,41.9148546,-87.6396332
+884,Icky Park,park,Lincoln Park,18.3,False,none,False,False,269.0,0,,,,,,41.9159683,-87.6529752
+885,Lincoln Central Park,park,Lincoln Park,18.3,False,none,False,False,269.0,0,,,,,,41.9203115,-87.641942
+886,Lincoln Common Playground,park,Lincoln Park,18.3,False,none,False,False,269.0,0,,,,,,41.9244712,-87.6465737
+887,Newberry Elementary Playground,park,Lincoln Park,18.3,False,none,False,False,269.0,0,,,,,,41.9146451,-87.6468043
+888,Richardson Art Gallery,gallery,Lincoln Park,18.3,False,none,False,False,269.0,0,,,,,,41.9249194,-87.6551572
+889,St. Vincent's Circle,park,Lincoln Park,18.3,False,none,False,False,269.0,0,,,,,,41.9246622,-87.6555493
+890,George Harding Park,park,Grand Boulevard,18.1,False,none,False,False,277.3,0,,,,,,41.8052756,-87.6183445
+891,Dreihaus Gallery of Stained Glass,museum,Near North Side,18.1,False,none,False,False,833.0,1,"Sable at Navy Pier Chicago, Curio Collection by Hilton",207.0,cached,2026-12-02T01:29:20.978783+00:00,,41.8914645,-87.6013562
+892,North Overlook,viewpoint,Near North Side,18.1,False,none,False,False,833.0,1,"Sable at Navy Pier Chicago, Curio Collection by Hilton",207.0,cached,2026-12-02T01:29:20.978783+00:00,,41.8924242,-87.6007671
+893,South Overlook,viewpoint,Near North Side,18.1,False,none,False,False,833.0,1,"Sable at Navy Pier Chicago, Curio Collection by Hilton",207.0,cached,2026-12-02T01:29:20.978783+00:00,,41.8911103,-87.6007425
+894,Wooden Alley,attraction,Near North Side,18.1,False,none,False,False,833.0,1,"Thompson Chicago, by Hyatt",206.0,cached,2026-12-02T01:30:43.293599+00:00,,41.9103151,-87.6282477
+895,DragonFLY Gallert & Creative Spaces,gallery,Near West Side,17.6,False,none,True,False,745.3,0,,,,,,41.8813155,-87.6878952
+896,Fosco Park,park,Near West Side,17.6,False,none,True,False,745.3,0,,,,,,41.8643105,-87.6577305
+897,Kavi Gupta Gallery,gallery,Near West Side,17.6,False,none,True,False,745.3,0,,,,,,41.8861536,-87.6585504
+898,Livingston Field Park,park,Near West Side,17.6,False,none,True,False,745.3,0,,,,,,41.8718554,-87.681153
+899,Miller Park,park,Near West Side,17.6,False,none,True,False,745.3,0,,,,,,41.8704715,-87.6525424
+900,Park No. 578,park,Near West Side,17.6,False,none,True,False,745.3,0,,,,,,41.8836638,-87.6748544
+901,Piazza Italia di Chicago,park,Near West Side,17.6,False,none,False,True,745.3,0,,,,,,41.8695797,-87.6628715
+902,Sain Park,park,Near West Side,17.6,False,none,True,False,745.3,0,,,,,,41.8805033,-87.6878837
+903,Starr Park,park,Near West Side,17.6,False,none,True,False,745.3,0,,,,,,41.8835526,-87.6847472
+904,Taylor Street Farms,park,Near West Side,17.6,False,none,True,False,745.3,0,,,,,,41.8700764,-87.6606677
+905,851 Gunnison Commons,park,Uptown,17.5,False,none,False,False,310.3,0,,,,,,41.969853,-87.6522023
+906,Buena Park Neighborhood Association Garden,park,Uptown,17.5,False,none,False,False,310.3,0,,,,,,41.9584876,-87.6462817
+907,Lawrence House Patio,park,Uptown,17.5,False,none,False,False,310.3,0,,,,,,41.9695609,-87.655892
+908,Peace Garden,park,Uptown,17.5,False,none,False,False,310.3,0,,,,,,41.958674,-87.6455588
+909,McGee Park,park,West Ridge,17.5,False,none,False,False,312.3,0,,,,,,41.9958368,-87.6787441
+910,Sherwin Beach Park,park,Rogers Park,17.3,False,none,False,False,322.3,0,,,,,,42.0150676,-87.6624066
+911,South Chicago People's Park,park,South Chicago,17.3,False,none,False,False,324.3,0,,,,,,41.7298763,-87.5445571
+912,All Star Press,gallery,Logan Square,16.9,False,none,False,False,348.0,0,,,,,,41.9316462,-87.7113805
+913,M. LeBlanc,gallery,Logan Square,16.9,False,none,False,False,348.0,0,,,,,,41.924802,-87.7152147
+914,Go Green Griot Plaza,park,West Englewood,16.7,False,none,False,False,360.7,0,,,,,,41.7794495,-87.6547576
+915,Park No. 598,park,Near North Side,16.1,False,none,True,False,833.0,0,,,,,,41.9096906,-87.6443486
+916,Advocate Park,park,Lake View,16.0,False,none,False,False,400.0,0,,,,,,41.9379621,-87.6520816
+917,John Kelly Park,park,Lake View,16.0,False,none,False,False,400.0,0,,,,,,41.9527746,-87.6569708
+918,Amundsen Park,park,Austin,15.0,False,none,True,False,897.0,0,,,,,,41.9138029,-87.7791103
+919,Hazelnut Park,park,Austin,15.0,False,none,True,False,897.0,0,,,,,,41.8925425,-87.7741007
+920,Kinzie Parkway Park,park,Austin,15.0,False,none,True,False,897.0,0,,,,,,41.8878507,-87.7579015
+921,Theaster Gates Studio,gallery,Greater Grand Crossing,14.9,False,none,False,False,467.3,0,,,,,,41.7638728,-87.5936588
+922,WHPop,park,Humboldt Park,14.8,False,none,False,False,469.0,0,,,,,,41.8957408,-87.7170746
+923,Douglass Boulevard,park,North Lawndale,14.5,False,none,False,False,485.7,0,,,,,,41.8626898,-87.7104069
+924,Unity Park,park,North Lawndale,14.5,False,none,False,False,485.7,0,,,,,,41.8548442,-87.7333603
+925,Saint Leo's Veteran's Garden,park,Auburn Gresham,14.2,False,none,False,False,505.3,0,,,,,,41.7527713,-87.6425378
+926,Elysian Field,park,Near West Side,14.1,False,none,False,False,745.3,2,Crowne Plaza Chicago West Loop by IHG,97.0,cached,2026-12-02T01:30:15.763885+00:00,,41.8764519,-87.6468504
+927,Patient Info,gallery,West Town,13.9,False,none,False,False,524.7,0,,,,,,41.8977496,-87.6871153
+928,Harry W. Pearce Memorial Grove,park,Near West Side,12.1,False,none,False,False,745.3,1,Holiday Inn & Suites Chicago-downtown By IHG,138.0,cached,2026-12-02T01:30:38.882860+00:00,,41.8701388,-87.6503824
+929,City Farm Park,park,Near North Side,10.6,False,none,False,False,833.0,1,The Chicago Hotel Collection River North,107.0,cached,2026-12-02T01:32:34.440621+00:00,,41.9042826,-87.6425421
+930,Arthington Mall,park,Near West Side,10.1,False,none,False,False,745.3,0,,,,,,41.8703951,-87.6749102
+931,Atkins Garden,park,Near West Side,10.1,False,none,False,False,745.3,0,,,,,,41.8713365,-87.6710493
+932,College of Medicine Courtyard,park,Near West Side,10.1,False,none,False,False,745.3,0,,,,,,41.87111,-87.672218
+933,Global Covid=19 Memorial Park,park,Near West Side,10.1,False,none,False,False,745.3,0,,,,,,41.8720033,-87.6771033
+934,Harrison Square,park,Near West Side,10.1,False,none,False,False,745.3,0,,,,,,41.8746151,-87.6724211
+935,Healing Garden,park,Near West Side,10.1,False,none,False,False,745.3,0,,,,,,41.8720152,-87.6686925
+936,IMD Park,park,Near West Side,10.1,False,none,False,False,745.3,0,,,,,,41.8743467,-87.6743315
+937,Legendary Art Gallery,gallery,Near West Side,10.1,False,none,False,False,745.3,0,,,,,,41.8809718,-87.6869509
+938,Little Prairie on the Campus,park,Near West Side,10.1,False,none,False,False,745.3,0,,,,,,41.8680043,-87.6673743
+939,Medical Sciences Courtyard,park,Near West Side,10.1,False,none,False,False,745.3,0,,,,,,41.8701877,-87.6727656
+940,Patterson Park,park,Near West Side,10.1,False,none,False,False,745.3,0,,,,,,41.8702701,-87.680832
+941,UIC South Fields,park,Near West Side,10.1,False,none,False,False,745.3,0,,,,,,41.8642614,-87.6494045
+942,Vietnam Survivors Memorial,park,Near West Side,10.1,False,none,False,False,745.3,0,,,,,,41.8708432,-87.6833491
