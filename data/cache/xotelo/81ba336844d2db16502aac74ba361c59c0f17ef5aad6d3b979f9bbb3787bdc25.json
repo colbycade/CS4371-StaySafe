@@ -1,0 +1,41 @@
+{
+  "endpoint": "rates",
+  "params": {
+    "hotel_key": "g35805-d114578",
+    "chk_in": "2027-01-01",
+    "chk_out": "2027-01-04",
+    "rooms": 1,
+    "adults": 2,
+    "currency": "USD"
+  },
+  "payload": {
+    "error": null,
+    "result": {
+      "chk_in": "2027-01-01",
+      "chk_out": "2027-01-04",
+      "currency": "USD",
+      "rates": [
+        {
+          "code": "BookingCom",
+          "name": "Booking.com",
+          "rate": 181,
+          "tax": null
+        },
+        {
+          "code": "HiltonImages",
+          "name": "Homewood",
+          "rate": 249,
+          "tax": null
+        },
+        {
+          "code": "Agoda",
+          "name": "Agoda.com",
+          "rate": 241,
+          "tax": null
+        }
+      ]
+    },
+    "timestamp": 1796161479503
+  },
+  "retrieved_at": "2026-12-01T21:44:42.234589+00:00"
+}

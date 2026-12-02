@@ -1,0 +1,53 @@
+{
+  "endpoint": "rates",
+  "params": {
+    "hotel_key": "g35805-d10836487",
+    "chk_in": "2027-03-01",
+    "chk_out": "2027-03-04",
+    "rooms": 1,
+    "adults": 2,
+    "currency": "USD"
+  },
+  "payload": {
+    "error": null,
+    "result": {
+      "chk_in": "2027-03-01",
+      "chk_out": "2027-03-04",
+      "currency": "USD",
+      "rates": [
+        {
+          "code": "BookingCom",
+          "name": "Booking.com",
+          "rate": 146,
+          "tax": null
+        },
+        {
+          "code": "Agoda",
+          "name": "Agoda.com",
+          "rate": 146,
+          "tax": null
+        },
+        {
+          "code": "Vio",
+          "name": "Vio.com",
+          "rate": 146,
+          "tax": null
+        },
+        {
+          "code": "HiltonImages",
+          "name": "Hampton",
+          "rate": 146,
+          "tax": null
+        },
+        {
+          "code": "CtripTA",
+          "name": "Trip.com",
+          "rate": 156,
+          "tax": null
+        }
+      ]
+    },
+    "timestamp": 1796163205109
+  },
+  "retrieved_at": "2026-12-01T22:13:30.131467+00:00"
+}

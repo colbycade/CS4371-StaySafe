@@ -1,0 +1,41 @@
+{
+  "endpoint": "rates",
+  "params": {
+    "hotel_key": "g35805-d87573",
+    "chk_in": "2027-04-01",
+    "chk_out": "2027-04-04",
+    "rooms": 1,
+    "adults": 2,
+    "currency": "USD"
+  },
+  "payload": {
+    "error": null,
+    "result": {
+      "chk_in": "2027-04-01",
+      "chk_out": "2027-04-04",
+      "currency": "USD",
+      "rates": [
+        {
+          "code": "BookingCom",
+          "name": "Booking.com",
+          "rate": 249,
+          "tax": null
+        },
+        {
+          "code": "Marriott1",
+          "name": "LeMeridien.com",
+          "rate": 252,
+          "tax": null
+        },
+        {
+          "code": "Agoda",
+          "name": "Agoda.com",
+          "rate": 249,
+          "tax": null
+        }
+      ]
+    },
+    "timestamp": 1796162651673
+  },
+  "retrieved_at": "2026-12-01T22:04:14.367497+00:00"
+}

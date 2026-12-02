@@ -1,0 +1,58 @@
+{
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You turn a traveler's message into JSON for SafeStay, a trip planner that covers Chicago only.\nReturn one JSON object with exactly these keys:\n  \"intent\": \"outlook\", \"hotels\", \"best_month\", \"places\", \"out_of_scope\", or null if unclear\n  \"city\": the city the traveler names, or null\n  \"check_in\": check-in date as YYYY-MM-DD, or null\n  \"nights\": integer, or null\n  \"guests\": integer, or null\n  \"max_price_per_night\": number in US dollars, or null\n  \"month\": month number 1-12 the traveler asks about, or null\n  \"preferences\": list of short strings such as \"museums\" or \"near the Loop\", or []\nIntents:\n  outlook = which neighbourhoods had more or fewer reported incidents in a month\n  hotels = finding or comparing hotel prices; a request to \"book\" is a hotel search\n  best_month = when to visit\n  places = places to visit, or neighbourhoods to stay in or explore\n  out_of_scope = anything else\nRules:\n- Fill a field only if the traveler states it or clearly implies it; otherwise use null. Never guess.\n- Resolve relative dates (\"next weekend\", \"12 March\") against today's date, to the next future date.\n- You get the details collected so far. Return them updated with the new message, keeping every value the\n  new message does not change."
+      },
+      {
+        "role": "user",
+        "content": "{\n \"today\": \"2026-12-01\",\n \"collected_so_far\": {\n  \"intent\": \"outlook\",\n  \"city\": \"Chicago\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": 7,\n  \"preferences\": []\n },\n \"recent_conversation\": [\n  {\n   \"role\": \"user\",\n   \"content\": \"I'm visiting Chicago in July. Which areas had the most reported incidents that month?\"\n  },\n  {\n   \"role\": \"assistant\",\n   \"content\": \"- Austin \\u2013\\u202f\\u2248\\u202f1,125 reported incidents  \\n- Near North Side \\u2013\\u202f\\u2248\\u202f1,090 reported incidents  \\n- Near West Side \\u2013\\u202f\\u2248\\u202f942 reported incidents  \\n- Loop \\u2013\\u202f\\u2248\\u202f915 reported incidents  \\n- South Shore \\u2013\\u202f\\u2248\\u202f776 reported incidents  \"\n  }\n ],\n \"message\": \"Which neighbourhoods saw incidents rise the most in December?\"\n}"
+      }
+    ],
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "response": {
+    "id": "chatcmpl-b7dbe0d1-133e-4a32-8e11-584f45aeb753",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"intent\":\"outlook\",\"city\":\"Chicago\",\"check_in\":null,\"nights\":null,\"guests\":null,\"max_price_per_night\":null,\"month\":12,\"preferences\":[]}",
+          "role": "assistant",
+          "reasoning": "We need to update collected_so_far based on new message. The new message: \"Which neighbourhoods saw incidents rise the most in December?\" The user asks about incidents rise in December. The intent is outlook (incident trends). City? Not explicitly mentioned, but prior context is Chicago. Should we keep city as Chicago? The user didn't mention city now, but we have prior city = Chicago. Since they didn't change, we keep Chicago. Month: December => month number 12. So update month to 12. Other fields unchanged. Intent remains outlook. Preferences unchanged. Check other fields null remain null.\n\nReturn JSON with keys: intent, city, check_in, nights, guests, max_price_per_night, month, preferences. Ensure valid compact JSON.\n\nThus:\n\n{\n \"intent\":\"outlook\",\n \"city\":\"Chicago\",\n \"check_in\":null,\n \"nights\":null,\n \"guests\":null,\n \"max_price_per_night\":null,\n \"month\":12,\n \"preferences\":[]\n}\n\nMake sure no extra spaces? Compact JSON means no whitespace, but can have minimal. Provide as single line.\n\n"
+        }
+      }
+    ],
+    "created": 1796179047,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "service_tier": "on_demand",
+    "system_fingerprint": "fp_93703442d9",
+    "usage": {
+      "completion_tokens": 276,
+      "prompt_tokens": 673,
+      "total_tokens": 949,
+      "completion_time": 0.57715604,
+      "completion_tokens_details": {
+        "reasoning_tokens": 227
+      },
+      "prompt_time": 0.100067923,
+      "queue_time": 0.092516888,
+      "total_time": 0.677223963
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m8t9tckae2m8ctjfzdz96w02",
+      "seed": 1244414830
+    }
+  },
+  "retrieved_at": "2026-12-02T02:37:27.827846+00:00",
+  "content": "{\"intent\":\"outlook\",\"city\":\"Chicago\",\"check_in\":null,\"nights\":null,\"guests\":null,\"max_price_per_night\":null,\"month\":12,\"preferences\":[]}"
+}

@@ -1,0 +1,41 @@
+{
+  "endpoint": "rates",
+  "params": {
+    "hotel_key": "g35805-d114581",
+    "chk_in": "2027-11-01",
+    "chk_out": "2027-11-04",
+    "rooms": 1,
+    "adults": 2,
+    "currency": "USD"
+  },
+  "payload": {
+    "error": null,
+    "result": {
+      "chk_in": "2027-11-01",
+      "chk_out": "2027-11-04",
+      "currency": "USD",
+      "rates": [
+        {
+          "code": "BookingCom",
+          "name": "Booking.com",
+          "rate": 329,
+          "tax": null
+        },
+        {
+          "code": "Accor",
+          "name": "Swissotel",
+          "rate": 299,
+          "tax": null
+        },
+        {
+          "code": "CtripTA",
+          "name": "Trip.com",
+          "rate": 360,
+          "tax": null
+        }
+      ]
+    },
+    "timestamp": 1796170805398
+  },
+  "retrieved_at": "2026-12-02T00:20:08.216701+00:00"
+}

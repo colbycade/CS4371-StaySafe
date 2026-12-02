@@ -1,0 +1,10 @@
+{
+  "url": "https://data.cityofchicago.org/resource/crimes.json",
+  "order": "date DESC, :id",
+  "offset": 444804,
+  "limit": 50000,
+  "retrieved_at": "2026-11-28T01:41:28.161409+00:00",
+  "n_rows": 50000,
+  "first_date": "2024-12-31T23:58:00.000",
+  "last_date": "2024-10-17T17:00:00.000"
+}

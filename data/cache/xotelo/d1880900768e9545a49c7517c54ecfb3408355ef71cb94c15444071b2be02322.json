@@ -1,0 +1,41 @@
+{
+  "endpoint": "rates",
+  "params": {
+    "hotel_key": "g35805-d12222140",
+    "chk_in": "2027-09-01",
+    "chk_out": "2027-09-04",
+    "rooms": 1,
+    "adults": 2,
+    "currency": "USD"
+  },
+  "payload": {
+    "error": null,
+    "result": {
+      "chk_in": "2027-09-01",
+      "chk_out": "2027-09-04",
+      "currency": "USD",
+      "rates": [
+        {
+          "code": "BookingCom",
+          "name": "Booking.com",
+          "rate": 419,
+          "tax": null
+        },
+        {
+          "code": "Agoda",
+          "name": "Agoda.com",
+          "rate": 364,
+          "tax": null
+        },
+        {
+          "code": "Vio",
+          "name": "Vio.com",
+          "rate": 377,
+          "tax": null
+        }
+      ]
+    },
+    "timestamp": 1796162093949
+  },
+  "retrieved_at": "2026-12-01T21:54:56.704731+00:00"
+}

@@ -1,0 +1,47 @@
+{
+  "endpoint": "rates",
+  "params": {
+    "hotel_key": "g35805-d114581",
+    "chk_in": "2026-12-02",
+    "chk_out": "2026-12-05",
+    "rooms": 1,
+    "adults": 2,
+    "currency": "USD"
+  },
+  "payload": {
+    "error": null,
+    "result": {
+      "chk_in": "2026-12-02",
+      "chk_out": "2026-12-05",
+      "currency": "USD",
+      "rates": [
+        {
+          "code": "BookingCom",
+          "name": "Booking.com",
+          "rate": 270,
+          "tax": null
+        },
+        {
+          "code": "Agoda",
+          "name": "Agoda.com",
+          "rate": 182,
+          "tax": null
+        },
+        {
+          "code": "Accor",
+          "name": "Swissotel",
+          "rate": 251,
+          "tax": null
+        },
+        {
+          "code": "CtripTA",
+          "name": "Trip.com",
+          "rate": 277,
+          "tax": null
+        }
+      ]
+    },
+    "timestamp": 1796160328805
+  },
+  "retrieved_at": "2026-12-01T21:25:31.528253+00:00"
+}

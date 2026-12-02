@@ -1,0 +1,58 @@
+{
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You turn a traveler's message into JSON for SafeStay, a trip planner that covers Chicago only.\nReturn one JSON object with exactly these keys:\n  \"intent\": \"outlook\", \"hotels\", \"best_month\", \"places\", \"out_of_scope\", or null if unclear\n  \"city\": the city the traveler names, or null\n  \"check_in\": check-in date as YYYY-MM-DD, or null\n  \"nights\": integer, or null\n  \"guests\": integer, or null\n  \"max_price_per_night\": number in US dollars, or null\n  \"month\": month number 1-12 the traveler asks about, or null\n  \"preferences\": list of short strings such as \"museums\" or \"near the Loop\", or []\nIntents:\n  outlook = which neighbourhoods had more or fewer reported incidents in a month\n  hotels = finding or comparing hotel prices; a request to \"book\" is a hotel search\n  best_month = when to visit\n  places = places to visit, or neighbourhoods to stay in or explore\n  out_of_scope = anything else\nRules:\n- Fill a field only if the traveler states it or clearly implies it; otherwise use null. Never guess.\n- Resolve relative dates (\"next weekend\", \"12 March\") against today's date, to the next future date.\n- You get the details collected so far. Return them updated with the new message, keeping every value the\n  new message does not change."
+      },
+      {
+        "role": "user",
+        "content": "{\n \"today\": \"2026-11-28\",\n \"collected_so_far\": {\n  \"intent\": \"places\",\n  \"city\": \"Chicago\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": []\n },\n \"recent_conversation\": [\n  {\n   \"role\": \"user\",\n   \"content\": \"i want to stay in chicago\"\n  },\n  {\n   \"role\": \"assistant\",\n   \"content\": \"To recommend places to visit and neighbourhoods, I still need which month you are interested in.\"\n  }\n ],\n \"message\": \"december\"\n}"
+      }
+    ],
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "response": {
+    "id": "chatcmpl-849a81d0-b19c-4d19-bfd8-0d49fe17f7ca",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"intent\":\"places\",\"city\":\"Chicago\",\"check_in\":null,\"nights\":null,\"guests\":null,\"max_price_per_night\":null,\"month\":12,\"preferences\":[]}",
+          "role": "assistant",
+          "reasoning": "We need to update collected_so_far based on new message \"december\". The intent currently is \"places\". The user says \"december\". That indicates month they are interested in. So we set month to 12. City already Chicago. No other changes. Intent remains \"places\". Preferences still empty. Others null.\n\nCheck if month field expects integer 1-12. So month: 12.\n\nReturn JSON with exactly those keys: intent, city, check_in, nights, guests, max_price_per_night, month, preferences. Also include maybe out_of_scope? The spec says keys: \"intent\": \"outlook\", \"hotels\", \"best_month\", \"places\", \"out_of_scope\", or null if unclear. Actually \"intent\" value must be one of those strings or null. So we keep \"places\". No extra key.\n\nThus output JSON object.\n\n"
+        }
+      }
+    ],
+    "created": 1795896805,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "service_tier": "on_demand",
+    "system_fingerprint": "fp_803c0ba83d",
+    "usage": {
+      "completion_tokens": 228,
+      "prompt_tokens": 561,
+      "total_tokens": 789,
+      "completion_time": 0.477865356,
+      "completion_tokens_details": {
+        "reasoning_tokens": 180
+      },
+      "prompt_time": 0.024319532,
+      "queue_time": 0.086540526,
+      "total_time": 0.502184888
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m8hwn1ycejkrqjnsynvdjnk7",
+      "seed": 524209235
+    }
+  },
+  "retrieved_at": "2026-11-28T20:13:25.948131+00:00",
+  "content": "{\"intent\":\"places\",\"city\":\"Chicago\",\"check_in\":null,\"nights\":null,\"guests\":null,\"max_price_per_night\":null,\"month\":12,\"preferences\":[]}"
+}

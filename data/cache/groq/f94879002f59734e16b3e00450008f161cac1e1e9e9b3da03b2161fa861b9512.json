@@ -1,0 +1,58 @@
+{
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You turn a traveler's message into JSON for SafeStay, a trip planner that covers Chicago only.\nReturn one JSON object with exactly these keys:\n  \"intent\": \"outlook\", \"hotels\", \"best_month\", \"places\", \"out_of_scope\", or null if unclear\n  \"city\": the city the traveler names, or null\n  \"check_in\": check-in date as YYYY-MM-DD, or null\n  \"nights\": integer, or null\n  \"guests\": integer, or null\n  \"max_price_per_night\": number in US dollars, or null\n  \"month\": month number 1-12 the traveler asks about, or null\n  \"preferences\": list of short strings such as \"museums\" or \"near the Loop\", or []\nIntents:\n  outlook = which neighbourhoods had more or fewer reported incidents in a month\n  hotels = finding or comparing hotel prices; a request to \"book\" is a hotel search\n  best_month = when to visit\n  places = places to visit, or neighbourhoods to stay in or explore\n  out_of_scope = anything else\nRules:\n- Fill a field only if the traveler states it or clearly implies it; otherwise use null. Never guess.\n- Resolve relative dates (\"next weekend\", \"12 March\") against today's date, to the next future date.\n- You get the details collected so far. Return them updated with the new message, keeping every value the\n  new message does not change."
+      },
+      {
+        "role": "user",
+        "content": "{\n \"today\": \"2026-11-28\",\n \"collected_so_far\": {},\n \"recent_conversation\": [],\n \"message\": \"i want to stay in chicago\"\n}"
+      }
+    ],
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "response": {
+    "id": "chatcmpl-15400457-1049-44d8-9683-0e54c3689119",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"intent\":\"places\",\"city\":\"Chicago\",\"check_in\":null,\"nights\":null,\"guests\":null,\"max_price_per_night\":null,\"month\":null,\"preferences\":[]}",
+          "role": "assistant",
+          "reasoning": "We need to produce JSON with fields: intent, city, check_in, nights, guests, max_price_per_night, month, preferences.\n\nUser says \"i want to stay in chicago\". Intent? Could be places (places to stay) or hotels? They want to stay, but no request for price or booking. Likely intent = places (places to visit, or neighbourhoods to stay in or explore). So intent \"places\". City = \"Chicago\". Others null. Preferences empty list.\n\nReturn JSON compact.\n\n"
+        }
+      }
+    ],
+    "created": 1795896802,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "service_tier": "on_demand",
+    "system_fingerprint": "fp_c15aa9c1b7",
+    "usage": {
+      "completion_tokens": 154,
+      "prompt_tokens": 449,
+      "total_tokens": 603,
+      "completion_time": 0.322887981,
+      "completion_tokens_details": {
+        "reasoning_tokens": 106
+      },
+      "prompt_time": 0.018263231,
+      "queue_time": 0.224000923,
+      "total_time": 0.341151212
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m8hwmy89ezy8kk5a7fmeccpz",
+      "seed": 169763151
+    }
+  },
+  "retrieved_at": "2026-11-28T20:13:22.157069+00:00",
+  "content": "{\"intent\":\"places\",\"city\":\"Chicago\",\"check_in\":null,\"nights\":null,\"guests\":null,\"max_price_per_night\":null,\"month\":null,\"preferences\":[]}"
+}

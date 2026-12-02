@@ -1,0 +1,41 @@
+{
+  "endpoint": "rates",
+  "params": {
+    "hotel_key": "g35805-d247154",
+    "chk_in": "2027-08-01",
+    "chk_out": "2027-08-04",
+    "rooms": 1,
+    "adults": 2,
+    "currency": "USD"
+  },
+  "payload": {
+    "error": null,
+    "result": {
+      "chk_in": "2027-08-01",
+      "chk_out": "2027-08-04",
+      "currency": "USD",
+      "rates": [
+        {
+          "code": "BookingCom",
+          "name": "Booking.com",
+          "rate": 298,
+          "tax": null
+        },
+        {
+          "code": "Agoda",
+          "name": "Agoda.com",
+          "rate": 298,
+          "tax": null
+        },
+        {
+          "code": "HiltonImages",
+          "name": "Outset",
+          "rate": 298,
+          "tax": null
+        }
+      ]
+    },
+    "timestamp": 1796165268212
+  },
+  "retrieved_at": "2026-12-01T22:47:51.024088+00:00"
+}

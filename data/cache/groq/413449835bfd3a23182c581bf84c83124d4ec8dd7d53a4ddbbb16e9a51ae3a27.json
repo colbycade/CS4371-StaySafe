@@ -1,0 +1,61 @@
+{
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You turn a traveler's message into JSON for SafeStay, a trip planner that covers Chicago only.\nReturn one JSON object with exactly these keys:\n  \"intent\": \"outlook\", \"hotels\", \"best_month\", \"places\", \"out_of_scope\", or null if unclear\n  \"city\": the city the traveler names, or null\n  \"check_in\": check-in date as YYYY-MM-DD, or null\n  \"nights\": integer, or null\n  \"guests\": integer, or null\n  \"max_price_per_night\": number in US dollars, or null\n  \"month\": month number 1-12 the traveler asks about, or null\n  \"preferences\": list of short strings such as \"museums\" or \"near the Loop\", or []\nIntents:\n  outlook = which neighbourhoods had more or fewer reported incidents in a month\n  hotels = finding or comparing hotel prices; a request to \"book\" is a hotel search\n  best_month = when to visit\n  places = places to visit, or neighbourhoods to stay in or explore\n  out_of_scope = anything else\nRules:\n- Fill a field only if the traveler states it or clearly implies it; otherwise use null. Never guess.\n- Resolve relative dates (\"next weekend\", \"12 March\") against today's date, to the next future date.\n- You get the details collected so far. Return them updated with the new message, keeping every value the\n  new message does not change."
+      },
+      {
+        "role": "user",
+        "content": "{\n \"today\": \"2026-12-01\",\n \"collected_so_far\": {},\n \"recent_conversation\": [],\n \"message\": \"Which neighbourhood is best to stay in for museums, under $200 a night?\"\n}"
+      }
+    ],
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "response": {
+    "id": "chatcmpl-4cde0a70-eb33-4e63-a6a8-a2effbed873d",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"intent\":\"places\",\"city\":null,\"check_in\":null,\"nights\":null,\"guests\":null,\"max_price_per_night\":200,\"month\":null,\"preferences\":[\"museums\"]}",
+          "role": "assistant",
+          "reasoning": "We need to produce JSON with fields: intent, city, check_in, nights, guests, max_price_per_night, month, preferences.\n\nWe have message: \"Which neighbourhood is best to stay in for museums, under $200 a night?\" This is a request for places (neighbourhoods) to stay, with preference museums, price constraint. Intent: places (since asking which neighbourhood to stay). Could also be hotels? It's about neighbourhood, not specific hotels. So intent = \"places\". City: they didn't mention city, but SafeStay covers Chicago only. Should we infer city = \"Chicago\"? The rule: Fill a field only if traveler states it or clearly implies it; otherwise null. They didn't mention city, but the system is about Chicago only. Does that count as implied? Probably not; we should set city null because not explicitly stated. However, maybe we can infer because SafeStay only covers Chicago, but rule says only if traveler states it or clearly implies it. The traveler didn't mention Chicago, but they are using SafeStay which is Chicago only, but that's not a clear implication from the message. I'd set city null.\n\nCheck_in, nights, guests: not mentioned => null.\n\nmax_price_per_night: $200 => 200.\n\nmonth: not mentioned => null.\n\npreferences: list of short strings such as \"museums\". So preferences = [\"museums\"].\n\nIntent: \"places\".\n\nout_of_scope not a field; we have intent field only.\n\nThus JSON:\n\n{\n \"intent\":\"places\",\n \"city\":null,\n \"check_in\":null,\n \"nights\":null,\n \"guests\":null,\n \"max_price_per_night\":200,\n \"month\":null,\n \"preferences\":[\"museums\"]\n}\n\nMake compact."
+        }
+      }
+    ],
+    "created": 1796179055,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "service_tier": "on_demand",
+    "system_fingerprint": "fp_4200b3f836",
+    "usage": {
+      "completion_tokens": 414,
+      "prompt_tokens": 458,
+      "total_tokens": 872,
+      "completion_time": 1.029669899,
+      "completion_tokens_details": {
+        "reasoning_tokens": 362
+      },
+      "prompt_time": 0.009293812,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "queue_time": 0.147124873,
+      "total_time": 1.038963711
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m8t9tkn6e6xthptza70q6kd7",
+      "seed": 1853185642
+    }
+  },
+  "retrieved_at": "2026-12-02T02:37:35.606347+00:00",
+  "content": "{\"intent\":\"places\",\"city\":null,\"check_in\":null,\"nights\":null,\"guests\":null,\"max_price_per_night\":200,\"month\":null,\"preferences\":[\"museums\"]}"
+}

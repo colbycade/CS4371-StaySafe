@@ -1,0 +1,58 @@
+{
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You turn a traveler's message into JSON for SafeStay, a trip planner that covers Chicago only.\nReturn one JSON object with exactly these keys:\n  \"intent\": \"outlook\", \"hotels\", \"best_month\", \"places\", \"out_of_scope\", or null if unclear\n  \"city\": the city the traveler names, or null\n  \"check_in\": check-in date as YYYY-MM-DD, or null\n  \"nights\": integer, or null\n  \"guests\": integer, or null\n  \"max_price_per_night\": number in US dollars, or null\n  \"month\": month number 1-12 the traveler asks about, or null\n  \"preferences\": list of short strings such as \"museums\" or \"near the Loop\", or []\nIntents:\n  outlook = which neighbourhoods had more or fewer reported incidents in a month\n  hotels = finding or comparing hotel prices; a request to \"book\" is a hotel search\n  best_month = when to visit\n  places = places to visit, or neighbourhoods to stay in or explore\n  out_of_scope = anything else\nRules:\n- Fill a field only if the traveler states it or clearly implies it; otherwise use null. Never guess.\n- Resolve relative dates (\"next weekend\", \"12 March\") against today's date, to the next future date.\n- You get the details collected so far. Return them updated with the new message, keeping every value the\n  new message does not change."
+      },
+      {
+        "role": "user",
+        "content": "{\n \"today\": \"2026-12-01\",\n \"collected_so_far\": {\n  \"intent\": \"hotels\",\n  \"city\": \"Chicago\",\n  \"check_in\": \"2027-01-15\",\n  \"nights\": 2,\n  \"guests\": 2,\n  \"max_price_per_night\": 150.0,\n  \"month\": 1,\n  \"preferences\": []\n },\n \"recent_conversation\": [\n  {\n   \"role\": \"user\",\n   \"content\": \"Book me something nice in Chicago.\"\n  },\n  {\n   \"role\": \"assistant\",\n   \"content\": \"To search hotels, I still need your check-in date, how many nights you are staying, how many guests and your maximum price per night in US dollars.\"\n  },\n  {\n   \"role\": \"user\",\n   \"content\": \"Two adults, two nights from 15 January 2027, under $150 a night.\"\n  },\n  {\n   \"role\": \"assistant\",\n   \"content\": \"I could not write a summary that uses only numbers from the data, so here are the results.\"\n  }\n ],\n \"message\": \"What are the best places to visit that month?\"\n}"
+      }
+    ],
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "response": {
+    "id": "chatcmpl-5b418f02-5fd7-4569-9a70-ba243e22620d",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"intent\":\"places\",\"city\":\"Chicago\",\"check_in\":\"2027-01-15\",\"nights\":2,\"guests\":2,\"max_price_per_night\":150.0,\"month\":1,\"preferences\":[]}",
+          "role": "assistant",
+          "reasoning": "We need to produce updated JSON object with fields as per schema. We have collected_so_far with intent \"hotels\". New message: \"What are the best places to visit that month?\" This is a request for places to visit (places intent). The month is already known (month=1 from check-in date). The user asks best places to visit that month (January). So intent should change to \"places\". City remains Chicago. check_in, nights, guests, max_price_per_night remain as previously collected (since they are still relevant but maybe not needed for places intent, but we keep values). month remains 1. preferences maybe empty still. out_of_scope null.\n\nWe must ensure we follow rule: \"Return one JSON object with exactly these keys: \"intent\": \"outlook\", \"hotels\", \"best_month\", \"places\", \"out_of_scope\", or null if unclear\". Actually intent field should be one of those strings or null. So we set \"intent\": \"places\". The other fields as described.\n\nThus final JSON:\n\n{\n \"intent\":\"places\",\n \"city\":\"Chicago\",\n \"check_in\":\"2027-01-15\",\n \"nights\":2,\n \"guests\":2,\n \"max_price_per_night\":150.0,\n \"month\":1,\n \"preferences\":[]\n}\n\nMake sure compact."
+        }
+      }
+    ],
+    "created": 1796179038,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "service_tier": "on_demand",
+    "system_fingerprint": "fp_02b0d31eca",
+    "usage": {
+      "completion_tokens": 329,
+      "prompt_tokens": 665,
+      "total_tokens": 994,
+      "completion_time": 0.690437851,
+      "completion_tokens_details": {
+        "reasoning_tokens": 274
+      },
+      "prompt_time": 0.091770097,
+      "queue_time": 0.153933782,
+      "total_time": 0.782207948
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m8t9t35ge3f98cce1e16b6pt",
+      "seed": 747473711
+    }
+  },
+  "retrieved_at": "2026-12-02T02:37:18.337866+00:00",
+  "content": "{\"intent\":\"places\",\"city\":\"Chicago\",\"check_in\":\"2027-01-15\",\"nights\":2,\"guests\":2,\"max_price_per_night\":150.0,\"month\":1,\"preferences\":[]}"
+}

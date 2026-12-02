@@ -1,0 +1,53 @@
+{
+  "endpoint": "rates",
+  "params": {
+    "hotel_key": "g35805-d13927661",
+    "chk_in": "2027-03-01",
+    "chk_out": "2027-03-04",
+    "rooms": 1,
+    "adults": 2,
+    "currency": "USD"
+  },
+  "payload": {
+    "error": null,
+    "result": {
+      "chk_in": "2027-03-01",
+      "chk_out": "2027-03-04",
+      "currency": "USD",
+      "rates": [
+        {
+          "code": "BookingCom",
+          "name": "Booking.com",
+          "rate": 236,
+          "tax": null
+        },
+        {
+          "code": "Agoda",
+          "name": "Agoda.com",
+          "rate": 236,
+          "tax": null
+        },
+        {
+          "code": "PreferredHotels1",
+          "name": "Preferred Hotels",
+          "rate": 221,
+          "tax": null
+        },
+        {
+          "code": "WIHP",
+          "name": "Official Site",
+          "rate": 221,
+          "tax": null
+        },
+        {
+          "code": "CtripTA",
+          "name": "Trip.com",
+          "rate": 256,
+          "tax": null
+        }
+      ]
+    },
+    "timestamp": 1796163200821
+  },
+  "retrieved_at": "2026-12-01T22:13:23.525548+00:00"
+}

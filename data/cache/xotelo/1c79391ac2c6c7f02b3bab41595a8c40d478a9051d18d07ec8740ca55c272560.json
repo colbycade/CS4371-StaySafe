@@ -1,0 +1,53 @@
+{
+  "endpoint": "rates",
+  "params": {
+    "hotel_key": "g35805-d225108",
+    "chk_in": "2027-07-01",
+    "chk_out": "2027-07-04",
+    "rooms": 1,
+    "adults": 2,
+    "currency": "USD"
+  },
+  "payload": {
+    "error": null,
+    "result": {
+      "chk_in": "2027-07-01",
+      "chk_out": "2027-07-04",
+      "currency": "USD",
+      "rates": [
+        {
+          "code": "Marriott1",
+          "name": "TributePortfolio",
+          "rate": 395,
+          "tax": null
+        },
+        {
+          "code": "BookingCom",
+          "name": "Booking.com",
+          "rate": 389,
+          "tax": null
+        },
+        {
+          "code": "CtripTA",
+          "name": "Trip.com",
+          "rate": 346,
+          "tax": null
+        },
+        {
+          "code": "Agoda",
+          "name": "Agoda.com",
+          "rate": 367,
+          "tax": null
+        },
+        {
+          "code": "Vio",
+          "name": "Vio.com",
+          "rate": 389,
+          "tax": null
+        }
+      ]
+    },
+    "timestamp": 1796162179380
+  },
+  "retrieved_at": "2026-12-01T21:56:22.346651+00:00"
+}

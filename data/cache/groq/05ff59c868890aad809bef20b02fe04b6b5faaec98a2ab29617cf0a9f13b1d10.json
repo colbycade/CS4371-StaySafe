@@ -1,0 +1,55 @@
+{
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You write short, traveler-friendly summaries for SafeStay, a trip planner for Chicago.\nThe user message holds 15 rows (CSV) about reported incidents by neighbourhood in one month.\nRules:\n- Use only numbers from the user message; you may round them. Do not calculate new numbers (no sums,\n  differences or percentages) and do not number list items.\n- Say \"reported incidents\". Never call a place safe, unsafe or dangerous, and never mention demographics.\n- Mention that busy areas with many residents, workers or visitors report more incidents.\n- At most 150 words: plain text or a short bulleted list."
+      },
+      {
+        "role": "user",
+        "content": "Month: June. Every figure is an average for June over 2022-2024, from Chicago Data Portal crime reports.\nLists (5 neighbourhoods each): most reported incidents, largest seasonal increase, fewest reported incidents.\nColumns: avg_incidents = average reported incidents in the month; share_pct = percent of the city's reported incidents that month; avg_all_months = the neighbourhood's average over all months; seasonal_ratio = avg_incidents / avg_all_months (above 1 means more reported incidents than usual); avg_persons and avg_property = crimes against persons and against property; persons_pct and property_pct = their percent of the neighbourhood's reported incidents.\n\nRows (CSV):\nlist,neighbourhood,avg_incidents,share_pct,avg_all_months,seasonal_ratio,avg_persons,avg_property,persons_pct,property_pct\nmost reported incidents,Austin,1109.3,5.04,1032.6,1.07,437.0,466.7,39.4,42.1\nmost reported incidents,Near North Side,928.3,4.22,911.5,1.02,244.0,613.3,26.3,66.1\nmost reported incidents,Near West Side,906.3,4.12,848.4,1.07,267.0,562.0,29.5,62.0\nmost reported incidents,Loop,748.0,3.4,717.9,1.04,181.3,509.0,24.2,68.0\nmost reported incidents,South Shore,711.3,3.23,706.9,1.01,270.3,361.3,38.0,50.8\nlargest seasonal increase,Lake View,688.3,3.13,528.1,1.3,163.3,485.0,23.7,70.5\nlargest seasonal increase,Burnside,34.3,0.16,26.9,1.27,8.3,20.3,24.3,59.2\nlargest seasonal increase,Fuller Park,67.3,0.31,56.9,1.18,30.3,26.0,45.0,38.6\nlargest seasonal increase,North Center,135.7,0.62,116.1,1.17,25.0,103.0,18.4,75.9\nlargest seasonal increase,Mckinley Park,90.7,0.41,79.1,1.15,34.3,48.0,37.9,52.9\nfewest reported incidents,Edison Park,23.7,0.11,22.5,1.05,5.0,13.3,21.1,56.3\nfewest reported incidents,Burnside,34.3,0.16,26.9,1.27,8.3,20.3,24.3,59.2\nfewest reported incidents,Mount Greenwood,40.3,0.18,40.4,1.0,13.0,22.7,32.2,56.2\nfewest reported incidents,Forest Glen,50.0,0.23,46.2,1.08,7.3,40.3,14.7,80.7\nfewest reported incidents,Montclare,54.7,0.25,54.7,1.0,13.3,36.7,24.4,67.1\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "chatcmpl-27344b8a-731d-4eb4-984a-81d71cce41c8",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "- **Austin** \u2013 about\u202f1,109\u202freported incidents (\u22485\u202f% of city\u2011wide June reports); seasonal ratio\u202f1.07; roughly\u202f437\u202fperson\u2011related and\u202f467\u202fproperty\u2011related incidents (\u224839\u202f% vs\u202f42\u202f%).  \n- **Near North Side** \u2013 about\u202f928\u202freported incidents (\u22484\u202f% share); seasonal ratio\u202f1.02;\u202f244\u202fperson and\u202f613\u202fproperty incidents (\u224826\u202f% vs\u202f66\u202f%).  \n- **Near West Side** \u2013 about\u202f906\u202freported incidents (\u22484\u202f% share); seasonal ratio\u202f1.07;\u202f267\u202fperson and\u202f562\u202fproperty incidents (\u224830\u202f% vs\u202f62\u202f%).  \n- **Loop** \u2013 about\u202f748\u202freported incidents (\u22483\u202f% share); seasonal ratio\u202f1.04;\u202f181\u202fperson and\u202f509\u202fproperty incidents (\u224824\u202f% vs\u202f68\u202f%).  \n- **South Shore** \u2013 about\u202f711\u202freported incidents (\u22483\u202f% share); seasonal ratio\u202f1.01;\u202f270\u202fperson and\u202f361\u202fproperty incidents (\u224838\u202f% vs\u202f51\u202f%).  \n\nBusy districts with many residents, workers or visitors tend to show higher reported incidents. Smaller neighborhoods such as **Edison\u202fPark** (\u224824\u202fincidents) and **Burnside** (\u224834\u202fincidents) record fewer reports, reflecting lower overall activity levels.",
+          "role": "assistant",
+          "reasoning": "We need to produce short traveler-friendly summary for SafeStay. Must use only numbers from user message; can round them. No calculations like sums, differences, percentages. Must not call places safe/unsafe. Must mention that busy areas with many residents, workers or visitors report more incidents. At most 150 words. Plain text or short bulleted list. No numbering list items. Use \"reported incidents\". Use numbers as given, can round.\n\nWe have categories: most reported incidents (5 neighborhoods), largest seasonal increase (5), fewest reported incidents (5). We need to summarize. Use numbers like avg_incidents, share_pct, seasonal_ratio, avg_persons, avg_property, persons_pct, property_pct. Must not compute new numbers. Use rounding: e.g., 1109.3 -> 1,109. Use share_pct as percent, but it's already percent. Use seasonal_ratio like 1.07.\n\nWe must not calculate sums, differences, percentages. So we can just state the numbers.\n\nWe need to mention busy areas with many residents, workers or visitors report more incidents. So we can say neighborhoods like Austin, Near North Side, Near West Side, Loop, South Shore have high reported incidents, reflecting their density.\n\nWe can produce bullet list with each neighborhood and key numbers.\n\nWord limit 150. Let's craft about 130 words.\n\nMake sure not to number items. Use bullet points with dash.\n\nLet's draft.\n\n"
+        }
+      }
+    ],
+    "created": 1795894688,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "service_tier": "on_demand",
+    "system_fingerprint": "fp_803c0ba83d",
+    "usage": {
+      "completion_tokens": 603,
+      "prompt_tokens": 969,
+      "total_tokens": 1572,
+      "completion_time": 1.2665256440000001,
+      "completion_tokens_details": {
+        "reasoning_tokens": 292
+      },
+      "prompt_time": 0.042722826,
+      "queue_time": 0.076364189,
+      "total_time": 1.30924847
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m8htmdpje7fae3h84xyr3vjw",
+      "seed": 1559089140
+    }
+  },
+  "retrieved_at": "2026-11-28T19:38:08.866465+00:00",
+  "content": "- **Austin** \u2013 about\u202f1,109\u202freported incidents (\u22485\u202f% of city\u2011wide June reports); seasonal ratio\u202f1.07; roughly\u202f437\u202fperson\u2011related and\u202f467\u202fproperty\u2011related incidents (\u224839\u202f% vs\u202f42\u202f%).  \n- **Near North Side** \u2013 about\u202f928\u202freported incidents (\u22484\u202f% share); seasonal ratio\u202f1.02;\u202f244\u202fperson and\u202f613\u202fproperty incidents (\u224826\u202f% vs\u202f66\u202f%).  \n- **Near West Side** \u2013 about\u202f906\u202freported incidents (\u22484\u202f% share); seasonal ratio\u202f1.07;\u202f267\u202fperson and\u202f562\u202fproperty incidents (\u224830\u202f% vs\u202f62\u202f%).  \n- **Loop** \u2013 about\u202f748\u202freported incidents (\u22483\u202f% share); seasonal ratio\u202f1.04;\u202f181\u202fperson and\u202f509\u202fproperty incidents (\u224824\u202f% vs\u202f68\u202f%).  \n- **South Shore** \u2013 about\u202f711\u202freported incidents (\u22483\u202f% share); seasonal ratio\u202f1.01;\u202f270\u202fperson and\u202f361\u202fproperty incidents (\u224838\u202f% vs\u202f51\u202f%).  \n\nBusy districts with many residents, workers or visitors tend to show higher reported incidents. Smaller neighborhoods such as **Edison\u202fPark** (\u224824\u202fincidents) and **Burnside** (\u224834\u202fincidents) record fewer reports, reflecting lower overall activity levels."
+}

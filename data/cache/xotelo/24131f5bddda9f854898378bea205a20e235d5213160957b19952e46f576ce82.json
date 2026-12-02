@@ -1,0 +1,41 @@
+{
+  "endpoint": "rates",
+  "params": {
+    "hotel_key": "g35805-d87595",
+    "chk_in": "2027-07-01",
+    "chk_out": "2027-07-04",
+    "rooms": 1,
+    "adults": 2,
+    "currency": "USD"
+  },
+  "payload": {
+    "error": null,
+    "result": {
+      "chk_in": "2027-07-01",
+      "chk_out": "2027-07-04",
+      "currency": "USD",
+      "rates": [
+        {
+          "code": "BookingCom",
+          "name": "Booking.com",
+          "rate": 250,
+          "tax": null
+        },
+        {
+          "code": "Agoda",
+          "name": "Agoda.com",
+          "rate": 222,
+          "tax": null
+        },
+        {
+          "code": "TravelClickCPA",
+          "name": "CongressPlazaHotel",
+          "rate": 200,
+          "tax": null
+        }
+      ]
+    },
+    "timestamp": 1796161823309
+  },
+  "retrieved_at": "2026-12-01T21:50:26.029737+00:00"
+}

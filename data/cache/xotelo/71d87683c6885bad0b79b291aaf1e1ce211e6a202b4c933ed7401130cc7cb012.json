@@ -1,0 +1,29 @@
+{
+  "endpoint": "rates",
+  "params": {
+    "hotel_key": "g35805-d1566945",
+    "chk_in": "2027-06-01",
+    "chk_out": "2027-06-04",
+    "rooms": 1,
+    "adults": 2,
+    "currency": "USD"
+  },
+  "payload": {
+    "error": null,
+    "result": {
+      "chk_in": "2027-06-01",
+      "chk_out": "2027-06-04",
+      "currency": "USD",
+      "rates": [
+        {
+          "code": "BookingCom",
+          "name": "Booking.com",
+          "rate": 313,
+          "tax": null
+        }
+      ]
+    },
+    "timestamp": 1796161023896
+  },
+  "retrieved_at": "2026-12-01T21:37:06.604124+00:00"
+}

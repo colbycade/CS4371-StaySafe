@@ -1,0 +1,29 @@
+{
+  "endpoint": "rates",
+  "params": {
+    "hotel_key": "g35805-d111486",
+    "chk_in": "2027-08-01",
+    "chk_out": "2027-08-04",
+    "rooms": 1,
+    "adults": 2,
+    "currency": "USD"
+  },
+  "payload": {
+    "error": null,
+    "result": {
+      "chk_in": "2027-08-01",
+      "chk_out": "2027-08-04",
+      "currency": "USD",
+      "rates": [
+        {
+          "code": "HiltonImages",
+          "name": "Hampton",
+          "rate": 432,
+          "tax": null
+        }
+      ]
+    },
+    "timestamp": 1796165062172
+  },
+  "retrieved_at": "2026-12-01T22:44:24.929166+00:00"
+}

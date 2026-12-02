@@ -1,0 +1,58 @@
+{
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You turn a traveler's message into JSON for SafeStay, a trip planner that covers Chicago only.\nReturn one JSON object with exactly these keys:\n  \"intent\": \"outlook\", \"hotels\", \"best_month\", \"places\", \"out_of_scope\", or null if unclear\n  \"city\": the city the traveler names, or null\n  \"check_in\": check-in date as YYYY-MM-DD, or null\n  \"nights\": integer, or null\n  \"guests\": integer, or null\n  \"max_price_per_night\": number in US dollars, or null\n  \"month\": month number 1-12 the traveler asks about, or null\n  \"preferences\": list of short strings such as \"museums\" or \"near the Loop\", or []\nIntents:\n  outlook = which neighbourhoods had more or fewer reported incidents in a month\n  hotels = finding or comparing hotel prices; a request to \"book\" is a hotel search\n  best_month = when to visit\n  places = places to visit, or neighbourhoods to stay in or explore\n  out_of_scope = anything else\nRules:\n- Fill a field only if the traveler states it or clearly implies it; otherwise use null. Never guess.\n- Resolve relative dates (\"next weekend\", \"12 March\") against today's date, to the next future date.\n- You get the details collected so far. Return them updated with the new message, keeping every value the\n  new message does not change."
+      },
+      {
+        "role": "user",
+        "content": "{\n \"today\": \"2026-12-01\",\n \"collected_so_far\": {\n  \"intent\": \"places\",\n  \"city\": \"Chicago\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": 200.0,\n  \"month\": null,\n  \"preferences\": [\n   \"museums\"\n  ]\n },\n \"recent_conversation\": [\n  {\n   \"role\": \"user\",\n   \"content\": \"Which neighbourhood is best to stay in for museums, under $200 a night?\"\n  },\n  {\n   \"role\": \"assistant\",\n   \"content\": \"To recommend places to visit and neighbourhoods, I still need which month you are interested in.\"\n  }\n ],\n \"message\": \"July.\"\n}"
+      }
+    ],
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "response": {
+    "id": "chatcmpl-da35697e-69a2-411b-8d2f-adfd81207c88",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"intent\":\"places\",\"city\":\"Chicago\",\"check_in\":null,\"nights\":null,\"guests\":null,\"max_price_per_night\":200.0,\"month\":7,\"preferences\":[\"museums\"]}",
+          "role": "assistant",
+          "reasoning": "We need to update collected_so_far with new info from message \"July.\" The user gave month. So intent remains places (since still about neighbourhoods). City already Chicago. month should be 7. No other fields changed. Preferences already includes \"museums\". max_price_per_night already 200.0. So output JSON with those fields.\n\nCheck fields: intent, city, check_in, nights, guests, max_price_per_night, month, preferences. Also out_of_scope? The spec says keys: \"intent\": \"outlook\", \"hotels\", \"best_month\", \"places\", \"out_of_scope\", or null if unclear. So intent key must be one of those strings or null. Already \"places\". Good.\n\nReturn one JSON object with exactly these keys. So include all keys. Ensure null for fields not set.\n\nThus:\n\n{\n \"intent\":\"places\",\n \"city\":\"Chicago\",\n \"check_in\":null,\n \"nights\":null,\n \"guests\":null,\n \"max_price_per_night\":200.0,\n \"month\":7,\n \"preferences\":[\"museums\"]\n}\n\nMake compact."
+        }
+      }
+    ],
+    "created": 1796179057,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "service_tier": "on_demand",
+    "system_fingerprint": "fp_c868cf1eaa",
+    "usage": {
+      "completion_tokens": 286,
+      "prompt_tokens": 580,
+      "total_tokens": 866,
+      "completion_time": 0.591650856,
+      "completion_tokens_details": {
+        "reasoning_tokens": 232
+      },
+      "prompt_time": 0.026969476,
+      "queue_time": 0.087046322,
+      "total_time": 0.618620332
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m8t9tp0mef8s1m8ehwvdx4aq",
+      "seed": 361607500
+    }
+  },
+  "retrieved_at": "2026-12-02T02:37:37.409381+00:00",
+  "content": "{\"intent\":\"places\",\"city\":\"Chicago\",\"check_in\":null,\"nights\":null,\"guests\":null,\"max_price_per_night\":200.0,\"month\":7,\"preferences\":[\"museums\"]}"
+}

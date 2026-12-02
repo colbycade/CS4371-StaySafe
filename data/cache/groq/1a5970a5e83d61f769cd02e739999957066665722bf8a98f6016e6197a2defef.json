@@ -1,0 +1,58 @@
+{
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You turn a traveler's message into JSON for SafeStay, a trip planner that covers Chicago only.\nReturn one JSON object with exactly these keys:\n  \"intent\": \"outlook\", \"hotels\", \"best_month\", \"places\", \"out_of_scope\", or null if unclear\n  \"city\": the city the traveler names, or null\n  \"check_in\": check-in date as YYYY-MM-DD, or null\n  \"nights\": integer, or null\n  \"guests\": integer, or null\n  \"max_price_per_night\": number in US dollars, or null\n  \"month\": month number 1-12 the traveler asks about, or null\n  \"preferences\": list of short strings such as \"museums\" or \"near the Loop\", or []\nIntents:\n  outlook = which neighbourhoods had more or fewer reported incidents in a month\n  hotels = finding or comparing hotel prices; a request to \"book\" is a hotel search\n  best_month = when to visit\n  places = places to visit, or neighbourhoods to stay in or explore\n  out_of_scope = anything else\nRules:\n- Fill a field only if the traveler states it or clearly implies it; otherwise use null. Never guess.\n- Resolve relative dates (\"next weekend\", \"12 March\") against today's date, to the next future date.\n- You get the details collected so far. Return them updated with the new message, keeping every value the\n  new message does not change."
+      },
+      {
+        "role": "user",
+        "content": "{\n \"today\": \"2026-12-01\",\n \"collected_so_far\": {\n  \"intent\": \"hotels\",\n  \"city\": \"Chicago\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": []\n },\n \"recent_conversation\": [\n  {\n   \"role\": \"user\",\n   \"content\": \"Book me something nice in Chicago.\"\n  },\n  {\n   \"role\": \"assistant\",\n   \"content\": \"To search hotels, I still need your check-in date, how many nights you are staying, how many guests and your maximum price per night in US dollars.\"\n  }\n ],\n \"message\": \"Two adults, two nights from 15 January 2027, under $150 a night.\"\n}"
+      }
+    ],
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "response": {
+    "id": "chatcmpl-8b4c9a54-73fb-4930-b8a8-64c15c78d2b0",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"intent\":\"hotels\",\"city\":\"Chicago\",\"check_in\":\"2027-01-15\",\"nights\":2,\"guests\":2,\"max_price_per_night\":150,\"month\":null,\"preferences\":[]}",
+          "role": "assistant",
+          "reasoning": "We need to update collected_so_far with new info from message. Intent remains \"hotels\". City already Chicago. Check_in: \"15 January 2027\". Need to resolve relative to today (2026-12-01). That's a specific date, future. Format YYYY-MM-DD => 2027-01-15. Nights: 2. Guests: two adults => 2 guests. Max_price_per_night: under $150 => 150 (number). Preferences unchanged [].\n\nMonth remains null. Out_of_scope not needed.\n\nReturn JSON with keys: intent, city, check_in, nights, guests, max_price_per_night, month, preferences. Ensure compact.\n\nCheck types: max_price_per_night number (150). nights integer 2. guests integer 2.\n\nReturn.\n\n"
+        }
+      }
+    ],
+    "created": 1796178788,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "service_tier": "on_demand",
+    "system_fingerprint": "fp_64b2f1c926",
+    "usage": {
+      "completion_tokens": 218,
+      "prompt_tokens": 591,
+      "total_tokens": 809,
+      "completion_time": 0.452963972,
+      "completion_tokens_details": {
+        "reasoning_tokens": 164
+      },
+      "prompt_time": 0.115207063,
+      "queue_time": 0.146886367,
+      "total_time": 0.568171035
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m8t9jfcheyvbky7hndfqc952",
+      "seed": 1388008688
+    }
+  },
+  "retrieved_at": "2026-12-02T02:33:08.514592+00:00",
+  "content": "{\"intent\":\"hotels\",\"city\":\"Chicago\",\"check_in\":\"2027-01-15\",\"nights\":2,\"guests\":2,\"max_price_per_night\":150,\"month\":null,\"preferences\":[]}"
+}

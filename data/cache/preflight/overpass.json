@@ -1,0 +1,10 @@
+{
+ "service": "overpass",
+ "url": "https://overpass-api.de/api/status",
+ "params": null,
+ "status": 502,
+ "body": "# 502 Gateway Timeout\n\nThis Overpass API server is currently at capacity. All query workers are busy\nand the request queue is full.\n\n## What to do\n\nRetry your request using exponential backoff: wait a short interval, then retry.\nIf the request fails again, double the wait time and retry again.\n\n## For heavy or automated use\n\nThis public endpoint is intended for browser-based and human-operated tools.\nFor automated or high-volume use, run a local Overpass API instance:\n\nhttps://github.com/b1tw153/Overpass-API/blob/main/README.md\n",
+ "ms": 1431,
+ "retrieved_at": "2026-12-02T05:32:11.881642+00:00",
+ "fingerprint": "9ff625743b45b23b"
+}

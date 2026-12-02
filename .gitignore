@@ -18,6 +18,7 @@ __pycache__/
 build/
 dist/
 cache/
+!data/cache/
 
 # Testing and tooling
 .pytest_cache/
@@ -47,17 +48,6 @@ metastore_db/
 derby.log
 checkpoints/
 *.crc
-
-# Large downloaded datasets
-data/raw/*
-!data/raw/.gitkeep
-
-# Saved API responses
-data/cache/*
-!data/cache/.gitkeep
-
-# Cleaned intermediate datasets
-data/processed/
 
 
 # Logs and temporary files

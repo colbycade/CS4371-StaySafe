@@ -1,0 +1,58 @@
+{
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You turn a traveler's message into JSON for SafeStay, a trip planner that covers Chicago only.\nReturn one JSON object with exactly these keys:\n  \"intent\": \"outlook\", \"hotels\", \"best_month\", \"places\", \"out_of_scope\", or null if unclear\n  \"city\": the city the traveler names, or null\n  \"check_in\": check-in date as YYYY-MM-DD, or null\n  \"nights\": integer, or null\n  \"guests\": integer, or null\n  \"max_price_per_night\": number in US dollars, or null\n  \"month\": month number 1-12 the traveler asks about, or null\n  \"preferences\": list of short strings such as \"museums\" or \"near the Loop\", or []\nIntents:\n  outlook = which neighbourhoods had more or fewer reported incidents in a month\n  hotels = finding or comparing hotel prices; a request to \"book\" is a hotel search\n  best_month = when to visit\n  places = places to visit, or neighbourhoods to stay in or explore\n  out_of_scope = anything else\nRules:\n- Fill a field only if the traveler states it or clearly implies it; otherwise use null. Never guess.\n- Resolve relative dates (\"next weekend\", \"12 March\") against today's date, to the next future date.\n- You get the details collected so far. Return them updated with the new message, keeping every value the\n  new message does not change."
+      },
+      {
+        "role": "user",
+        "content": "{\n \"today\": \"2026-12-01\",\n \"collected_so_far\": {},\n \"recent_conversation\": [],\n \"message\": \"When is the best month to visit Chicago?\"\n}"
+      }
+    ],
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "response": {
+    "id": "chatcmpl-b236d420-02da-48ed-880d-73dfbafc4594",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"intent\":\"best_month\",\"city\":\"Chicago\",\"check_in\":null,\"nights\":null,\"guests\":null,\"max_price_per_night\":null,\"month\":null,\"preferences\":[]}",
+          "role": "assistant",
+          "reasoning": "We need to produce JSON with fields: intent, city, check_in, nights, guests, max_price_per_night, month, preferences.\n\nUser asks: \"When is the best month to visit Chicago?\" Intent: best_month. City: Chicago. month: null (they ask which month, not a specific month). preferences: [].\n\nCheck other fields null.\n\nReturn compact JSON.\n\nThus:\n\n{\n \"intent\":\"best_month\",\n \"city\":\"Chicago\",\n \"check_in\":null,\n \"nights\":null,\n \"guests\":null,\n \"max_price_per_night\":null,\n \"month\":null,\n \"preferences\":[]\n}\n\nMake sure valid JSON."
+        }
+      }
+    ],
+    "created": 1796179051,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "service_tier": "on_demand",
+    "system_fingerprint": "fp_27194a498a",
+    "usage": {
+      "completion_tokens": 184,
+      "prompt_tokens": 451,
+      "total_tokens": 635,
+      "completion_time": 0.379150725,
+      "completion_tokens_details": {
+        "reasoning_tokens": 135
+      },
+      "prompt_time": 0.018238646,
+      "queue_time": 0.223182754,
+      "total_time": 0.397389371
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m8t9tg5jevyrzbsrtwz6h2h4",
+      "seed": 913430941
+    }
+  },
+  "retrieved_at": "2026-12-02T02:37:31.330194+00:00",
+  "content": "{\"intent\":\"best_month\",\"city\":\"Chicago\",\"check_in\":null,\"nights\":null,\"guests\":null,\"max_price_per_night\":null,\"month\":null,\"preferences\":[]}"
+}

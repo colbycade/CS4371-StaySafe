@@ -1,0 +1,40 @@
+{
+ "service": "xotelo",
+ "url": "https://data.xotelo.com/api/list",
+ "params": {
+  "location_key": "g35805",
+  "limit": 1
+ },
+ "status": 200,
+ "body": {
+  "error": null,
+  "result": {
+   "total_count": 475,
+   "limit": 1,
+   "offset": 0,
+   "list": [
+    {
+     "name": "LondonHouse Chicago, Curio Collection by Hilton",
+     "key": "g35805-d9145578",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g35805-d9145578-Reviews-LondonHouse_Chicago_Curio_Collection_by_Hilton-Chicago_Illinois.html",
+     "review_summary": {
+      "rating": 4.8,
+      "count": 5126
+     },
+     "geo": {
+      "latitude": 41.887833,
+      "longitude": -87.62543
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/b5/a2/40/restaurant.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    }
+   ]
+  },
+  "timestamp": 1796189530310
+ },
+ "ms": 1686,
+ "retrieved_at": "2026-12-02T05:32:10.448016+00:00",
+ "fingerprint": "b2888ed98145d3e4"
+}

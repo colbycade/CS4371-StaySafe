@@ -1,0 +1,58 @@
+{
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You turn a traveler's message into JSON for SafeStay, a trip planner that covers Chicago only.\nReturn one JSON object with exactly these keys:\n  \"intent\": \"outlook\", \"hotels\", \"best_month\", \"places\", \"out_of_scope\", or null if unclear\n  \"city\": the city the traveler names, or null\n  \"check_in\": check-in date as YYYY-MM-DD, or null\n  \"nights\": integer, or null\n  \"guests\": integer, or null\n  \"max_price_per_night\": number in US dollars, or null\n  \"month\": month number 1-12 the traveler asks about, or null\n  \"preferences\": list of short strings such as \"museums\" or \"near the Loop\", or []\nIntents:\n  outlook = which neighbourhoods had more or fewer reported incidents in a month\n  hotels = finding or comparing hotel prices; a request to \"book\" is a hotel search\n  best_month = when to visit\n  places = places to visit, or neighbourhoods to stay in or explore\n  out_of_scope = anything else\nRules:\n- Fill a field only if the traveler states it or clearly implies it; otherwise use null. Never guess.\n- Resolve relative dates (\"next weekend\", \"12 March\") against today's date, to the next future date.\n- You get the details collected so far. Return them updated with the new message, keeping every value the\n  new message does not change."
+      },
+      {
+        "role": "user",
+        "content": "{\n \"today\": \"2026-12-01\",\n \"collected_so_far\": {\n  \"intent\": \"hotels\",\n  \"city\": \"Chicago\",\n  \"check_in\": \"2027-01-15\",\n  \"nights\": 2,\n  \"guests\": 2,\n  \"max_price_per_night\": 150.0,\n  \"month\": 1,\n  \"preferences\": []\n },\n \"recent_conversation\": [\n  {\n   \"role\": \"user\",\n   \"content\": \"Book me something nice in Chicago.\"\n  },\n  {\n   \"role\": \"assistant\",\n   \"content\": \"To search hotels, I still need your check-in date, how many nights you are staying, how many guests and your maximum price per night in US dollars.\"\n  },\n  {\n   \"role\": \"user\",\n   \"content\": \"Two adults, two nights from 15 January 2027, under $150 a night.\"\n  },\n  {\n   \"role\": \"assistant\",\n   \"content\": \"- The Chicago Hotel Collection River North \\u2013 Near North Side \\u2013 $69\\u202f/night, $138 total, cheapest on Trip.com, reported incidents.  \\n- Central Loop Hotel \\u2013 Loop \\u2013 $75\\u202f/night, $150 total, cheapest on Vio.com, reported incidents.  \\n- Crowne Plaza Chicago West Loop by IHG \\u2013 Near West Side \\u2013 $96\\u202f/night, $192 total, cheapest on Agoda.com, reported incidents.  \\n- Warwick Allerton \\u2013 Near North Side \\u2013 $103\\u202f/night, $206 total, cheapest on Trip.com, reported incidents.  \\n- Cambria Hotel Chicago Loop \\u2013 Theatre District \\u2013 Loop \\u2013 $103\\u202f/night, $206 total, cheapest on Vio.com, reported incidents.  \\n- The Congress Plaza Hotel & Convention Center \\u2013 Loop \\u2013 $105\\u202f/night, $210 total, cheapest on Official Site, reported incidents.  \\n- THE MIDLAND HOTEL, Chicago, A Tribute Portfolio Hotel \\u2013 Loop \\u2013 $109\\u202f/night, $218 total, cheapest on Booking.com, reported incidents.  \\n- Eurostars Magnificent Mile \\u2013 Near North Side \\u2013 $111\\u202f/night, $222 total, cheapest on Official Site, reported incidents.  \\n- The Wade \\u2013 Near North Side \\u2013 $111\\u202f/night, $222 total, cheapest on Trip.com, reported incidents.  \\n- Hampton Inn Chicago Downtown/N Loop/Michigan Ave \\u2013 Loop \\u2013 $112\\u202f/night, $224 total, cheapest on Trip.com, reported incidents.  \"\n  }\n ],\n \"message\": \"What are the best places to visit that month?\"\n}"
+      }
+    ],
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "response": {
+    "id": "chatcmpl-176281c1-c281-49b8-9992-8970defde761",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"intent\":\"places\",\"city\":\"Chicago\",\"check_in\":\"2027-01-15\",\"nights\":2,\"guests\":2,\"max_price_per_night\":150.0,\"month\":1,\"preferences\":[]}",
+          "role": "assistant",
+          "reasoning": "We need to update collected info based on new message. The new message: \"What are the best places to visit that month?\" The intent changes to \"places\". The city is Chicago already known. month: they refer to \"that month\" meaning the month previously mentioned: month = 1 (January). So month stays 1. Preferences: none given, keep [].\n\nWe need to output JSON with fields: intent, city, check_in, nights, guests, max_price_per_night, month, preferences, out_of_scope? Actually out_of_scope is a possible intent value, not a separate field. The schema: keys: \"intent\": one of the intents or null; \"city\": ...; \"check_in\": ...; \"nights\": ...; \"guests\": ...; \"max_price_per_night\": ...; \"month\": ...; \"preferences\": list.\n\nWe keep existing values unless changed. Intent becomes \"places\". Others unchanged.\n\nCheck that we keep check_in \"2027-01-15\", nights 2, guests 2, max_price_per_night 150.0, month 1, preferences [].\n\nReturn compact JSON.\n\n"
+        }
+      }
+    ],
+    "created": 1796179221,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "service_tier": "on_demand",
+    "system_fingerprint": "fp_69334c0be3",
+    "usage": {
+      "completion_tokens": 295,
+      "prompt_tokens": 1042,
+      "total_tokens": 1337,
+      "completion_time": 0.61216893,
+      "completion_tokens_details": {
+        "reasoning_tokens": 240
+      },
+      "prompt_time": 0.042842156,
+      "queue_time": 0.169003141,
+      "total_time": 0.655011086
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m8t9zp4aem69hjqf736fzgra",
+      "seed": 979591153
+    }
+  },
+  "retrieved_at": "2026-12-02T02:40:21.500405+00:00",
+  "content": "{\"intent\":\"places\",\"city\":\"Chicago\",\"check_in\":\"2027-01-15\",\"nights\":2,\"guests\":2,\"max_price_per_night\":150.0,\"month\":1,\"preferences\":[]}"
+}

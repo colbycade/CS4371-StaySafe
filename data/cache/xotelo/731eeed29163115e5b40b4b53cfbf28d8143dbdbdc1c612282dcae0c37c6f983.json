@@ -1,0 +1,22 @@
+{
+  "endpoint": "rates",
+  "params": {
+    "hotel_key": "g35805-d1235890",
+    "chk_in": "2026-12-02",
+    "chk_out": "2026-12-05",
+    "rooms": 1,
+    "adults": 2,
+    "currency": "USD"
+  },
+  "payload": {
+    "error": null,
+    "result": {
+      "chk_in": "2026-12-02",
+      "chk_out": "2026-12-05",
+      "currency": "USD",
+      "rates": []
+    },
+    "timestamp": 1796160759356
+  },
+  "retrieved_at": "2026-12-01T21:32:46.595105+00:00"
+}
